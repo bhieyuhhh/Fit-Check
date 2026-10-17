@@ -37,13 +37,16 @@
                     padding:6px; display:flex; align-items:center; box-sizing:border-box; 
                     margin-bottom:25px;">
 
-            <div style="flex:1; background:white; border-radius:25px; padding:13px 5px; text-align:center; font-size:13px; color:#222;">
-                <strong style="background:black; color:white; border-radius:50%; padding:3px 7px; font-size:12px;">1</strong>
+            <div style="flex:1; background:white; border-radius:25px; padding:13px 5px; 
+                        text-align:center; font-size:13px; color:#222;">
+                <strong style="background:black; color:white; border-radius:50%; 
+                                padding:3px 7px; font-size:12px;">1</strong>
                 Registration
             </div>
 
             <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
-                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; font-size:12px;">2</strong>
+                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; 
+                                font-size:12px;">2</strong>
                 Email OTP
             </div>
 
@@ -67,7 +70,7 @@
             </p>
 
 
-            <form action="#" method="post">
+            <form id="registerForm">
 
                 <!-- FULL NAME -->
                 <label for="fullname" style="display:block; font-size:14px; font-weight:bold; margin-bottom:12px;">
@@ -199,5 +202,83 @@
 
     </main>
 
+    
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const supabaseClient = window.supabase.createClient(
+        "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
+        "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
+    );
+
+    const registerForm = document.getElementById("registerForm");
+
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const fullname = document.getElementById("fullname").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const button = registerForm.querySelector('button[type="submit"]');
+
+        if (password !== confirmPassword) {
+            alert("Your passwords do not match.");
+            return;
+        }
+
+        if (
+            password.length < 8 ||
+            !/[A-Z]/.test(password) ||
+            !/[0-9]/.test(password) ||
+            !/[^A-Za-z0-9]/.test(password)
+        ) {
+            alert("Password must have at least 8 characters, one uppercase letter, one number, and one symbol.");
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Registering...";
+
+        try {
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        full_name: fullname
+                    }
+                }
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            if (!data.user) {
+                throw new Error("No user was returned. Please try again.");
+            }
+
+            // If email confirmation is enabled, Supabase normally
+            // returns a user without an active session.
+            if (!data.session) {
+                window.location.href =
+                    "otp.html?email=" + encodeURIComponent(email);
+                return;
+            }
+
+            // A session usually means email confirmation is disabled.
+            alert("Your account was created, but email confirmation may be disabled. Check your Supabase Auth settings.");
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+            alert("Registration failed: " + error.message);
+            button.disabled = false;
+            button.textContent = "Register & Verify Email →";
+        }
+    });
+</script>
 </body>
 </html>

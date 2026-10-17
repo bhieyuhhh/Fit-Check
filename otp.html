@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Check | Verify Email</title>
+</head>
+
+<body style="margin:0; font-family:Arial, Helvetica, sans-serif; background:#f5f7f9; color:#252525;">
+
+    <!-- HEADER -->
+    <header style="height:68px; background:white; display:flex; align-items:center; justify-content:space-between; padding:0 5%; border-bottom:1px solid #e9ecef; box-sizing:border-box;">
+
+        <div style="display:flex; align-items:center; gap:12px;">
+            <img src="logo.png" alt="Fit Check Logo"
+                 style="width:40px; height:40px; object-fit:contain;">
+
+            <span style="font-size:20px; font-weight:500;">Fit Check</span>
+        </div>
+
+        <a href="index.html"
+           style="font-size:14px; color:#555; text-decoration:none;">
+            ← Back to Home
+        </a>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main style="min-height:calc(100vh - 68px); display:flex; flex-direction:column; align-items:center; padding:50px 20px 60px; box-sizing:border-box;">
+
+        <!-- PROGRESS BAR -->
+        <div style="width:100%; max-width:615px; background:#e9ebed; border-radius:30px; padding:6px; display:flex; align-items:center; box-sizing:border-box; margin-bottom:25px;">
+
+            <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
+                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; font-size:12px;">1</strong>
+                Registration
+            </div>
+
+            <div style="flex:1; background:white; border-radius:25px; padding:13px 5px; text-align:center; font-size:13px; color:#222;">
+                <strong style="background:black; color:white; border-radius:50%; padding:3px 7px; font-size:12px;">2</strong>
+                Email OTP
+            </div>
+
+            <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
+                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; font-size:12px;">3</strong>
+                Verified
+            </div>
+
+        </div>
+
+
+        <!-- OTP VERIFICATION CARD -->
+        <section style="width:100%; max-width:585px; background:white; border-radius:12px; padding:35px 28px; box-sizing:border-box;">
+
+            <!-- EMAIL ICON -->
+            <div style="text-align:center; margin-bottom:18px;">
+                <div style="width:65px; height:65px; margin:0 auto; background:#e3f5f2; border:4px solid #d1f0eb; border-radius:12px; display:flex; align-items:center; justify-content:center; box-sizing:border-box;">
+                    <span style="font-size:29px; color:#168a80;">✉</span>
+                </div>
+            </div>
+
+
+            <!-- TITLE -->
+            <h1 style="font-size:30px; line-height:1.2; text-align:center; margin:0 0 12px; letter-spacing:-0.7px;">
+                Verify Your Email
+            </h1>
+
+            <p style="font-size:14px; line-height:1.7; color:#666; text-align:center; margin:0 0 20px;">
+                We've sent a verification code to your email address. Enter the six-digit code below to verify your account and complete your registration.
+            </p>
+
+
+            <!-- EMAIL ADDRESS -->
+            <div style="text-align:center; margin-bottom:25px;">
+                <span id="emailDisplay" style="display:inline-block; max-width:100%; overflow-wrap:anywhere; font-size:12px; color:#168a80; background:#e3f5f2; padding:8px 13px; border-radius:20px;">
+                    ✉ Loading email address...
+                </span>
+            </div>
+
+
+            <!-- OTP FORM -->
+            <form id="otpForm">
+
+                <label style="display:block; text-align:center; font-size:12px; font-weight:bold; letter-spacing:1px; margin-bottom:15px;">
+                    ENTER YOUR 6-DIGIT CODE
+                </label>
+
+
+                <!-- SIX OTP BOXES -->
+                <div id="otpBoxes" style="display:flex; justify-content:center; gap:9px; margin-bottom:22px;">
+
+                    <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" required
+                           style="width:45px; height:50px; box-sizing:border-box; background:#f5f7f9; border:1px solid #e1e5e8; border-radius:8px; text-align:center; font-family:Arial; font-size:21px; font-weight:bold; outline-color:#168a80;">
+
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required
+                           style="width:45px; height:50px; box-sizing:border-box; background:#f5f7f9; border:1px solid #e1e5e8; border-radius:8px; text-align:center; font-family:Arial; font-size:21px; font-weight:bold; outline-color:#168a80;">
+
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required
+                           style="width:45px; height:50px; box-sizing:border-box; background:#f5f7f9; border:1px solid #e1e5e8; border-radius:8px; text-align:center; font-family:Arial; font-size:21px; font-weight:bold; outline-color:#168a80;">
+
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required
+                           style="width:45px; height:50px; box-sizing:border-box; background:#f5f7f9; border:1px solid #e1e5e8; border-radius:8px; text-align:center; font-family:Arial; font-size:21px; font-weight:bold; outline-color:#168a80;">
+
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" required
+                           style="width:45px; height:50px; box-sizing:border-box; background:#f5f7f9; border:1px solid #e1e5e8; border-radius:8px; text-align:center; font-family:Arial; font-size:21px; font-weight:bold; outline-color:#168a80;">
+
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" required
+                           style="width:45px; height:50px; box-sizing:border-box; background:#f5f7f9; border:1px solid #e1e5e8; border-radius:8px; text-align:center; font-family:Arial; font-size:21px; font-weight:bold; outline-color:#168a80;">
+
+                </div>
+
+
+                <!-- STATUS MESSAGE -->
+                <p id="otpMessage" role="status" style="display:none; font-size:13px; line-height:1.5; text-align:center; margin:0 0 15px; overflow-wrap:anywhere;"></p>
+
+
+                <!-- VERIFY BUTTON -->
+                <button id="verifyButton" type="submit"
+                        style="width:100%; background:#000; color:white; border:none; border-radius:9px; padding:16px 12px; font-family:Arial; font-size:14px; font-weight:500; cursor:pointer;">
+                    Verify Email →
+                </button>
+
+            </form>
+
+
+            <!-- RESEND CODE -->
+            <p style="text-align:center; font-size:12px; color:#777; margin:20px 0 22px; line-height:1.7;">
+                Didn't receive the code?
+                <button type="button" id="resendButton" disabled
+                        style="border:none; background:none; color:#168a80; font-family:Arial; font-size:12px; font-weight:bold; cursor:pointer;">
+                    Resend code (60s)
+                </button>
+            </p>
+
+
+            <!-- SECURITY NOTICE -->
+            <div style="background:#f0f2f4; padding:15px; border-radius:10px; display:flex; align-items:flex-start; gap:12px;">
+
+                <span style="color:#168a80; font-size:20px;">♧</span>
+
+                <div>
+                    <strong style="display:block; font-size:11px; margin-bottom:6px;">
+                        ACCOUNT SECURITY NOTICE
+                    </strong>
+
+                    <p style="font-size:12px; line-height:1.6; color:#666; margin:0;">
+                        Your verification code helps protect your account. Never share this code with anyone. If you didn't register for FITCHECK, you can safely ignore this email.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseClient = window.supabase.createClient(
+            "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
+            "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
+        );
+
+        const email = new URLSearchParams(window.location.search).get("email");
+        const emailDisplay = document.getElementById("emailDisplay");
+        const otpForm = document.getElementById("otpForm");
+        const otpMessage = document.getElementById("otpMessage");
+        const verifyButton = document.getElementById("verifyButton");
+        const resendButton = document.getElementById("resendButton");
+        const otpInputs = Array.from(
+            document.querySelectorAll("#otpBoxes input")
+        );
+
+        emailDisplay.textContent = email
+            ? "✉ " + email
+            : "Email address missing";
+
+        function showMessage(text, success = false) {
+            otpMessage.textContent = text;
+            otpMessage.style.display = "block";
+            otpMessage.style.color = success ? "#168a80" : "#c62828";
+        }
+
+        // AUTO-ADVANCE AND PASTE OTP
+        otpInputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                input.value = input.value.replace(/\D/g, "").slice(-1);
+
+                if (input.value && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener("keydown", event => {
+                if (event.key === "Backspace" && !input.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+
+            input.addEventListener("paste", event => {
+                event.preventDefault();
+
+                const digits = event.clipboardData
+                    .getData("text")
+                    .replace(/\D/g, "")
+                    .slice(0, 6);
+
+                digits.split("").forEach((digit, i) => {
+                    if (otpInputs[i]) otpInputs[i].value = digit;
+                });
+
+                otpInputs[Math.min(digits.length, 5)].focus();
+            });
+        });
+
+        // VERIFY SIGNUP CODE
+        otpForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            if (!email) {
+                showMessage("Email is missing. Please register again.");
+                return;
+            }
+
+            const token = otpInputs.map(input => input.value).join("");
+
+            if (!/^\d{6}$/.test(token)) {
+                showMessage("Please enter all six digits.");
+                return;
+            }
+
+            verifyButton.disabled = true;
+            verifyButton.textContent = "Verifying...";
+            otpMessage.style.display = "none";
+
+            try {
+                const { data, error } = await supabaseClient.auth.verifyOtp({
+                    email: email,
+                    token: token,
+                    type: "signup"
+                });
+
+                if (error) throw error;
+
+                if (!data.user) {
+                    throw new Error("Verification could not be completed.");
+                }
+
+                showMessage("Email verified successfully! Redirecting...", true);
+
+                window.location.href = "logIn.html";
+
+            } catch (error) {
+                showMessage(error.message || "Verification failed. Please try again.");
+            } finally {
+                verifyButton.disabled = false;
+                verifyButton.textContent = "Verify Email →";
+            }
+        });
+
+        // RESEND SIGNUP CODE
+        let countdown = 60;
+        let countdownTimer;
+
+        function startCountdown() {
+            clearInterval(countdownTimer);
+            countdown = 60;
+            resendButton.disabled = true;
+            resendButton.textContent = "Resend code (60s)";
+
+            countdownTimer = setInterval(() => {
+                countdown--;
+
+                if (countdown <= 0) {
+                    clearInterval(countdownTimer);
+                    resendButton.disabled = false;
+                    resendButton.textContent = "Resend code";
+                } else {
+                    resendButton.textContent = `Resend code (${countdown}s)`;
+                }
+            }, 1000);
+        }
+
+        if (email) {
+            startCountdown();
+            otpInputs[0].focus();
+        } else {
+            verifyButton.disabled = true;
+            resendButton.disabled = true;
+            showMessage("No email address was provided. Please return to registration.");
+        }
+
+        resendButton.addEventListener("click", async () => {
+            if (!email) return;
+
+            resendButton.disabled = true;
+            showMessage("Requesting a new verification code...", true);
+
+            try {
+                const { error } = await supabaseClient.auth.resend({
+                    type: "signup",
+                    email: email
+                });
+
+                if (error) throw error;
+
+                otpInputs.forEach(input => input.value = "");
+                otpInputs[0].focus();
+
+                showMessage("A new code has been requested. Check your inbox and spam folder.", true);
+                startCountdown();
+
+            } catch (error) {
+                showMessage(error.message || "Could not resend the code. Please try again later.");
+                resendButton.disabled = false;
+                resendButton.textContent = "Resend code";
+            }
+        });
+    </script>
+
+</body>
+</html>
