@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Check | Verify Email</title>
+    <link rel="stylesheet" href="verify_email.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <img src="logo.png" alt="Fit Check Logo" class="header-logo">
+            <span class="brand-name">Fit Check</span>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-bar">
+
+            <div class="progress-step">
+                <strong class="step-number step-inactive">1</strong>
+                Registration
+            </div>
+
+            <div class="progress-step active-step">
+                <strong class="step-number step-current">2</strong>
+                Email OTP
+            </div>
+
+            <div class="progress-step">
+                <strong class="step-number step-inactive">3</strong>
+                Verified
+            </div>
+
+        </div>
+
+        <!-- OTP VERIFICATION CARD -->
+        <section class="verification-card">
+
+            <!-- EMAIL ICON -->
+            <div class="icon-container">
+                <div class="email-icon-box">
+                    <span class="email-icon">✉</span>
+                </div>
+            </div>
+
+            <!-- TITLE -->
+            <h1>Verify Your Email</h1>
+
+            <p class="description">
+                We've sent a verification code to your email address.
+                Enter the six-digit code below to verify your account
+                and complete your registration.
+            </p>
+
+            <!-- EMAIL ADDRESS -->
+            <div class="email-display-container">
+                <span id="emailDisplay" class="email-display">
+                    ✉ Loading email address...
+                </span>
+            </div>
+
+            <!-- OTP FORM -->
+            <form id="otpForm">
+
+                <label class="otp-label">
+                    ENTER YOUR 6-DIGIT CODE
+                </label>
+
+                <!-- SIX OTP BOXES -->
+                <div id="otpBoxes" class="otp-boxes">
+
+                    <input type="text" inputmode="numeric" maxlength="1"
+                           autocomplete="one-time-code"
+                           aria-label="Digit 1" required>
+
+                    <input type="text" inputmode="numeric" maxlength="1"
+                           aria-label="Digit 2" required>
+
+                    <input type="text" inputmode="numeric" maxlength="1"
+                           aria-label="Digit 3" required>
+
+                    <input type="text" inputmode="numeric" maxlength="1"
+                           aria-label="Digit 4" required>
+
+                    <input type="text" inputmode="numeric" maxlength="1"
+                           aria-label="Digit 5" required>
+
+                    <input type="text" inputmode="numeric" maxlength="1"
+                           aria-label="Digit 6" required>
+
+                </div>
+
+                <!-- STATUS MESSAGE -->
+                <p id="otpMessage" class="otp-message"
+                   role="status" aria-live="polite"></p>
+
+                <!-- VERIFY BUTTON -->
+                <button id="verifyButton" type="submit" class="verify-button">
+                    Verify Email →
+                </button>
+
+            </form>
+
+            <!-- RESEND CODE -->
+            <p class="resend-text">
+                Didn't receive the code?
+
+                <button type="button" id="resendButton" disabled>
+                    Resend code (60s)
+                </button>
+            </p>
+
+            <!-- SECURITY NOTICE -->
+            <div class="security-notice">
+
+                <span class="security-icon">♧</span>
+
+                <div>
+                    <strong class="security-title">
+                        ACCOUNT SECURITY NOTICE
+                    </strong>
+
+                    <p>
+                        Your verification code helps protect your account.
+                        Never share this code with anyone. If you didn't
+                        register for FITCHECK, you can safely ignore this email.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="verify_email.js"></script>
+
+</body>
+</html>

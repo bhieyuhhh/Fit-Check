@@ -1,115 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fit Check | Email Verified</title>
+    <link rel="stylesheet" href="verified.css">
 </head>
 
-<body style="margin:0; font-family:Arial, Helvetica, sans-serif; background:#f5f7f9; color:#252525;">
+<body>
 
     <!-- HEADER -->
-    <header style="height:68px; background:white; display:flex; align-items:center; justify-content:space-between; padding:0 5%; border-bottom:1px solid #e9ecef; box-sizing:border-box;">
+    <header class="header">
 
-        <div style="display:flex; align-items:center; gap:12px;">
-            <img src="logo.png" alt="Fit Check Logo" style="width:40px; height:40px; object-fit:contain;">
-            <span style="font-size:20px; font-weight:500;">Fit Check</span>
+        <div class="brand">
+            <img src="logo.png" alt="Fit Check Logo" class="header-logo">
+            <span class="brand-name">Fit Check</span>
         </div>
 
-        <a href="index.html" style="font-size:14px; color:#555; text-decoration:none;">
+        <a href="index.html" class="back-link">
             ← Back to Home
         </a>
 
     </header>
 
-
     <!-- MAIN CONTENT -->
-    <main style="min-height:calc(100vh - 68px); display:flex; flex-direction:column; align-items:center; padding:50px 20px 60px; box-sizing:border-box;">
+    <main class="main-content">
 
-        <!-- PROGRESS BAR: SAME SIZE AS OTP PAGE -->
-        <div style="width:100%; max-width:615px; background:#e9ebed; border-radius:30px; padding:6px; display:flex; align-items:center; box-sizing:border-box; margin-bottom:25px;">
+        <!-- PROGRESS BAR -->
+        <div class="progress-bar">
 
-            <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
-                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; font-size:12px;">1</strong>
+            <div class="progress-step">
+                <strong class="step-number step-inactive">1</strong>
                 Registration
             </div>
 
-            <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
-                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; font-size:12px;">2</strong>
+            <div class="progress-step">
+                <strong class="step-number step-inactive">2</strong>
                 Email OTP
             </div>
 
-            <div style="flex:1; background:white; border-radius:25px; padding:13px 5px; text-align:center; font-size:13px; color:#222;">
-                <strong style="background:black; color:white; border-radius:50%; padding:3px 7px; font-size:12px;">3</strong>
+            <div class="progress-step active-step">
+                <strong class="step-number step-current">3</strong>
                 Verified
             </div>
 
         </div>
 
-
-        <!-- VERIFIED CARD: SAME WIDTH AND PADDING AS OTP CARD -->
-        <section style="width:100%; max-width:585px; background:white; border-radius:12px; padding:35px 28px; box-sizing:border-box; box-shadow:0 8px 18px rgba(0,0,0,0.08);">
+        <!-- VERIFIED CARD -->
+        <section class="verified-card">
 
             <!-- SUCCESS ICON -->
-            <div style="text-align:center; margin-bottom:18px;">
+            <div class="success-icon-container">
 
-                <div style="width:130px; height:130px; margin:0 auto; border-radius:50%; background:radial-gradient(circle,#c8f9f0 0%,#defaf5 52%,#ffffff 76%); display:flex; align-items:center; justify-content:center;">
+                <div class="success-icon-middle">
 
-                    <div style="width:90px; height:90px; border-radius:50%; background:rgba(22,138,128,0.13); display:flex; align-items:center; justify-content:center;">
-
-                        <div style="width:68px; height:68px; border-radius:50%; background:#087f75; display:flex; align-items:center; justify-content:center;">
-
-                            <span style="font-size:39px; color:white; line-height:1;">✓</span>
-
-                        </div>
-
+                    <div class="success-icon-inner">
+                        <span class="checkmark">✓</span>
                     </div>
 
                 </div>
 
             </div>
 
-
             <!-- SUCCESS MESSAGE -->
-            <h1 style="font-size:30px; line-height:1.2; text-align:center; margin:0 0 8px; letter-spacing:-0.7px;">
-                Email Verified Successfully
-            </h1>
+            <h1>Email Verified Successfully</h1>
 
-            <p style="font-size:14px; line-height:1.7; color:#666; text-align:center; margin:0 auto 22px; max-width:410px;">
-                Your Fit Check account is ready. Your secure identity token has been issued and stored in the localized enclave.
+            <p class="success-description">
+                Your Fit Check account is ready. Your secure identity token
+                has been issued and stored in the localized enclave.
             </p>
 
-
             <!-- VERIFIED CREDENTIAL -->
-            <div style="background:#f0f2f4; padding:15px 12px; border-radius:12px; margin-bottom:14px;">
+            <div class="credential-card">
 
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <div class="credential-header">
 
-                    <span style="font-size:11px; font-weight:bold; color:#555;">
+                    <span class="credential-label">
                         VERIFIED CREDENTIAL
                     </span>
 
-                    <span style="font-size:11px; font-weight:bold; color:#087f75; white-space:nowrap;">
+                    <span class="confirmed-label">
                         ● CONFIRMED
                     </span>
 
                 </div>
 
-                <div style="background:white; border-radius:8px; padding:10px; display:flex; align-items:center; gap:12px;">
+                <div class="credential-content">
 
-                    <div id="userInitials" style="width:38px; height:38px; flex-shrink:0; border-radius:50%; background:#172237; color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600;">
+                    <div id="userInitials" class="user-initials">
                         FC
                     </div>
 
-                    <div style="min-width:0; flex:1;">
+                    <div class="user-details">
 
-                        <p id="userName" style="font-size:13px; font-weight:bold; margin:0 0 5px; overflow-wrap:anywhere;">
+                        <p id="userName" class="user-name">
                             FITCHECK User
                         </p>
 
-                        <p style="font-size:11px; color:#666; margin:0; overflow-wrap:anywhere;">
-                            <span style="color:#168a80;">✉</span>
+                        <p class="user-email">
+                            <span class="email-symbol">✉</span>
                             <span id="userEmail">Your verified email</span>
                         </p>
 
@@ -119,33 +108,31 @@
 
             </div>
 
-
             <!-- CLASSIFICATION PIPELINE NOTICE -->
-            <div style="background:#f0f2f4; padding:15px; border-radius:10px; display:flex; align-items:flex-start; gap:12px; margin-bottom:14px;">
+            <div class="pipeline-notice">
 
-                <div style="width:35px; height:35px; flex-shrink:0; border-radius:8px; background:#e3f5f2; display:flex; align-items:center; justify-content:center;">
-
-                    <span style="color:#168a80; font-size:20px;">⬟</span>
-
+                <div class="pipeline-icon-container">
+                    <span class="pipeline-icon">⬟</span>
                 </div>
 
-                <div style="min-width:0; flex:1;">
+                <div class="pipeline-content">
 
-                    <strong style="display:block; font-size:13px; line-height:1.5; margin-bottom:5px;">
+                    <strong class="pipeline-title">
                         Neural Classification Pipeline Activated
                     </strong>
 
-                    <p style="font-size:12px; line-height:1.6; color:#666; margin:0;">
-                        Your credentials and clothing classification workspace have been activated. You now have secure access to the neural clothing scanning pipeline.
+                    <p>
+                        Your credentials and clothing classification workspace
+                        have been activated. You now have secure access to the
+                        neural clothing scanning pipeline.
                     </p>
 
                 </div>
 
             </div>
 
-
             <!-- CONTINUE TO LOGIN -->
-            <button type="button" onclick="window.location.href='logIn.html'" style="width:100%; background:#000; color:white; border:none; border-radius:9px; padding:16px 12px; font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:500; cursor:pointer;">
+            <button type="button" id="loginButton" class="login-button">
                 Continue to Log In →
             </button>
 
@@ -153,33 +140,7 @@
 
     </main>
 
-
-    <!-- DISPLAY USER EMAIL -->
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const email = params.get("email");
-
-        if (email) {
-            document.getElementById("userEmail").textContent = email;
-
-            const username = email.split("@")[0];
-
-            document.getElementById("userName").textContent = username;
-
-            const initials = username
-                .replace(/[^a-zA-Z0-9 ]/g, " ")
-                .trim()
-                .split(/\s+/)
-                .map(word => word[0])
-                .join("")
-                .substring(0, 2)
-                .toUpperCase();
-
-            if (initials) {
-                document.getElementById("userInitials").textContent = initials;
-            }
-        }
-    </script>
+    <script src="verified.js"></script>
 
 </body>
 </html>
