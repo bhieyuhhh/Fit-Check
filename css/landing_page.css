@@ -14,9 +14,14 @@ body {
     font-size: 15px; line-height: 1.6;
 }
 
+/* ----------------------------------------------------
+   CLICKABLE TEXT LINKS & FOOTER HOVER (Teal Accent)
+   ---------------------------------------------------- */
 a {
     text-decoration: none;
     color: inherit;
+    position: relative;
+    transition: color 0.2s ease;
 }
 
 img {
@@ -63,20 +68,37 @@ img {
     background: #e8f0fe; color: #11182d;
 }
 
-/* BUTTONS */
+/* ----------------------------------------------------
+   BUTTONS HOVER EFFECTS (Reference style from Log In)
+   ---------------------------------------------------- */
 .button {
     display: inline-block; padding: 12px 22px;
     border: 1px solid #d6e0ec; border-radius: 8px;
     font-size: 14px; text-align: center; font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
 }
 
 .button-dark {
     background: #11182d; color: white;
+    border-color: #11182d;
+}
+
+.button-dark:hover {
+    background: #1e293b;
+    border-color: #1e293b;
 }
 
 .button-light,
 .button-white {
     background: white; color: #11182d;
+    border-color: #d6e0ec;
+}
+
+.button-light:hover,
+.button-white:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
 }
 
 .nav-button {
@@ -91,7 +113,7 @@ img {
 .btn-icon {
     width: 15px; height: 15px;
     object-fit: contain; vertical-align: middle; margin-left: 6px;
-    }
+}
 
 /* HOME*/
 .hero {
@@ -346,6 +368,13 @@ img {
 .footer-note,
 .footer-links a {
     color: #718097; font-size: 13px;
+}
+
+/* Footer links hover style matching the teal accent reference photo */
+.footer-links a:hover {
+    color: #168a80;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .footer-links {
