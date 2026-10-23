@@ -1,0 +1,69 @@
+// Step 1 – Upload Clothing
+(() => {
+  // If the user comes back from Step 2 (Cancel / Back), show the photo they already picked
+  const saved = fcLoad('fitcheck.image');
+  let state = saved
+    ? { src: saved, name: fcLoad('fitcheck.name') || 'photo.jpg', size: fcLoad('fitcheck.size') || '' }
+    : { src: '', name: '', size: '' };
+
+  function render() {
+    const has = !!state.src;
+    $('previewState').classList.toggle('is-empty', !has);
+    $('classifyBtn').classList.toggle('blocked', !has);
+    $('badgeText').textContent = has ? 'Ready to scan' : 'No photo yet';
+    if (!has) { $('previewImg').removeAttribute('src'); return; }
+    $('previewImg').src = state.src;
+    $('fileName').textContent = state.name;
+    $('fileSize').textContent = state.size ? '(' + state.size + ')' : '';
+  }
+
+  function loadFile(file) {
+    if (!file || !file.type.startsWith('image/')) return toast('Please choose an image file');
+    const r = new FileReader();
+    r.onload = () => { state = { src: r.result, name: file.name, size: (file.size / 1048576).toFixed(1) + ' MB' }; render(); };
+    r.readAsDataURL(file);
+  }
+
+  $('galleryBtn').onclick = () => $('fileInput').click();
+  $('changeBtn').onclick = () => $('fileInput').click();
+  $('fileInput').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
+  $('removeBtn').onclick = () => { state = { src: '', name: '', size: '' }; fcSave('fitcheck.image', ''); render(); toast('Photo removed'); };
+  $('expandBtn').onclick = () => $('frame').classList.toggle('zoom');
+  document.onkeydown = e => { if (e.key === 'Escape') $('frame').classList.remove('zoom'); };
+
+  // Drag & drop onto the preview frame
+  const frame = $('frame');
+  ['dragenter', 'dragover'].forEach(ev => frame.addEventListener(ev, e => e.preventDefault()));
+  frame.addEventListener('drop', e => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+
+  // Camera
+  let stream;
+  const stopCam = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; $('camModal').hidden = true; };
+  $('cameraBtn').onclick = async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('Camera is not supported here');
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      $('video').srcObject = stream; $('camModal').hidden = false;
+    } catch { toast('Camera permission denied'); }
+  };
+  $('camCancel').onclick = stopCam;
+  $('camSnap').onclick = () => {
+    const v = $('video'), c = document.createElement('canvas');
+    c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+    const src = c.toDataURL('image/jpeg', .9);
+    state = { src, name: 'camera_' + Date.now() + '.jpg', size: (src.length * .75 / 1048576).toFixed(1) + ' MB' };
+    stopCam(); render();
+  };
+
+  // Classify Clothing -> needs a photo first, then opens the Classification Process page (step 2)
+  $('classifyBtn').onclick = async () => {
+    if (!state.src) return toast('Upload a photo before you proceed');
+    $('classifyBtn').disabled = true; $('ctaText').textContent = 'Preparing…';
+    fcSave('fitcheck.image', await fcShrink(state.src));
+    fcSave('fitcheck.name', state.name);
+    fcSave('fitcheck.size', state.size);
+    window.location.href = 'classification.html';
+  };
+
+  render();
+})();

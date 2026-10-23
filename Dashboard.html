@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check – Home</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/Dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="dashboard.html">
+    <!-- Put your logo file at images/logo.png -->
+    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+    <span>Fit Check</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-btn active" href="dashboard.html" aria-current="page">Home</a>
+    <a class="nav-btn" href="upload.html">Upload</a>
+    <a class="nav-btn" href="history.html">History</a>
+  </nav>
+  <div class="user">
+    <span id="userName" class="user-name"></span>
+    <button class="avatar" id="avatarBtn" aria-label="Account menu">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </button>
+    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+    <div class="menu" id="menu" hidden>
+      <button>Profile</button><button>Settings</button><button>Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <h1 class="h1-home">Welcome to Fit Check</h1>
+  <p class="logged">Logged in as <b data-user></b></p>
+
+  <section class="hero">
+    <div class="hero-top">
+      <span class="h-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></span>
+      <span class="pill studio">CV STUDIO</span>
+      <span class="pill" id="latency">Inference Latency: 142ms</span>
+    </div>
+    <h2>Analyze New Clothing</h2>
+    <p>Upload or snap a single clothing to determine category and gender classification with neural precision</p>
+    <a class="go-btn" href="upload.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Upload Clothing Image <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-top"><span class="lab">SCANS</span><span class="s-ico2"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V10M12 21V4M19 21v-7"/></svg></span></div>
+      <div class="val"><span id="scanCount">28</span><span class="delta" id="scanDelta">+4 this week</span></div>
+      <div class="meter"><i id="scanMeter" style="width:70%"></i></div>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="lab">AVG CONF.</span><span class="s-ico2"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span></div>
+      <div class="val"><span id="confValue">94.8%</span></div>
+      <div class="meter blue"><i id="confMeter" style="width:94.8%"></i></div>
+    </div>
+  </section>
+
+  <div class="lower">
+    <section>
+      <div class="sec-head"><h3>Recent Classification</h3><span class="when" id="whenText">Today, 2:15 PM</span></div>
+      <article class="recent">
+        <div class="thumb">
+          <img id="recentI" src="images/long sleeves.png" alt="Latest classified clothing">
+          <span class="tag-latest">LATEST</span><span class="tag-scan" id="scanTag">Scan #28</span>
+        </div>
+        <div class="info">
+          <span class="k">GARMENT CATEGORY</span>
+          <h4 class="cat" id="recentCat">Shirt / Button-Up</h4>
+          <div class="chips">
+            <span class="chip"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M9 19h6"/></svg><span id="recentGender">Female</span></span>
+            <span class="chip"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span id="recentConf">96% Conf.</span></span>
+          </div>
+          <span class="top-match">TOP MATCH</span>
+          <div class="meter"><i id="topMeter" style="width:96%"></i></div>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <div class="sec-head"><h3>Quick Actions &amp; Tools</h3></div>
+      <a class="quick" href="history.html">
+        <span class="q-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>
+        <span class="q-txt"><b>View Full History</b><small id="historyCount">Browse all 28 indexed garments</small></span>
+        <span class="go"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/Dashboard.js"></script>
+</body>
+</html>
