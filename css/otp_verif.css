@@ -291,6 +291,12 @@ body {
     cursor: pointer;
     padding: 0;
     font-size: 13px;
+    text-decoration: none;
+}
+
+/* Hover line when hovering over enabled Resend Code button */
+.resend-btn:not(:disabled):hover {
+    text-decoration: underline;
 }
 
 .resend-btn:disabled {
@@ -337,7 +343,7 @@ body {
 
 .advisory-text {
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.6;
     color: #666;
     margin: 0;
 }

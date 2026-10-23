@@ -64,7 +64,7 @@ img {
 }
 
 .back-link:hover {
-    color: #168a80; /* Matched with login page hover effect */
+    color: #168a80; 
 }
 
 /* MAIN CONTAINER */
@@ -203,36 +203,25 @@ img {
     color: #222;
 }
 
-/* INFO BOX */
-.info-box {
+/* INFO BOX (Matched with Register Page `.otp-information`) */
+.otp-information {
     background: #f0f2f4;
-    padding: 15px;
+    padding: 14px;
     border-radius: 10px;
     display: flex;
     align-items: flex-start;
     gap: 12px;
     margin-bottom: 24px;
-    border: 1px solid #eef0f2;
 }
 
-.info-icon-wrapper {
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    background: #e3f5f2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.info-icon {
+.otp-icon {
     color: #168a80;
-    font-size: 16px;
+    font-size: 20px;
+    flex-shrink: 0;
 }
 
-.info-text {
-    font-size: 12px;
+.otp-information p {
+    font-size: 13px;
     line-height: 1.6;
     color: #666;
     margin: 0;
