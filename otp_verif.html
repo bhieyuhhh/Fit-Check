@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Check | Enter Verification Code</title>
+    <link rel="stylesheet" href="css/otp_verif.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Fit Check Logo" class="logo-img">
+            <span class="logo-text">Fit Check</span>
+        </div>
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- PROGRESS BAR / STEPPER -->
+        <div class="stepper-container">
+            <div class="step">
+                <strong class="step-badge">1</strong>
+                Email Recovery
+            </div>
+            <div class="step active">
+                <strong class="step-badge active-badge">2</strong>
+                Email OTP
+            </div>
+            <div class="step">
+                <strong class="step-badge">3</strong>
+                New Password
+            </div>
+            <div class="step">
+                <strong class="step-badge">4</strong>
+                Verified
+            </div>
+        </div>
+
+        <!-- VERIFICATION CARD -->
+        <section class="card">
+
+            <!-- ICON WRAPPER -->
+            <div class="icon-header-container">
+                <div class="icon-circle">
+                    <span class="mail-icon">✉</span>
+                    <span class="lock-badge">🔒</span>
+                </div>
+            </div>
+
+            <!-- TITLE & DESCRIPTION -->
+            <h1 class="card-title">Enter Verification Code</h1>
+            <p class="card-desc">
+                We sent a 6-digit recovery code to your registered email address.
+            </p>
+
+            <!-- MASKED EMAIL BADGE -->
+            <div class="email-badge-container">
+                <div class="email-badge">
+                    <span class="at-icon">@</span>
+                    <span id="userEmail" class="email-text">ju**nd*lac**z@example.com</span>
+                    <a href="forgot_pass.html" class="edit-link">EDIT ✏️</a>
+                </div>
+            </div>
+
+            <!-- OTP FORM -->
+            <form id="otpForm">
+                
+                <div class="otp-inputs-container">
+                    <input type="text" maxlength="1" pattern="[0-9]" class="otp-input" value="7" autofocus required />
+                    <input type="text" maxlength="1" pattern="[0-9]" class="otp-input" value="1" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" class="otp-input" value="9" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" class="otp-input" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" class="otp-input" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" class="otp-input" required />
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="submit-btn">
+                    Verify Code →
+                </button>
+
+            </form>
+
+            <!-- RESEND CODE PROMPT -->
+            <p class="resend-prompt">
+                Didn't receive the code? 
+                <button type="button" id="resendBtn" class="resend-btn" disabled>
+                    Resend in <span id="timer">00:51</span>
+                </button>
+            </p>
+
+            <!-- SECURITY ADVISORY BOX -->
+            <div class="advisory-box">
+                <div class="advisory-icon-wrapper">
+                    <span class="info-icon">ℹ</span>
+                </div>
+                <div class="advisory-content">
+                    <strong class="advisory-title">SECURITY ADVISORY</strong>
+                    <p class="advisory-text">
+                        Check your spam or junk folder if the message does not appear within 1 minute. Single-use verification codes expire strictly after 10 minutes.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Supabase CDN & Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/otp_verif.js"></script>
+</body>
+</html>

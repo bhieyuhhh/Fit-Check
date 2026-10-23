@@ -1,0 +1,307 @@
+/* Global Reset & Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7f9;
+    color: #252525;
+}
+
+/* Header */
+.header {
+    height: 68px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.back-link {
+    font-size: 14px;
+    color: #555;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #000;
+}
+
+/* Main Container */
+.main-container {
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+}
+
+/* Stepper Bar */
+.stepper-container {
+    width: 100%;
+    max-width: 615px;
+    background: #e9ebed;
+    border-radius: 30px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    padding: 10px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.step.active {
+    background: white;
+    border-radius: 25px;
+    padding: 13px 5px;
+    color: #222;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.step-badge {
+    background: #dfe1e3;
+    border-radius: 50%;
+    padding: 3px 7px;
+    font-size: 12px;
+    color: #444;
+}
+
+.step-badge.active-badge {
+    background: black;
+    color: white;
+}
+
+/* Card */
+.card {
+    width: 100%;
+    max-width: 585px;
+    background: white;
+    border-radius: 12px;
+    padding: 35px 32px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* Top Icon Header */
+.icon-header-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.icon-circle {
+    width: 64px;
+    height: 64px;
+    background: #f0f2f4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 26px;
+}
+
+.lock-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #4cd9c0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    border: 2px solid white;
+}
+
+/* Typography */
+.card-title {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+    color: #111;
+}
+
+.card-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
+    text-align: center;
+    margin: 0 0 18px;
+}
+
+/* Masked Email Badge */
+.email-badge-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.email-badge {
+    background: #f0f2f4;
+    border-radius: 20px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #333;
+}
+
+.at-icon {
+    color: #168a80;
+    font-weight: bold;
+}
+
+.edit-link {
+    color: #168a80;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.edit-link:hover {
+    text-decoration: underline;
+}
+
+/* OTP Code Box Inputs */
+.otp-inputs-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.otp-input {
+    width: 52px;
+    height: 60px;
+    background: #f0f2f4;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #111;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.otp-input:focus {
+    background: #ffffff;
+    border-color: #000000;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 16px 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover {
+    background: #222;
+}
+
+/* Resend Prompt */
+.resend-prompt {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin: 20px 0 24px;
+}
+
+.resend-btn {
+    background: none;
+    border: none;
+    color: #168a80;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    font-size: 13px;
+}
+
+.resend-btn:disabled {
+    color: #168a80;
+    cursor: default;
+}
+
+/* Security Advisory Box */
+.advisory-box {
+    background: #f0f2f4;
+    padding: 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.advisory-icon-wrapper {
+    color: #168a80;
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.advisory-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.advisory-title {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #168a80;
+}
+
+.advisory-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #666;
+    margin: 0;
+}

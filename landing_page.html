@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Check | Clothing Classifier</title>
+
+    <link rel="stylesheet" href="./css/landing_page.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="site-header"> 
+        <div class="brand-container">
+            <img src="images/logo.png" alt="Fit Check Logo" class="brand-img">
+            <span class="brand-title">Fit Check</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#home" class="nav-link active" id="homeNav">Home</a>
+            <a href="#categories" class="nav-link" id="catNav">Classification Categories</a>
+            <a href="#how-it-works" class="nav-link" id="howNav">How It Works</a>
+        </nav>
+
+        <a href="#get-started" class="button button-dark nav-button">
+            Get Started <span>→</span></a>
+    </header>
+    <main>
+        <!-- Home Scroll Target Anchor & Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="hero-tag">CLOTHING IMAGE CLASSIFICATION</span>
+                <h1> Upload. Classify.<br> Know Your Fit. </h1>
+                <p class="hero-description">
+                    Identify clothing categories and determine whether an item
+                    is classified as Female or Male with analytical precision. </p>
+                <div class="hero-actions">
+                    <a href="#get-started" class="button button-dark">
+                        Log In <span>→</span> </a>
+                    <a href="#get-started" class="button button-light"> 
+                        Register <span>👤</span> </a>
+                </div>
+            </div>
+
+            <!-- Clothing Classification -->
+            <div class="preview-area">
+                <span class="preview-label">Morphology</span>
+                <div class="preview-card">
+                    <div class="shirt-photo">
+                        <img src="images/long sleeves.png" alt="Light blue button-down shirt">
+                        <span class="image-tag"> IMG_8421.jpg </span>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-heading">
+                            <span>♧ CLOTHING TYPE</span>
+                            <b>Top Layer</b>
+                        </div>
+                        <h3>SHIRT / BLOUSE</h3>
+                        <p> Casual Button-Down / Long Sleeve </p>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-heading">
+                            GENDER CLASSIFICATION
+                        </div>
+                        <h3>FEMALE</h3>
+                        <p> Tailored details, contoured and waist silhouette </p>
+                    </div>
+                    <p class="verified"> <span>●</span> Classified by Fit Check </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classification Categories -->
+        <section class="section categories" id="categories">
+            <div class="section-heading">
+                <h2>Classification Categories</h2>
+                <p> Trained on high-definition flat-lay garment taxonomy
+                    and gender classification indicators. </p>
+            </div>
+            <div class="category-grid">
+                <!-- Shirt -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/shirt.png" alt="White shirt">
+                        <span class="confidence">98.4%</span>
+                    </div>
+                    <div class="category-title">
+                        <h3>Shirt</h3>
+                        <span class="tag tag-green">Unisex</span>
+                    </div>
+                    <p class="category-type"> Upper Body • Tops </p>
+                    <p> Casual button-downs, t-shirts, oxford collars,
+                        and linear non-contoured draped cuts. </p>
+                </article>
+
+                <!-- Blouse -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/blouse.png" alt="Cream blouse">
+                        <span class="confidence">98.8%</span>
+                    </div>
+                    <div class="category-title">
+                        <h3>Blouse</h3>
+                        <span class="tag tag-purple">Female</span>
+                    </div>
+                    <p class="category-type"> Upper Body • Tailored </p>
+                    <p> Contoured waistlines, delicate pleats, darts,
+                        feminine necklines, and fluid silhouette shapes. </p>
+                </article>
+
+                <!-- Pants -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/pants.png" alt="Dark trousers">
+                        <span class="confidence">97.9%</span>
+                    </div>
+                    <div class="category-title">
+                        <h3>Pants</h3>
+                        <span class="tag tag-green">Unisex</span>
+                    </div>
+                    <p class="category-type"> Lower Body • Trousers </p>
+                    <p> Straight-leg wool blends, denim, chinos, pleated
+                        slacks, and structured high or mid-rise waistbands. </p>
+                </article>
+
+                <!-- Skirt -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/skirt.png" alt="Pleated skirt">
+                        <span class="confidence">99.1%</span>
+                    </div>
+                    <div class="category-title">
+                        <h3>Skirt</h3>
+                        <span class="tag tag-purple">Female</span>
+                    </div>
+                    <p class="category-type"> Lower Body • Flared / Pleated </p>
+                    <p> A-line flared cuts, knife-pleated skirts, pencils,
+                        and flared silhouettes with defined narrow waist lines. </p>
+                </article>
+
+                <!-- Dress -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/dress.png" alt="Neutral dress">
+                        <span class="confidence">98.6%</span>
+                    </div>
+                    <div class="category-title">
+                        <h3>Dress</h3>
+                        <span class="tag tag-purple">Female</span>
+                    </div>
+                    <p class="category-type"> Full Body • One-Piece </p>
+                    <p> Sculpted bodices with integrated skirts, continuous
+                        structural drapery, midi, and maxi one-piece items. </p>
+                </article>
+
+                <!-- Jacket -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/jacket.png" alt="Dark structured jacket">
+                        <span class="confidence">95.7%</span>
+                    </div>
+                    <div class="category-title">
+                        <h3>Jacket</h3>
+                        <span class="tag tag-green">Unisex</span>
+                    </div>
+                    <p class="category-type"> Outerwear • Structured </p>
+                    <p> Broad shoulders, tailored single-breasted coats,
+                        windbreakers, blazers, and structured outerwear layers. </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- How Fit Check Works -->
+        <section class="section how-it-works" id="how-it-works">
+            <div class="section-heading">
+                <h2>How Fit Check Works</h2>
+                <p> A seamless 4-step workflow engineered for instant visual
+                    garment attribution and<br class="desktop-break">
+                    taxonomic classification.</p>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Register</h3>
+                    <p> Create your Fit Check account to get started. </p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Log In</h3>
+                    <p> Log in to access your personalized classification features. </p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Upload Clothing</h3>
+                    <p> Upload a clear flat-lay photo of your chosen clothing item. </p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">04</span>
+                    <h3> Get Classification </h3>
+                    <p> View the identified clothing type and gender classification. </p>
+                </article>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="call-to-action" id="get-started">
+                <span class="cta-icon">♧</span>
+                <h2>Ready to Classify Your Wardrobe?</h2>
+                <p> Join Fit Check today to start scanning garments with
+                    automated classification<br class="desktop-break">
+                    models. </p>
+                <a href="#" class="button button-white"> Get Started Now </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-about">
+                <a href="#home" class="brand">
+                    <span class="brand-mark">FC</span>
+                    <span class="brand-name"> Fit Check </span></a>
+                <p> Intelligent clothing taxonomy and structural morphology
+                    attribution engine built for fashion archival and
+                    computer vision research. </p>
+                <span class="footer-note"> ♧ Clothing Image Classification </span>
+            </div>
+            <div class="footer-links">
+                <h4>APPLICATION</h4>
+                <a href="#home">Home</a>
+                <a href="#categories">Classification Categories</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+            <div class="footer-links">
+                <h4>GET STARTED</h4>
+                <a href="get-started">Create an Account</a>
+                <a href="get-started">Log In</a>
+            </div>
+        </div>
+        <p class="copyright"> © 2026 Fit Check. All rights reserved. </p>
+    </footer>
+    <script src="./js/landing_page.js"></script>
+</body>
+</html>
