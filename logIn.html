@@ -4,162 +4,127 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fit Check | Login</title>
+    <link rel="stylesheet" href="logIn.css">
 </head>
 
-<body style="margin:0; font-family:Arial, Helvetica, sans-serif; background:#f5f7f9; color:#252525;">
+<body>
 
     <!-- HEADER -->
-    <header style="height:68px; background:white; display:flex; align-items:center; justify-content:space-between; padding:0 5%; border-bottom:1px solid #e9ecef; box-sizing:border-box;">
-
-        <div style="display:flex; align-items:center; gap:12px;">
-            <img src="logo.png" alt="Fit Check Logo"
-                 style="width:40px; height:40px; object-fit:contain;">
-
-            <span style="font-size:20px; font-weight:500;">Fit Check</span>
+    <header class="header">
+        <div class="brand">
+            <img src="logo.png" alt="Fit Check Logo" class="header-logo">
+            <span class="brand-name">Fit Check</span>
         </div>
 
-        <a href="index.html"
-           style="font-size:14px; color:#555; text-decoration:none;">
-            ← Back to Home
-        </a>
+        <a href="index.html" class="back-link">← Back to Home</a>
     </header>
 
-
     <!-- MAIN CONTENT -->
-    <main style="min-height:calc(100vh - 68px); display:flex; align-items:center; justify-content:center; padding:40px 20px; box-sizing:border-box;">
+    <main class="main-content">
 
         <!-- LOGIN CARD -->
-        <section style="width:100%; max-width:585px; background:white; border-radius:12px; padding:35px 28px; box-sizing:border-box;">
+        <section class="login-card">
 
-            <!-- LOGO -->
-            <div style="text-align:center; margin-bottom:18px;">
-                <img src="logo.png" alt="Fit Check Logo"
-                     style="width:90px; height:90px; object-fit:contain;">
+            <div class="logo-container">
+                <img src="logo.png" alt="Fit Check Logo" class="main-logo">
             </div>
 
-            <!-- TITLE -->
-            <h1 style="font-size:32px; line-height:1.2; text-align:center; margin:0 0 10px; letter-spacing:-0.7px;">
-                Welcome Back
-            </h1>
+            <h1>Welcome Back</h1>
 
-            <p style="font-size:15px; line-height:1.6; color:#666; text-align:center; margin:0 0 28px;">
+            <p class="description">
                 Log in to authenticate your session and access clothing classification features.
             </p>
 
-
-            <form action="#" method="post">
+            <form id="loginForm">
 
                 <!-- EMAIL ADDRESS -->
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-
-                    <label for="email" style="font-size:14px; font-weight:bold;">
-                        Email Address <span style="color:#e53935;">*</span>
+                <div class="label-row">
+                    <label for="email">
+                        Email Address <span class="required">*</span>
                     </label>
 
-                    <span style="font-size:12px; color:#555; background:#e9ebed; padding:5px 10px; border-radius:5px; white-space:nowrap;">
-                        REQUIRED
-                    </span>
+                    <span class="required-badge">REQUIRED</span>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:12px; border:1px solid #eeeeee; border-radius:8px; padding:14px 12px; margin-bottom:22px; box-sizing:border-box;">
+                <div class="input-container">
+                    <span class="input-icon">✉</span>
 
-                    <span style="font-size:20px; color:#777;">✉</span>
-
-                    <input type="email" id="email" name="email"
-                           placeholder="e.g. juan.delacruz@example.com"
-                           autocomplete="email" required
-                           style="width:100%; min-width:0; border:none; outline:none; font-family:Arial; font-size:15px; background:transparent; color:#222;">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="e.g. juan.delacruz@example.com"
+                        autocomplete="email"
+                        required
+                    >
                 </div>
 
-                <!-- PASSWORD LABEL -->
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-
-                    <label for="password" style="font-size:14px; font-weight:bold;">
-                        Password <span style="color:#e53935;">*</span>
+                <!-- PASSWORD -->
+                <div class="label-row password-label-row">
+                    <label for="password">
+                        Password <span class="required">*</span>
                     </label>
 
-                    <a href="forgot-password.html"
-                       style="font-size:13px; color:#168a80; text-decoration:none;">
+                    <a href="forgot-password.html" class="forgot-link">
                         Forgot Password?
                     </a>
                 </div>
 
+                <div class="input-container password-container">
+                    <span class="input-icon">♙</span>
 
-                <!-- PASSWORD INPUT -->
-                <div style="display:flex; align-items:center; gap:12px; border:1px solid #eeeeee; border-radius:8px; padding:14px 12px; margin-bottom:24px; box-sizing:border-box;">
-
-                    <span style="font-size:20px; color:#777;">♙</span>
-
-                    <input type="password" id="password" name="password"
-                           placeholder="Enter your password"
-                           autocomplete="current-password" required
-                           style="width:100%; min-width:0; border:none; outline:none; font-family:Arial; font-size:15px; background:transparent; color:#222;">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
                 </div>
 
+                <!-- ERROR / STATUS MESSAGE -->
+                <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
 
                 <!-- LOGIN BUTTON -->
-                <button type="submit"
-                        style="width:100%; background:#000; color:white; border:none; border-radius:9px; padding:17px 12px; font-family:Arial; font-size:15px; font-weight:500; cursor:pointer;">
+                <button type="submit" id="loginButton" class="login-button">
                     Log In →
                 </button>
 
             </form>
 
-
             <!-- DIVIDER -->
-            <div style="display:flex; align-items:center; gap:12px; margin:22px 0;">
-
-                <div style="height:1px; flex:1; background:#e0e3e7;"></div>
-
-                <span style="font-size:12px; color:#888; white-space:nowrap;">
-                    OR CONTINUE WITH
-                </span>
-
-                <div style="height:1px; flex:1; background:#e0e3e7;"></div>
-
+            <div class="divider">
+                <div></div>
+                <span>OR CONTINUE WITH</span>
+                <div></div>
             </div>
 
-
             <!-- GOOGLE LOGIN -->
-            <button type="button"
-                    style="width:100%; background:#f0f0f0; color:#252525; border:none; border-radius:9px; padding:15px; font-family:Arial; font-size:14px; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:10px;">
-
-                <span style="font-size:19px; font-weight:bold; color:#4285F4;">G</span>
-
+            <button type="button" id="googleLoginButton" class="google-button">
+                <span class="google-icon">G</span>
                 Continue with Google
             </button>
 
-
             <!-- REGISTER LINK -->
-            <p style="text-align:center; font-size:14px; color:#666; margin:25px 0 18px;">
+            <p class="register-text">
                 Don't have an account?
-
-                <a href="register.html"
-                   style="color:#168a80; text-decoration:none; font-weight:bold;">
-                    Register
-                </a>
+                <a href="register.html">Register</a>
             </p>
 
-
             <!-- SECURITY BADGE -->
-            <div style="display:flex; justify-content:center;">
-
-                <span style="background:#f0f2f4; color:#555; padding:7px 14px; border-radius:20px; font-size:11px;">
+            <div class="security-container">
+                <span class="security-badge">
                     ♙ End-to-End Encryption
                 </span>
-
             </div>
 
         </section>
 
     </main>
-    
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const supabaseClient = window.supabase.createClient(
-            "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
-            "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
-        );
-    </script>
+    <script src="logIn.js"></script>
+
 </body>
 </html>
