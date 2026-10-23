@@ -88,6 +88,11 @@ img {
     margin-top: 30px;
 }
 
+.btn-icon {
+    width: 15px; height: 15px;
+    object-fit: contain; vertical-align: middle; margin-left: 6px;
+    }
+
 /* HOME*/
 .hero {
     min-height: calc(100vh - 68px); padding: 60px 5% 60px 2.5in;
@@ -504,14 +509,6 @@ img {
 
     .hero-actions {
         gap: 10px; flex-wrap: wrap;
-    }
-
-    .btn-icon {
-    width: 15px;
-    height: 15px;
-    object-fit: contain;
-    vertical-align: middle;
-    margin-left: 6px;
     }
 
     .call-to-action h2 {
