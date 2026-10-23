@@ -4,281 +4,184 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fit Check | Register</title>
+    <link rel="stylesheet" href="register.css">
 </head>
 
-<body style="margin:0; font-family:Arial, Helvetica, sans-serif; 
-            background:#f5f7f9; color:#252525;">
-
+<body>
     <!-- HEADER -->
-    <header style="height:68px; background:white; display:flex; align-items:center; 
-                    justify-content:space-between; padding:0 5%; 
-                    border-bottom:1px solid #e9ecef; box-sizing:border-box;">
-
-        <div style="display:flex; align-items:center; gap:12px;">
-            <img src="logo.png" alt="Fit Check Logo"
-                 style="width:40px; height:40px; object-fit:contain;">
-
-            <span style="font-size:20px; font-weight:500;">Fit Check</span>
+    <header class="header">
+        <div class="brand">
+            <img src="logo.png" alt="Fit Check Logo" class="logo">
+            <span class="brand-name">Fit Check</span>
         </div>
 
-        <a href="index.html"
-           style="font-size:14px; color:#555; text-decoration:none;">
-            ← Back to Home
-        </a>
+        <a href="index.html" class="back-link">← Back to Home</a>
     </header>
 
-
     <!-- MAIN CONTENT -->
-    <main style="min-height:calc(100vh - 68px); display:flex; flex-direction:column; 
-                align-items:center; padding:50px 20px 60px; box-sizing:border-box;">
+    <main class="main-content">
 
         <!-- PROGRESS BAR -->
-        <div style="width:100%; max-width:615px; background:#e9ebed; border-radius:30px; 
-                    padding:6px; display:flex; align-items:center; box-sizing:border-box; 
-                    margin-bottom:25px;">
-
-            <div style="flex:1; background:white; border-radius:25px; padding:13px 5px; 
-                        text-align:center; font-size:13px; color:#222;">
-                <strong style="background:black; color:white; border-radius:50%; 
-                                padding:3px 7px; font-size:12px;">1</strong>
+        <div class="progress-bar">
+            <div class="progress-step active">
+                <strong>1</strong>
                 Registration
             </div>
 
-            <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
-                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; 
-                                font-size:12px;">2</strong>
+            <div class="progress-step">
+                <strong>2</strong>
                 Email OTP
             </div>
 
-            <div style="flex:1; text-align:center; font-size:13px; color:#777; padding:10px 4px;">
-                <strong style="background:#dfe1e3; border-radius:50%; padding:3px 7px; font-size:12px;">3</strong>
+            <div class="progress-step">
+                <strong>3</strong>
                 Verified
             </div>
-
         </div>
 
-
         <!-- REGISTRATION CARD -->
-        <section style="width:100%; max-width:585px; background:white; border-radius:12px; padding:35px 28px; box-sizing:border-box;">
+        <section class="registration-card">
 
-            <h1 style="font-size:32px; line-height:1.2; margin:0 0 10px; letter-spacing:-0.7px;">
-                Create Your Account
-            </h1>
+            <h1>Create Your Account</h1>
 
-            <p style="font-size:15px; line-height:1.6; color:#666; margin:0 0 28px;">
+            <p class="description">
                 Register to access real-time clothing classification and archive your scan history.
             </p>
-
 
             <form id="registerForm">
 
                 <!-- FULL NAME -->
-                <label for="fullname" style="display:block; font-size:14px; font-weight:bold; margin-bottom:12px;">
-                    Full Name <span style="color:#e53935;">*</span>
+                <label for="fullname" class="field-label">
+                    Full Name <span class="required">*</span>
                 </label>
 
-                <div style="display:flex; align-items:center; gap:12px; border-bottom:1px solid #e5e7eb; padding:8px 4px 12px; margin-bottom:27px;">
-                    <span style="font-size:20px; color:#777;">♙</span>
-
-                    <input type="text" id="fullname" name="fullname"
-                           placeholder="e.g. Juan Dela Cruz"
-                           autocomplete="name" required
-                           style="width:100%; min-width:0; border:none; outline:none; font-family:Arial; font-size:15px; background:transparent; color:#222;">
+                <div class="input-wrapper name-input">
+                    <span class="input-icon">♙</span>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="e.g. Juan Dela Cruz"
+                        autocomplete="name"
+                        required
+                    >
                 </div>
-
 
                 <!-- EMAIL ADDRESS -->
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-                    <label for="email" style="font-size:14px; font-weight:bold;">
-                        Email Address <span style="color:#e53935;">*</span>
+                <div class="email-label-row">
+                    <label for="email" class="field-label">
+                        Email Address <span class="required">*</span>
                     </label>
 
-                    <span style="font-size:12px; color:#168a80; background:#e3f5f2; padding:5px 10px; border-radius:20px; white-space:nowrap;">
-                        ◎ VALID DOMAIN
-                    </span>
+                    <span class="valid-domain">◎ VALID DOMAIN</span>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:12px; border-bottom:1px solid #e5e7eb; padding:8px 4px 12px; margin-bottom:27px;">
-                    <span style="font-size:20px; color:#777;">✉</span>
-
-                    <input type="email" id="email" name="email"
-                           placeholder="e.g. juan.delacruz@example.com"
-                           autocomplete="email" required
-                           style="width:100%; min-width:0; border:none; outline:none; font-family:Arial; font-size:15px; background:transparent; color:#222;">
+                <div class="input-wrapper email-input">
+                    <span class="input-icon">✉</span>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="e.g. juan.delacruz@example.com"
+                        autocomplete="email"
+                        required
+                    >
                 </div>
-
 
                 <!-- PASSWORD -->
-                <label for="password" style="display:block; font-size:14px; font-weight:bold; margin-bottom:12px;">
-                    Password <span style="color:#e53935;">*</span>
+                <label for="password" class="field-label">
+                    Password <span class="required">*</span>
                 </label>
 
-                <div style="display:flex; align-items:center; gap:12px; border-bottom:1px solid #e5e7eb; padding:8px 4px 12px; margin-bottom:20px;">
-                    <span style="font-size:20px; color:#777;">♙</span>
-
-                    <input type="password" id="password" name="password"
-                           placeholder="Create your password"
-                           autocomplete="new-password" minlength="8" required
-                           style="width:100%; min-width:0; border:none; outline:none; font-family:Arial; font-size:15px; background:transparent; color:#222;">
+                <div class="input-wrapper password-input">
+                    <span class="input-icon">♙</span>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
                 </div>
 
-
                 <!-- PASSWORD STRENGTH -->
-                <div style="background:#f0f2f4; padding:15px; border-radius:10px; margin-bottom:25px;">
+                <div class="password-strength-box">
 
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-                        <span style="font-size:14px; color:#555;">Password Strength</span>
-
-                        <span style="font-size:12px; font-weight:bold; color:#087f73; background:#a1f3e7; padding:5px 12px; border-radius:20px;">
-                            STRONG
+                    <div class="strength-heading">
+                        <span>Password Strength</span>
+                        <span id="strengthLabel" class="strength-label">
+                            ENTER PASSWORD
                         </span>
                     </div>
 
-                    <div style="display:flex; gap:6px; margin-bottom:12px;">
-                        <div style="height:5px; background:#087f73; flex:1; border-radius:5px;"></div>
-                        <div style="height:5px; background:#087f73; flex:1; border-radius:5px;"></div>
-                        <div style="height:5px; background:#087f73; flex:1; border-radius:5px;"></div>
+                    <div class="strength-bars">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px 12px; font-size:13px; color:#168a80;">
-                        <span>✓ 8+ characters</span>
-                        <span>✓ 1+ numeric digit</span>
-                        <span>✓ 1+ uppercase letter</span>
-                        <span>✓ 1+ symbol (!@#$%)</span>
+                    <div class="password-requirements">
+                        <span id="reqLength">○ 8+ characters</span>
+                        <span id="reqNumber">○ 1+ numeric digit</span>
+                        <span id="reqUppercase">○ 1+ uppercase letter</span>
+                        <span id="reqSymbol">○ 1+ symbol (!@#$%)</span>
                     </div>
-
                 </div>
-
 
                 <!-- CONFIRM PASSWORD -->
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-                    <label for="confirm-password" style="font-size:14px; font-weight:bold;">
-                        Confirm Password <span style="color:#e53935;">*</span>
+                <div class="confirm-label-row">
+                    <label for="confirm-password" class="field-label">
+                        Confirm Password <span class="required">*</span>
                     </label>
 
-                    <span style="font-size:12px; color:#168a80;">
-                        ✓ Passwords match
-                    </span>
+                    <span id="matchStatus" class="match-status"></span>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:12px; border-bottom:1px solid #e5e7eb; padding:8px 4px 12px; margin-bottom:25px;">
-                    <span style="font-size:20px; color:#777;">⟲</span>
-
-                    <input type="password" id="confirm-password" name="confirm-password"
-                           placeholder="Re-enter your password"
-                           autocomplete="new-password" required
-                           style="width:100%; min-width:0; border:none; outline:none; font-family:Arial; font-size:15px; background:transparent; color:#222;">
+                <div class="input-wrapper confirm-input">
+                    <span class="input-icon">⟲</span>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        required
+                    >
                 </div>
-
 
                 <!-- EMAIL OTP INFORMATION -->
-                <div style="background:#f0f2f4; padding:14px; border-radius:10px; display:flex; align-items:flex-start; gap:12px; margin-bottom:18px;">
-                    <span style="color:#168a80; font-size:20px;">✉</span>
-
-                    <p style="font-size:13px; line-height:1.6; color:#666; margin:0;">
-                        Upon registration, a 6-digit one-time code will be sent to your email inbox for account verification.
+                <div class="otp-information">
+                    <span class="otp-icon">✉</span>
+                    <p>
+                        Upon registration, a 6-digit one-time code will be sent
+                        to your email inbox for account verification.
                     </p>
                 </div>
 
-
                 <!-- REGISTER BUTTON -->
-                <button type="submit"
-                        style="width:100%; background:#000; color:white; border:none; border-radius:9px; padding:17px 12px; font-family:Arial; font-size:15px; font-weight:500; cursor:pointer;">
+                <button type="submit" id="registerButton">
                     Register &amp; Verify Email →
                 </button>
 
+                <p id="formMessage" class="form-message" role="status"></p>
+
             </form>
 
-
             <!-- LOGIN LINK -->
-            <p style="text-align:center; font-size:14px; color:#666; margin:22px 0 0;">
+            <p class="login-link">
                 Already have an account?
-                <a href="logIn.html" style="color:#222; text-decoration:underline; font-weight:500;">
-                    Log In
-                </a>
+                <a href="logIn.html">Log In</a>
             </p>
 
         </section>
-
     </main>
 
-    
-    
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-    const supabaseClient = window.supabase.createClient(
-        "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
-        "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
-    );
-
-    const registerForm = document.getElementById("registerForm");
-
-    registerForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const fullname = document.getElementById("fullname").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirm-password").value;
-        const button = registerForm.querySelector('button[type="submit"]');
-
-        if (password !== confirmPassword) {
-            alert("Your passwords do not match.");
-            return;
-        }
-
-        if (
-            password.length < 8 ||
-            !/[A-Z]/.test(password) ||
-            !/[0-9]/.test(password) ||
-            !/[^A-Za-z0-9]/.test(password)
-        ) {
-            alert("Password must have at least 8 characters, one uppercase letter, one number, and one symbol.");
-            return;
-        }
-
-        button.disabled = true;
-        button.textContent = "Registering...";
-
-        try {
-            const { data, error } = await supabaseClient.auth.signUp({
-                email: email,
-                password: password,
-                options: {
-                    data: {
-                        full_name: fullname
-                    }
-                }
-            });
-
-            if (error) {
-                throw error;
-            }
-
-            if (!data.user) {
-                throw new Error("No user was returned. Please try again.");
-            }
-
-            // If email confirmation is enabled, Supabase normally
-            // returns a user without an active session.
-            if (!data.session) {
-                window.location.href =
-                    "otp.html?email=" + encodeURIComponent(email);
-                return;
-            }
-
-            // A session usually means email confirmation is disabled.
-            alert("Your account was created, but email confirmation may be disabled. Check your Supabase Auth settings.");
-
-            window.location.href = "index.html";
-
-        } catch (error) {
-            alert("Registration failed: " + error.message);
-            button.disabled = false;
-            button.textContent = "Register & Verify Email →";
-        }
-    });
-</script>
+    <!-- REGISTRATION JAVASCRIPT -->
+    <script src="register.js"></script>
 </body>
 </html>
