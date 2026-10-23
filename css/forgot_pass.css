@@ -1,16 +1,16 @@
-/* GENERAL RESET */
+/* GLOBAL RESET & BASE STYLES */
 * {
-    margin: 0; 
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif; 
-    color: #172136;
-    font-size: 15px; 
-    line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
     background: #f5f7f9;
+    color: #252525;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 a {
@@ -19,40 +19,36 @@ a {
 }
 
 img {
-    width: 100%; 
+    width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-/* NAVIGATION (Exact match from landing_page_2.css) */
-.site-header {
-    min-height: 68px; 
-    width: 100%; 
-    position: sticky;
-    top: 0; 
-    z-index: 1000; 
+/* HEADER (Exact Match with Register & Index) */
+.header {
+    height: 68px;
     background: white;
-    display: flex; 
-    align-items: center; 
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 0 5%; 
+    padding: 0 5%;
     border-bottom: 1px solid #e9ecef;
 }
 
-.brand-container {
-    display: flex; 
+.brand {
+    display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.brand-img {
-    width: 40px; 
+.logo {
+    width: 40px;
     height: 40px;
     object-fit: contain;
 }
 
-.brand-title {
-    font-size: 20px; 
+.brand-name {
+    font-size: 20px;
     font-weight: 500;
     color: #252525;
 }
@@ -110,11 +106,18 @@ img {
 }
 
 .step-badge {
+    width: 26px;
+    height: 26px;
+    padding: 0;
     background: #dfe1e3;
     border-radius: 50%;
-    padding: 3px 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 12px;
+    font-weight: normal;
     color: #444;
+    flex-shrink: 0;
 }
 
 .step-badge.active-badge {
