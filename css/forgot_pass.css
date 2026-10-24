@@ -24,9 +24,13 @@ img {
     object-fit: cover;
 }
 
-/* HEADER (Exact Match with Register & Index) */
-.header {
-    height: 68px;
+/* HEADER / NAVIGATION (Synced with Landing & Login Pages) */
+.site-header {
+    min-height: 68px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     background: white;
     display: flex;
     align-items: center;
@@ -35,19 +39,19 @@ img {
     border-bottom: 1px solid #e9ecef;
 }
 
-.brand {
+.brand-container {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.logo {
+.brand-img {
     width: 40px;
     height: 40px;
     object-fit: contain;
 }
 
-.brand-name {
+.brand-title {
     font-size: 20px;
     font-weight: 500;
     color: #252525;
@@ -60,7 +64,7 @@ img {
 }
 
 .back-link:hover {
-    color: #000;
+    color: #168a80; 
 }
 
 /* MAIN CONTAINER */
@@ -105,6 +109,7 @@ img {
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
 
+/* PERFECT CIRCLE STEP BADGE (Synced with Register Style) */
 .step-badge {
     width: 26px;
     height: 26px;
@@ -198,36 +203,25 @@ img {
     color: #222;
 }
 
-/* INFO BOX */
-.info-box {
+/* INFO BOX (Matched with Register Page `.otp-information`) */
+.otp-information {
     background: #f0f2f4;
-    padding: 15px;
+    padding: 14px;
     border-radius: 10px;
     display: flex;
     align-items: flex-start;
     gap: 12px;
     margin-bottom: 24px;
-    border: 1px solid #eef0f2;
 }
 
-.info-icon-wrapper {
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    background: #e3f5f2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.info-icon {
+.otp-icon {
     color: #168a80;
-    font-size: 16px;
+    font-size: 20px;
+    flex-shrink: 0;
 }
 
-.info-text {
-    font-size: 12px;
+.otp-information p {
+    font-size: 13px;
     line-height: 1.6;
     color: #666;
     margin: 0;
@@ -270,8 +264,8 @@ img {
     text-decoration: underline;
 }
 
-/* SECURITY BADGE */
-.security-badge-container {
+/* SECURITY BADGE (Synced with Login Page) */
+.security-container {
     display: flex;
     justify-content: center;
 }
@@ -282,5 +276,15 @@ img {
     padding: 7px 14px;
     border-radius: 20px;
     font-size: 11px;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.security-icon {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+    vertical-align: middle;
+    flex-shrink: 0;
 }
