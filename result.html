@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check – Result</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/result.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="home.html">
+    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+    <span>Fit Check</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-btn" href="dashboard.html">Home</a>
+    <a class="nav-btn active" href="upload.html" aria-current="page">Upload</a>
+    <a class="nav-btn" href="history.html">History</a>
+  </nav>
+  <div class="user">
+    <span id="userName" class="user-name"></span>
+    <button class="avatar" id="avatarBtn" aria-label="Account menu">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </button>
+    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+    <div class="menu" id="menu" hidden>
+      <button>Profile</button><button>Settings</button><button>Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <a class="back" href="upload.html">
+    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to Upload
+  </a>
+
+  <section class="photo">
+    <div class="photo-img">
+      <img id="resImg" alt="Classified clothing">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    </div>
+    <div class="photo-bar">
+      <span class="file">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0b5f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        <b id="fileName"></b>
+      </span>
+      <button class="expand" id="expandBtn" aria-label="View full image">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="card res">
+    <div class="res-text">
+      <p class="res-label">Result:</p>
+      <h1 id="resName" class="res-name"></h1>
+    </div>
+    <span class="badge" id="resGender"></span>
+  </section>
+
+  <section class="card actions">
+    <a class="btn dark" href="upload.html">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.4"/><path d="m5 18 5-5 3 3 2-2 4 4"/></svg>
+      <span>Classify Another Clothing</span>
+    </a>
+    <a class="btn soft" href="history.html">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+      <span>View History Log</span>
+    </a>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="Full image">
+  <button class="close" id="closeBtn" aria-label="Close">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <img id="viewerImg" alt="Full size clothing image">
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/result.js"></script>
+</body>
+</html>

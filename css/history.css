@@ -1,0 +1,295 @@
+:root {
+  /* color */
+  --h-ink: #0f172a;
+  --h-text: #475569;
+  --h-muted: #94a3b8;
+  --h-surface: #ffffff;
+  --h-tint: #eef2ff;          /* soft blue-grey fill */
+  --h-tint-strong: #dbe7ff;   /* chip / hover fill */
+  --h-accent: #1e4fb0;
+  --h-success-bg: #e6f7f3;
+  --h-success: #0f8a74;
+  --h-black: #000000;
+
+  /* spacing scale */
+  --h-1: 4px;
+  --h-2: 8px;
+  --h-3: 16px;
+  --h-4: 24px;
+  --h-5: 48px;
+
+  /* radius scale */
+  --h-r-sm: 8px;
+  --h-r-md: 14px;
+  --h-r-lg: 16px;
+  --h-r-pill: 999px;
+
+  /* type scale */
+  --h-fs-xs: 10px;
+  --h-fs-sm: 12px;
+  --h-fs-md: 14px;
+  --h-fs-lg: 20px;
+  --h-fs-xl: 28px;
+
+  --h-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  --h-shadow-pop: 0 8px 24px rgba(15, 23, 42, .14);
+}
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: var(--h-4) var(--h-3) var(--h-5);
+}
+
+.card {
+  background: var(--h-surface);
+  border-radius: var(--h-r-lg);
+  box-shadow: var(--h-shadow);
+}
+
+/* ---------- Header card ---------- */
+.hist-head {
+  padding: var(--h-4);
+  margin-bottom: var(--h-4);
+}
+.hist-head h1 {
+  margin: 0 0 var(--h-4);
+  font-size: var(--h-fs-xl);
+  font-weight: 700;
+  color: var(--h-ink);
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--h-3);
+}
+
+/* ---------- Chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--h-2);
+}
+.chip {
+  border: 0;
+  cursor: pointer;
+  padding: var(--h-2) var(--h-4);
+  border-radius: var(--h-r-pill);
+  background: var(--h-tint-strong);
+  color: var(--h-accent);
+  font-family: inherit;
+  font-size: var(--h-fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.chip.active {
+  background: var(--h-black);
+  color: #fff;
+}
+
+/* ---------- Date filter ---------- */
+.date-wrap { position: relative; }
+.date-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--h-r-sm);
+  background: var(--h-tint-strong);
+  color: var(--h-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.date-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--h-2));
+  z-index: 5;
+  min-width: 200px;
+  display: grid;
+  gap: var(--h-2);
+  padding: var(--h-3);
+  background: var(--h-surface);
+  border-radius: var(--h-r-md);
+  box-shadow: var(--h-shadow-pop);
+  font-size: var(--h-fs-sm);
+  color: var(--h-text);
+}
+.date-pop input {
+  padding: var(--h-2);
+  border: 1px solid #cbd5e1;
+  border-radius: var(--h-r-sm);
+  font: inherit;
+}
+.date-pop .clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--h-accent);
+  font-family: inherit;
+  font-size: var(--h-fs-sm);
+  font-weight: 700;
+}
+
+/* ---------- Scan list ---------- */
+.list {
+  display: grid;
+  gap: var(--h-3);
+  margin-bottom: var(--h-4);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--h-4);
+  padding: var(--h-4);
+  background: var(--h-surface);
+  border-radius: var(--h-r-lg);
+  box-shadow: var(--h-shadow);
+  color: inherit;
+  text-decoration: none;
+}
+.item:hover .go { background: var(--h-tint-strong); }
+
+.thumb {
+  position: relative;
+  flex: 0 0 112px;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--h-r-md);
+  overflow: hidden;
+  background: #e5e7eb;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb .no {
+  position: absolute;
+  top: var(--h-2);
+  left: var(--h-2);
+  padding: var(--h-1) var(--h-2);
+  border-radius: var(--h-1);
+  background: rgba(15, 23, 42, .88);
+  color: #fff;
+  font-size: var(--h-fs-xs);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--h-1);
+}
+.tag {
+  padding: var(--h-1) var(--h-2);
+  border-radius: var(--h-r-pill);
+  font-size: var(--h-fs-xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.tag.gender { background: var(--h-tint-strong); color: var(--h-accent); }
+.tag.cat    { background: var(--h-tint);        color: var(--h-text); }
+.tag.conf   {
+  background: var(--h-success-bg);
+  color: var(--h-success);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--h-1);
+}
+.info h3 {
+  margin: var(--h-2) 0 var(--h-1);
+  font-size: var(--h-fs-lg);
+  font-weight: 700;
+  color: var(--h-ink);
+}
+.when {
+  display: flex;
+  align-items: center;
+  gap: var(--h-2);
+  font-size: var(--h-fs-sm);
+  color: var(--h-text);
+}
+.go {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--h-tint);
+  color: var(--h-ink);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Empty state ---------- */
+.empty {
+  padding: var(--h-5) var(--h-4);
+  background: var(--h-surface);
+  border-radius: var(--h-r-lg);
+  text-align: center;
+  font-size: var(--h-fs-md);
+  color: var(--h-text);
+}
+.empty a { color: var(--h-accent); font-weight: 700; }
+
+/* ---------- Pagination ---------- */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--h-3);
+  padding: var(--h-3);
+}
+.count {
+  font-size: var(--h-fs-sm);
+  color: var(--h-text);
+}
+.pages { display: flex; gap: var(--h-2); }
+.pg {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--h-3);
+  border: 0;
+  border-radius: var(--h-r-sm);
+  background: var(--h-tint);
+  color: var(--h-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--h-fs-sm);
+  font-weight: 700;
+}
+.pg.active { background: var(--h-black); color: #fff; }
+.pg[disabled] {
+  background: #f1f5f9;
+  color: var(--h-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Keyboard focus (same ring everywhere) ---------- */
+.chip:focus-visible,
+.date-btn:focus-visible,
+.date-pop .clear:focus-visible,
+.item:focus-visible,
+.pg:focus-visible {
+  outline: 2px solid var(--h-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .item { gap: var(--h-3); padding: var(--h-3); }
+  .thumb { flex-basis: 84px; width: 84px; height: 84px; }
+  .info h3 { font-size: 17px; }
+  .go { display: none; }
+  .chip { padding: var(--h-2) var(--h-3); }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check – History</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="home.html">
+    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+    <span>Fit Check</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-btn" href="dashboard.html">Home</a>
+    <a class="nav-btn" href="upload.html">Upload</a>
+    <a class="nav-btn active" href="history.html" aria-current="page">History</a>
+  </nav>
+  <div class="user">
+    <span id="userName" class="user-name"></span>
+    <button class="avatar" id="avatarBtn" aria-label="Account menu">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </button>
+    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+    <div class="menu" id="menu" hidden>
+      <button>Profile</button><button>Settings</button><button>Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card hist-head">
+    <h1 class="h1-tight">History</h1>
+    <div class="filter-row">
+      <div class="chips" id="chips" role="tablist" aria-label="Filter by gender">
+        <button class="chip active" role="tab" aria-selected="true" data-filter="all">All (<span id="cAll">0</span>)</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="Female">Female (<span id="cFemale">0</span>)</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="Male">Male (<span id="cMale">0</span>)</button>
+      </div>
+      <div class="date-wrap">
+        <button class="date-btn" id="dateBtn" aria-label="Filter by date" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        </button>
+        <div class="date-pop" id="datePop" hidden>
+          <label for="dateInput">Show scans on</label>
+          <input type="date" id="dateInput">
+          <button class="clear" id="dateClear" type="button">Clear date</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="list" class="list" aria-live="polite"></section>
+
+  <footer class="card pager">
+    <span class="count" id="count"></span>
+    <nav class="pages" id="pages" aria-label="Pagination"></nav>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>
