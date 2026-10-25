@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ruleNumber = document.getElementById("ruleNumber");
     const ruleUppercase = document.getElementById("ruleUppercase");
     const matchBadge = document.getElementById("matchBadge");
+    const strengthBadge = document.getElementById("strengthBadge");
     const meterBars = document.querySelectorAll(".meter-bar");
 
     // SVG Icon Paths for Open Eye & Eye Slash (Hidden Eye)
@@ -32,19 +33,18 @@ document.addEventListener("DOMContentLoaded", () => {
         </svg>
     `;
 
-    // 1. Password Visibility Toggle Function (Swaps Input Type & Eye Icon)
+    // 1. Password Visibility Toggle Function
     const toggleVisibility = (inputEl, buttonEl) => {
         const isPassword = inputEl.getAttribute("type") === "password";
         if (isPassword) {
             inputEl.setAttribute("type", "text");
-            buttonEl.innerHTML = openEyeSVG; // Show Open Eye Icon when text is visible
+            buttonEl.innerHTML = openEyeSVG;
         } else {
             inputEl.setAttribute("type", "password");
-            buttonEl.innerHTML = eyeSlashSVG; // Show Eye Slash Icon when text is hidden
+            buttonEl.innerHTML = eyeSlashSVG;
         }
     };
 
-    // Set initial icon state to hidden eye-slash
     if (toggleNewPasswordBtn) {
         toggleNewPasswordBtn.innerHTML = eyeSlashSVG;
         toggleNewPasswordBtn.addEventListener("click", () => toggleVisibility(newPasswordInput, toggleNewPasswordBtn));
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         toggleConfirmPasswordBtn.addEventListener("click", () => toggleVisibility(confirmPasswordInput, toggleConfirmPasswordBtn));
     }
 
-    // 2. Real-time Password Complexity Audit & Meter Updates
+    // 2. Real-time Password Complexity Audit & Strength Label Updates
     const validatePassword = () => {
         const val = newPasswordInput.value;
 
@@ -68,19 +68,44 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCheckItem(ruleNumber, hasNumOrSpecial);
         updateCheckItem(ruleUppercase, hasUppercase);
 
-        // Update Meter Strength
+        // Calculate Score (0 to 3)
         let validCount = 0;
         if (isMinLength) validCount++;
         if (hasNumOrSpecial) validCount++;
         if (hasUppercase) validCount++;
 
+        // Update Meter Bars & Strength Label Text/Color
         meterBars.forEach((bar, index) => {
-            if (index <= validCount && val.length > 0) {
+            if (index < validCount && val.length > 0) {
                 bar.classList.add("active");
             } else {
                 bar.classList.remove("active");
             }
         });
+
+        if (val.length === 0) {
+            strengthBadge.textContent = "";
+            strengthBadge.style.display = "none";
+        } else {
+            strengthBadge.style.display = "inline-block";
+            if (validCount === 1) {
+                strengthBadge.textContent = "WEAK";
+                strengthBadge.style.background = "#fee2e2";
+                strengthBadge.style.color = "#dc2626";
+            } else if (validCount === 2) {
+                strengthBadge.textContent = "MEDIUM";
+                strengthBadge.style.background = "#fef3c7";
+                strengthBadge.style.color = "#d97706";
+            } else if (validCount === 3 && val.length < 12) {
+                strengthBadge.textContent = "STRONG";
+                strengthBadge.style.background = "#d1fae5";
+                strengthBadge.style.color = "#059669";
+            } else if (validCount === 3 && val.length >= 12) {
+                strengthBadge.textContent = "VERY STRONG";
+                strengthBadge.style.background = "#ccfbf1";
+                strengthBadge.style.color = "#0f766e";
+            }
+        }
 
         checkMatch();
     };
@@ -119,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Initial check
     validatePassword();
 
-    // 4. Submit New Password via Supabase
+    // 4. Submit New Password Validation & Supabase Integration
     if (resetPasswordForm) {
         resetPasswordForm.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -127,13 +152,22 @@ document.addEventListener("DOMContentLoaded", () => {
             const password = newPasswordInput.value;
             const confirmPassword = confirmPasswordInput.value;
 
+            const isMinLength = password.length >= 8;
+            const hasNumOrSpecial = /[\d!@#$%^&*(),.?":{}|<>]/.test(password);
+            const hasUppercase = /[A-Z]/.test(password);
+
+            // Strict checking: I-block kung kulang ang requirements para maging STRONG/VERY STRONG
+            if (!isMinLength || !hasNumOrSpecial || !hasUppercase) {
+                alert("Palihug pagbutang og mas lig-on nga password. Kinahanglan kini moabot sa STRONG o VERY STRONG nga lebel ug mosunod sa Complexity Audit.");
+                return;
+            }
+
             if (password !== confirmPassword) {
-                alert("Passwords do not match. Please verify both fields.");
+                alert("Dili pareho ang mga password. Palihug susihon pag-usab.");
                 return;
             }
 
             try {
-                // Update password with Supabase Auth
                 const { data, error } = await supabaseClient.auth.updateUser({
                     password: password
                 });
@@ -142,12 +176,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw error;
                 }
 
-                alert("Password updated successfully! Redirecting to login page...");
+                alert("Naka-update na ang imong password! Gi-redirect ka karon sa login page...");
                 window.location.href = "login.html";
 
             } catch (err) {
-                console.error("Password reset failed:", err.message);
-                alert("Failed to update password: " + err.message);
+                console.error("Wala nagmadaugon ang pag-usab sa password:", err.message);
+                alert("Wala nahinayon ang pag-update sa password: " + err.message);
             }
         });
     }
