@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check – Upload Clothing</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="home.html">
+    <!-- Put your logo file at images/logo.png -->
+    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+    <span>Fit Check</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-btn" href="dashboard.html">Home</a>
+    <a class="nav-btn active" href="upload.html" aria-current="page">Upload</a>
+    <a class="nav-btn" href="history.html">History</a>
+  </nav>
+  <div class="user">
+    <span id="userName" class="user-name"></span>
+    <button class="avatar" id="avatarBtn" aria-label="Account menu">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </button>
+    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+    <div class="menu" id="menu" hidden>
+      <button>Profile</button><button>Settings</button><button>Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <!-- UPLOAD VIEW -->
+  <section class="view active" id="view-upload">
+    <div class="head-row">
+      <div class="head-text">
+        <h1>Upload Clothing</h1>
+        <p>Upload a clear photo of one clothing item to initiate precision attribute mapping.</p>
+      </div>
+      <ol class="stepper" id="stepper">
+        <li class="step active" data-step="1"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 .5 9.5"/><path d="m12 12-3 3m3-3 3 3m-3-3v8"/></svg><span>Stage 1:<br>Upload</span></li>
+        <li class="step" data-step="2"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Stage 2: Classification<br>Process</span></li>
+        <li class="step" data-step="3"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Stage 3:<br>Result</span></li>
+      </ol>
+    </div>
+
+    <div class="grid">
+      <aside class="left">
+        <div class="tip card-blue">
+          <div class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
+          <div>
+            <h3>Photo Capture Advice</h3>
+            <p>Ensure the cloth is laid flat or hung against a neutral background without people or clutter for optimal computer vision accuracy.</p>
+          </div>
+          <div class="tags">
+            <span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Natural diffused light</span>
+            <span><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Flat drape boundary</span>
+          </div>
+        </div>
+
+        <div class="pick">
+          <button class="pick-btn" id="galleryBtn">
+            <span class="pico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/><circle cx="12" cy="8" r="1.2"/><path d="m21 13-3.5-3.5L10 17"/></svg></span>
+            <strong>Gallery</strong><small>Select saved file</small>
+          </button>
+          <button class="pick-btn" id="cameraBtn">
+            <span class="pico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+            <strong>Take Photo</strong><small>Use live camera</small>
+          </button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </aside>
+
+      <section class="right card">
+        <!-- preview state -->
+        <div id="previewState">
+          <div class="pv-head">
+            <div class="pv-title"><strong>Image Preview</strong><span class="badge" id="badge"><i></i><b id="badgeText">Ready to scan</b></span></div>
+            <div class="file-pill"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span id="fileName">IMG_8821.jpg</span><em id="fileSize">(1.4 MB)</em>
+              <button class="expand" id="expandBtn" aria-label="Expand preview"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+
+          <div class="frame" id="frame">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="photo" id="photo"><img id="previewImg" alt="Clothing preview"><div class="ph"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7b93bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 .5 9.5"/><path d="m12 12-3 3m3-3 3 3m-3-3v8"/></svg><span>No photo selected</span></div></div>
+          </div>
+
+          <div class="actions-row">
+            <button class="link" id="changeBtn"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3"/></svg>Change Photo</button>
+            <button class="link danger" id="removeBtn"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remove</button>
+          </div>
+
+          <div class="note" id="note"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p id="noteText">Cloth traits and taxonomy remain unassigned until you initiate processing below.</p></div>
+
+          <button class="cta" id="classifyBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"/></svg><span id="ctaText">Classify Clothing</span></button>
+
+          <p class="secure"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg>Private &amp; secure local inference</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="camModal" hidden>
+  <div class="modal-box">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="modal-actions"><button class="link" id="camCancel">Cancel</button><button class="cta small" id="camSnap">Capture</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

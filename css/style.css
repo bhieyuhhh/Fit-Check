@@ -1,0 +1,36 @@
+/* Shared: base + header (matches the login page) */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f1b33;--mut:#475569;--blue:#e9effc;--blue2:#dce7fb;--line:#e3e9f5;--bg:#f7f9fd}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f7f9;min-height:100vh;font-size:12px;padding-top:68px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.topbar{position:fixed;top:0;left:0;width:100%;height:68px;z-index:1000;background:#fff;display:flex;align-items:center;gap:20px;padding:0 5%;border-bottom:1px solid #e9ecef}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand span{font-size:20px;font-weight:500}
+.brand img{width:40px;height:40px;object-fit:contain}
+.nav{display:flex;gap:8px;background:#eff4ff;padding:4px;border-radius:10px;margin-left:6px} /* CHANGED: gap 2px -> 8px, background -> #EFF4FF */
+.nav-btn{text-decoration:none;display:inline-block;padding:8px 18px;border-radius:7px;font-size:14px;font-weight:600;color:#475569}
+.nav-btn.active{background:#dce9ff;color:var(--ink)} /* CHANGED: background -> #DCE9FF */
+.nav-btn:active{background:#dce9ff} /* CHANGED: new, same color while the button is being pressed */
+.user{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
+.user-name{font-size:14px;font-weight:600;min-width:0}
+.avatar{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
+.menu{position:absolute;top:46px;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,27,51,.12);padding:4px;z-index:20;min-width:130px}
+.menu button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:6px;font-size:12px}
+.menu button:hover{background:var(--blue)}
+.page{max-width:976px;margin:0 auto;padding:0 48px 40px}
+.view{display:none}.view.active{display:block}
+h1{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:14px}
+.head-text p,.sub{font-size:12.5px;color:var(--mut);margin-top:6px;max-width:400px;line-height:1.4}
+.c{position:absolute;width:14px;height:14px;border:2px solid #9db9e6}
+.tl{top:10px;left:10px;border-right:0;border-bottom:0;border-top-left-radius:3px}
+.tr{top:10px;right:10px;border-left:0;border-bottom:0;border-top-right-radius:3px}
+.bl{bottom:10px;left:10px;border-right:0;border-top:0;border-bottom-left-radius:3px}
+.br{bottom:10px;right:10px;border-left:0;border-top:0;border-bottom-right-radius:3px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#000;color:#fff;padding:9px 16px;border-radius:9px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(max-width:820px){.topbar{padding:0 5%}.page{padding:0 16px 30px}}
+@media(max-width:480px){.topbar{gap:8px}.brand{gap:8px}.brand img{width:34px;height:34px}.brand span{font-size:18px}.nav{margin-left:0;gap:4px}.nav-btn{padding:7px 10px;font-size:12px}.user-name{display:none}} /* CHANGED: .nav gap 4px on phones so the three buttons still fit */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:400px){.brand span{display:none}.chev{display:none}}

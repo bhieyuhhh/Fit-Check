@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check – Admin Profile</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body class="admin-page">
+<header class="topbar">
+  <a class="brand" href="admin-dashboard.html">
+    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+    <span>Fit Check</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-btn" href="Dashboard.html">Home</a>
+    <a class="nav-btn" href="admin-users.html">Users</a>
+  </nav>
+  <div class="user">
+    <a class="admin-chip" href="admin-profile.html">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Admin Page
+    </a>
+    <span id="userName" class="user-name">Admin</span>
+    <button type="button" class="avatar" id="avatarBtn" aria-label="Account menu">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </button>
+    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    <div class="menu" id="menu" hidden>
+      <button type="button">Profile</button><button type="button">Settings</button><button type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="page pf">
+  <h1>Admin Profile</h1>
+  <p class="sub">Account details and system configuration.</p>
+
+  <section class="card admin-hero" aria-label="Admin summary">
+    <div class="ava black">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </div>
+    <h2>Admin
+      <svg class="verified" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Verified"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>
+    </h2>
+    <span class="tag wide">
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Verified Admin
+    </span>
+  </section>
+
+  <section class="card sys" aria-label="System identity details">
+    <h3 class="title sm-title">
+      <span class="ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3M6 16c.5-1.5 5.5-1.5 6 0"/></svg></span>
+      System Identity Details
+    </h3>
+
+    <div class="row field-row">
+      <div><small>Full Name</small><b id="adminName">Administrator</b></div>
+      <span class="end"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    </div>
+
+    <div class="tax-head">
+      <div>
+        <h4>Active Classifier Taxonomy</h4>
+        <p>Selected demographic and structural training sets routed to the pipeline.</p>
+      </div>
+      <span class="tag mint" id="taxCount">3 ENABLED</span>
+    </div>
+
+    <div class="tax-chips" id="taxChips">
+      <button type="button" class="tchip" data-key="girl"   aria-pressed="true"><i></i>Girl <small>19</small></button>
+      <button type="button" class="tchip" data-key="boy"    aria-pressed="true"><i></i>Boy <small>17</small></button>
+      <button type="button" class="tchip" data-key="unisex" aria-pressed="true"><i></i>Unisex <small>31</small></button>
+    </div>
+
+    <button type="button" class="btn btn-soft" id="editBtn">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit Profile
+    </button>
+    <button type="button" class="btn btn-red" id="logoutBtn">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>Log Out
+    </button>
+  </section>
+</main>
+
+<dialog class="dlg" id="nameDlg" aria-labelledby="nameTitle">
+  <form id="nameForm" novalidate>
+    <h2 id="nameTitle">Edit Profile</h2>
+    <label for="nameInput">Full Name</label>
+    <input type="text" id="nameInput" maxlength="60">
+    <p class="err" id="nameErr" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-soft" data-close>Cancel</button>
+      <button type="submit" class="btn btn-dark">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/Common.js"></script>
+<script src="js/admin-profile.js"></script>
+</body>
+</html>
