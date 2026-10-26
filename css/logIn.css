@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -10,7 +11,6 @@ body {
 }
 
 /* HEADER */
-/* FIXED NAVBAR */
 .header {
     position: fixed;
     top: 0;
@@ -18,7 +18,6 @@ body {
     width: 100%;
     height: 68px;
     z-index: 1000;
-
     background: white;
     display: flex;
     align-items: center;
@@ -54,7 +53,7 @@ body {
     color: #168a80;
 }
 
-/* MAIN CONTENT */
+/* MAIN */
 .main-content {
     width: 100%;
     min-height: 100vh;
@@ -71,10 +70,9 @@ body {
     max-width: 585px;
     min-width: 0;
     margin: 0 auto;
-    background: #ffffff;
+    background: #fff;
     border-radius: 12px;
     padding: 35px 28px;
-    box-sizing: border-box;
 }
 
 /* LOGO */
@@ -138,10 +136,11 @@ label {
     display: flex;
     align-items: center;
     gap: 12px;
-    border: 1px solid #eeeeee;
+    border: 1px solid #eee;
     border-radius: 8px;
     padding: 14px 12px;
     margin-bottom: 22px;
+    background: #fff;
 }
 
 .input-container:focus-within {
@@ -156,6 +155,7 @@ label {
 }
 
 .input-container input {
+    flex: 1;
     width: 100%;
     min-width: 0;
     border: none;
@@ -166,6 +166,7 @@ label {
     color: #222;
 }
 
+/* PASSWORD */
 .password-label-row {
     margin-bottom: 12px;
 }
@@ -184,6 +185,45 @@ label {
 
 .password-container {
     margin-bottom: 12px;
+    gap: 10px;
+}
+
+/* EYE BUTTON */
+.toggle-password {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #168a80;
+    background: #f5f7f9;
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid #168a80;
+    outline-offset: 2px;
+}
+
+.toggle-password svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    flex-shrink: 0;
 }
 
 /* STATUS MESSAGE */
@@ -193,6 +233,7 @@ label {
     line-height: 1.5;
     margin: 0 0 16px;
     color: #c62828;
+    overflow-wrap: anywhere;
 }
 
 .message.visible {
@@ -217,7 +258,8 @@ label {
     background: #252525;
 }
 
-.login-button:disabled {
+.login-button:disabled,
+.google-button:disabled {
     opacity: 0.65;
     cursor: not-allowed;
 }
@@ -263,11 +305,6 @@ label {
     background: #e7e7e7;
 }
 
-.google-button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
 .google-icon {
     width: 20px;
     height: 20px;
@@ -275,7 +312,7 @@ label {
     flex-shrink: 0;
 }
 
-/* REGISTER LINK */
+/* REGISTER */
 .register-text {
     text-align: center;
     font-size: 14px;
@@ -290,25 +327,15 @@ label {
 }
 
 /* SECURITY BADGE */
-.security-icon {
-    width: 10px;
-    height: 10px;
-    object-fit: contain;
-    vertical-align: middle;
-    flex-shrink: 0;
-}
-
-.security-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
 .security-container {
     display: flex;
     justify-content: center;
 }
 
 .security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: #f0f2f4;
     color: #555;
     padding: 7px 14px;
@@ -316,7 +343,50 @@ label {
     font-size: 11px;
 }
 
-/* MOBILE RESPONSIVENESS */
+.security-icon {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+.password-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.password-container input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+}
+
+.toggle-password {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+}
+
+.toggle-password svg {
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+}
+
+/* MOBILE */
 @media (max-width: 480px) {
     .header {
         padding: 0 4%;
@@ -367,6 +437,4 @@ label {
     .description {
         font-size: 14px;
     }
-
-    
 }
