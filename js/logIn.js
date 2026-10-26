@@ -13,6 +13,7 @@ const loginButton = document.getElementById("loginButton");
 const googleLoginButton = document.getElementById("googleLoginButton");
 const loginMessage = document.getElementById("loginMessage");
 
+// DISPLAY MESSAGE
 function showMessage(message, isError = true) {
     loginMessage.textContent = message;
     loginMessage.style.color = isError ? "#c62828" : "#168a80";
@@ -79,7 +80,10 @@ googleLoginButton.addEventListener("click", async function () {
     clearMessage();
 
     googleLoginButton.disabled = true;
-    googleLoginButton.textContent = "Connecting to Google...";
+    googleLoginButton.innerHTML = `
+        <img src="icons/google.png" alt="" class="google-icon">
+        Connecting to Google...
+    `;
 
     try {
         const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -91,17 +95,49 @@ googleLoginButton.addEventListener("click", async function () {
 
         if (error) {
             showMessage(error.message);
-            googleLoginButton.disabled = false;
-            googleLoginButton.innerHTML =
-                '<span class="google-icon">G</span> Continue with Google';
+            resetGoogleButton();
         }
 
     } catch (error) {
         showMessage("Unable to connect to Google. Please try again.");
         console.error("Google sign-in error:", error);
-
-        googleLoginButton.disabled = false;
-        googleLoginButton.innerHTML =
-            '<span class="google-icon">G</span> Continue with Google';
+        resetGoogleButton();
     }
+});
+
+function resetGoogleButton() {
+    googleLoginButton.disabled = false;
+    googleLoginButton.innerHTML = `
+        <img src="icons/google.png" alt="Google" class="google-icon">
+        Continue with Google
+    `;
+}
+
+// SHOW / HIDE PASSWORD
+document.addEventListener("DOMContentLoaded", function () {
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (!passwordInput || !togglePassword) {
+        console.error("Password input or toggle button not found.");
+        return;
+    }
+
+    togglePassword.addEventListener("click", function () {
+        const showPassword = passwordInput.type === "password";
+
+        passwordInput.type = showPassword ? "text" : "password";
+
+        if (eyeIcon) {
+            eyeIcon.src = showPassword
+                ? "icons/eye-crossed.png"
+                : "icons/eye.png";
+        }
+
+        togglePassword.setAttribute(
+            "aria-label",
+            showPassword ? "Hide password" : "Show password"
+        );
+    });
 });

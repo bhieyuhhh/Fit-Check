@@ -56,20 +56,25 @@ body {
 
 /* MAIN CONTENT */
 .main-content {
-    min-height: calc(100vh - 68px);
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 100px 20px 40px;
+    background: #f5f7f9;
 }
 
 /* LOGIN CARD */
 .login-card {
     width: 100%;
     max-width: 585px;
-    background: white;
+    min-width: 0;
+    margin: 0 auto;
+    background: #ffffff;
     border-radius: 12px;
     padding: 35px 28px;
+    box-sizing: border-box;
 }
 
 /* LOGO */
@@ -314,32 +319,45 @@ label {
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 480px) {
     .header {
-        padding: 0 5%;
+        padding: 0 4%;
     }
 
     .brand {
         gap: 8px;
+        min-width: 0;
     }
 
     .header-logo {
         width: 34px;
         height: 34px;
+        flex-shrink: 0;
     }
 
     .brand-name {
         font-size: 18px;
+        white-space: nowrap;
     }
 
     .back-link {
         font-size: 12px;
+        white-space: nowrap;
+        margin-left: 8px;
     }
 
     .main-content {
-        padding: 24px 14px;
+        padding: 88px 14px 30px;
+        align-items: flex-start;
     }
 
     .login-card {
+        width: 100%;
+        max-width: 585px;
         padding: 28px 20px;
+    }
+
+    .main-logo {
+        width: 75px;
+        height: 75px;
     }
 
     h1 {
@@ -349,4 +367,6 @@ label {
     .description {
         font-size: 14px;
     }
+
+    
 }
