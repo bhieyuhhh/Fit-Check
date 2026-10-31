@@ -33,7 +33,14 @@ $('logo').addEventListener('error', function () {
 }, { once: true });
 
 // User name: call setUserName('Juan Delacruz') once Supabase gives you the name
-window.setUserName = name => { $('userName').textContent = name || ''; };
-$('avatarBtn').addEventListener('click', e => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; });
-document.addEventListener('click', () => { $('menu').hidden = true; });
-$('menu').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') toast(e.target.textContent + ' clicked'); });
+window.setUserName = name => { $('userName').textContent = name || ''; document.querySelectorAll('[data-user]').forEach(e => { e.textContent = name || ''; }); };
+// Account menu (only on pages that have one; the admin avatar is a plain link to the admin profile)
+if ($('menu') && $('avatarBtn')) {
+  $('avatarBtn').addEventListener('click', e => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; });
+  document.addEventListener('click', () => { $('menu').hidden = true; });
+  $('menu').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (/log\s*out/i.test(b.textContent) && window.openLogout) openLogout({ role: 'user' });
+    else toast(b.textContent + ' clicked');
+  });
+}
