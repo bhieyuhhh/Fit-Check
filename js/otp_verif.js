@@ -28,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Auto paste full code
         input.addEventListener("paste", (e) => {
             e.preventDefault();
             const pastedData = e.clipboardData.getData("text").trim();

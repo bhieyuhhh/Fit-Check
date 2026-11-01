@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const hasNumOrSpecial = /[\d!@#$%^&*(),.?":{}|<>]/.test(password);
             const hasUppercase = /[A-Z]/.test(password);
 
-            // Strict checking: I-block kung kulang ang requirements para maging STRONG/VERY STRONG
+            // for checking
             if (!isMinLength || !hasNumOrSpecial || !hasUppercase) {
                 alert("Palihug pagbutang og mas lig-on nga password. Kinahanglan kini moabot sa STRONG o VERY STRONG nga lebel ug mosunod sa Complexity Audit.");
                 return;
