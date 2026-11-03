@@ -418,6 +418,59 @@ body {
     font-size: 11px;
 }
 
+
+/* PASSWORD EYE ICONS */
+.toggle-password {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #168a80;
+    background: #f5f7f9;
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid #168a80;
+    outline-offset: 2px;
+}
+
+.toggle-password svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+/* Make room for the eye icon */
+.password-input,
+.confirm-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.password-input input,
+.confirm-input input {
+    flex: 1;
+    min-width: 0;
+}
+
 /* TABLET AND MOBILE */
 @media (max-width: 600px) {
     .header {

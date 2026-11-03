@@ -96,6 +96,7 @@
 
                 <div class="input-wrapper password-input">
                     <img src="icons/lock.png" alt="" class="input-icon">
+
                     <input
                         type="password"
                         id="password"
@@ -105,6 +106,30 @@
                         minlength="8"
                         required
                     >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        <svg
+                            class="eye-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <!-- PASSWORD STRENGTH -->
@@ -131,6 +156,7 @@
                     </div>
                 </div>
 
+        
                 <!-- CONFIRM PASSWORD -->
                 <div class="confirm-label-row">
                     <label for="confirm-password" class="field-label">
@@ -142,6 +168,7 @@
 
                 <div class="input-wrapper confirm-input">
                     <img src="icons/refresh.png" alt="" class="input-icon">
+
                     <input
                         type="password"
                         id="confirm-password"
@@ -150,6 +177,30 @@
                         autocomplete="new-password"
                         required
                     >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirm-password"
+                        aria-label="Show confirm password"
+                        aria-pressed="false"
+                    >
+                        <svg
+                            class="eye-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <!-- EMAIL OTP INFORMATION -->
@@ -192,5 +243,48 @@
 
     <!-- REGISTRATION JAVASCRIPT -->
     <script src="register.js"></script>
+    <script>
+(function () {
+    const toggleButtons = document.querySelectorAll(".toggle-password");
+
+    toggleButtons.forEach(function (button) {
+        button.onclick = function () {
+            const targetId = button.getAttribute("data-target");
+            const passwordField = document.getElementById(targetId);
+            const eyeIcon = button.querySelector(".eye-icon");
+
+            if (!passwordField || !eyeIcon) {
+                console.error("Missing password field or eye icon:", targetId);
+                return;
+            }
+
+            const reveal = passwordField.type === "password";
+
+            passwordField.type = reveal ? "text" : "password";
+
+            if (reveal) {
+                eyeIcon.innerHTML = `
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                `;
+            } else {
+                eyeIcon.innerHTML = `
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+
+            button.setAttribute(
+                "aria-label",
+                reveal ? "Hide password" : "Show password"
+            );
+
+            button.setAttribute("aria-pressed", String(reveal));
+        };
+    });
+})();
+</script>
 </body>
 </html>
