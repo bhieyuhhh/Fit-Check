@@ -193,4 +193,5 @@ registerForm.addEventListener("submit", async function(event) {
         registerButton.disabled = false;
         registerButton.textContent = "Register & Verify Email →";
     }
+
 });
