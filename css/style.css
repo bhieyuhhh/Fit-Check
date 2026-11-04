@@ -1,15 +1,16 @@
-/* Base + header. Sizes follow the login page */
+/* Base + header. Matches the login page (no zoom, no scaling) */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--hz:1;--bz:1;--tx:1.15;--mw:1180px;--mx:24px;--mt:32px;--mb:48px;--ink:#0f1b33;--mut:#475569;--blue:#e9effc;--blue2:#dce7fb;--line:#e3e9f5}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f7f9;min-height:100vh;font-size:14px;padding-top:calc(68px * var(--hz))}
+:root{--tx:1;--mw:1180px;--mx:24px;--mt:32px;--mb:48px;--ink:#0f1b33;--mut:#475569;--blue:#e9effc;--blue2:#dce7fb;--line:#e3e9f5} /* CHANGED: removed --bz, --tx is now 1 (normal size) */
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f7f9;min-height:100vh;font-size:14px;padding-top:68px}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.topbar{position:fixed;top:0;left:0;width:100%;height:68px;zoom:var(--hz);z-index:1000;background:#fff;display:flex;align-items:center;gap:20px;padding:0 calc((100% - min(var(--mw) * var(--bz) / var(--hz), 100%)) / 2 + var(--mx) * var(--bz) / var(--hz));border-bottom:1px solid #e9ecef}
+.topbar{position:fixed;top:0;left:0;width:100%;height:68px;z-index:1000;background:#fff;display:flex;align-items:center;gap:20px;padding:0 5%;border-bottom:1px solid #e9ecef}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
 .brand span{font-size:20px;font-weight:500}
 .brand img{width:40px;height:40px;object-fit:contain}
-.nav{display:flex;gap:2px;background:var(--blue);padding:4px;border-radius:10px;margin-left:6px}
+.nav{display:flex;gap:8px;background:#eff4ff;padding:4px;border-radius:10px;margin-left:6px} /* CHANGED: your colors back (box #EFF4FF, gap 8px) */
 .nav-btn{text-decoration:none;display:inline-block;padding:8px 18px;border-radius:7px;font-size:14px;font-weight:600;color:#475569}
-.nav-btn.active{background:var(--blue2);color:var(--ink)}
+.nav-btn.active{background:#dce9ff;color:var(--ink)} /* CHANGED: your selected color #DCE9FF */
+.nav-btn:active{background:#dce9ff} /* CHANGED: same color while pressed */
 .user{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
 .user-name{font-size:14px;font-weight:600;min-width:0}
 .avatar{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
@@ -19,7 +20,7 @@ a.avatar{text-decoration:none;transition:opacity .15s}a.avatar:hover{opacity:.8}
 .menu{position:absolute;top:46px;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,27,51,.12);padding:4px;z-index:20;min-width:150px}
 .menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:6px;font-size:14px}
 .menu button:hover{background:var(--blue)}
-.page{max-width:var(--mw);margin:0 auto;padding:var(--mt) var(--mx) var(--mb);zoom:var(--bz)}
+.page{max-width:var(--mw);margin:0 auto;padding:var(--mt) var(--mx) var(--mb)} /* CHANGED: removed zoom */
 .view{display:none}.view.active{display:block}
 h1{font-size:calc(32px * var(--tx));font-weight:800;line-height:1.2;letter-spacing:-.7px;margin:0 0 10px}
 .sub,.head-text p{font-size:calc(15px * var(--tx));color:var(--mut);line-height:1.6;max-width:520px}
@@ -33,15 +34,6 @@ h1{font-size:calc(32px * var(--tx));font-weight:800;line-height:1.2;letter-spaci
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 @media(max-width:820px){.topbar{padding:0 5%}.page{padding:24px 5% 36px}}
-@media(max-width:480px){.topbar{gap:8px}.brand{gap:8px}.brand img{width:34px;height:34px}.brand span{font-size:18px}.nav{margin-left:0}.nav-btn{padding:7px 10px;font-size:12px}.user-name{display:none}h1{font-size:calc(28px * var(--tx))}.sub,.head-text p{font-size:calc(14px * var(--tx))}}
+@media(max-width:480px){.topbar{gap:8px;padding:0 4%}.brand{gap:8px}.brand img{width:34px;height:34px}.brand span{font-size:18px}.nav{margin-left:0;gap:4px}.nav-btn{padding:7px 10px;font-size:12px}.user-name{display:none}h1{font-size:calc(28px * var(--tx))}.sub,.head-text p{font-size:calc(14px * var(--tx))}}
 @media(max-width:400px){.brand span{display:none}.chev{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* KNOBS (top of file, in :root)
-   --hz  header size            --bz  main content size (keep equal to --hz so they line up)
-   --mw  main max width         --mx  main side space
-   --mt  space above main       --mb  space below main
-   --tx  text size in main (1 = normal, 1.2 = 20% bigger text) */
-@media(min-width:1200px){:root{--hz:1.25;--bz:1.25}}
-@media(min-width:1500px){:root{--bz:1.45}}
-@media(min-width:1700px){:root{--hz:1.5;--bz:1.6}}
-@media(min-width:2000px){:root{--bz:1.8}}
