@@ -1,8 +1,10 @@
+
 const supabaseClient = window.supabase.createClient(
     "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
     "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
 );
 
+// FORM ELEMENTS
 const registerForm = document.getElementById("registerForm");
 const fullnameInput = document.getElementById("fullname");
 const emailInput = document.getElementById("email");
@@ -10,10 +12,9 @@ const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 const registerButton = document.getElementById("registerButton");
 
+// PASSWORD STRENGTH ELEMENTS
 const strengthLabel = document.getElementById("strengthLabel");
 const strengthBars = document.querySelectorAll(".strength-bar");
-const matchStatus = document.getElementById("matchStatus");
-const formMessage = document.getElementById("formMessage");
 
 const requirements = {
     length: document.getElementById("reqLength"),
@@ -22,16 +23,23 @@ const requirements = {
     symbol: document.getElementById("reqSymbol")
 };
 
+// OTHER ELEMENTS
+const matchStatus = document.getElementById("matchStatus");
+const formMessage = document.getElementById("formMessage");
+
+// SHOW MESSAGE
 function showMessage(message, type) {
     formMessage.textContent = message;
     formMessage.className = "form-message visible " + type;
 }
 
+// CLEAR MESSAGE
 function clearMessage() {
     formMessage.textContent = "";
     formMessage.className = "form-message";
 }
 
+// CHECK PASSWORD REQUIREMENTS
 function checkPasswordRequirements(password) {
     return {
         length: password.length >= 8,
@@ -41,6 +49,7 @@ function checkPasswordRequirements(password) {
     };
 }
 
+// UPDATE PASSWORD STRENGTH
 function updatePasswordStrength() {
     const password = passwordInput.value;
     const checks = checkPasswordRequirements(password);
@@ -52,38 +61,60 @@ function updatePasswordStrength() {
         symbol: "1+ symbol (!@#$%)"
     };
 
-    Object.keys(checks).forEach(key => {
-        requirements[key].textContent =
-            (checks[key] ? "✓ " : "○ ") + labels[key];
+    // UPDATE REQUIREMENTS
+    Object.keys(checks).forEach(function(key) {
+        const passed = checks[key];
 
-        requirements[key].classList.toggle("valid", checks[key]);
+        requirements[key].textContent =
+            (passed ? "✓ " : "○ ") + labels[key];
+
+        requirements[key].classList.toggle("valid", passed);
     });
 
+    // COUNT PASSED REQUIREMENTS
     const score = Object.values(checks).filter(Boolean).length;
 
-    strengthBars.forEach((bar, index) => {
-        bar.classList.toggle("filled", index < Math.min(score, 3));
-    });
+    // UPDATE STRENGTH LABEL AND BARS
+    let filledBars = 0;
+    let strength = "ENTER PASSWORD";
 
-    if (!password) {
-        strengthLabel.textContent = "ENTER PASSWORD";
-    } else if (score <= 1) {
-        strengthLabel.textContent = "WEAK";
-    } else if (score <= 3) {
-        strengthLabel.textContent = "MEDIUM";
-    } else {
-        strengthLabel.textContent = "STRONG";
+    if (password.length > 0) {
+        if (score <= 1) {
+            filledBars = 1;
+            strength = "WEAK";
+        } else if (score <= 3) {
+            filledBars = 2;
+            strength = "MEDIUM";
+        } else {
+            filledBars = 3;
+            strength = "STRONG";
+        }
     }
 
-    strengthLabel.style.color =
-        score === 4 ? "#087f73" : score >= 2 ? "#8a6500" : "#c62828";
+    // UPDATE THREE BARS
+    strengthBars.forEach(function(bar, index) {
+        bar.classList.toggle("filled", index < filledBars);
+    });
 
-    strengthLabel.style.background =
-        score === 4 ? "#a1f3e7" : score >= 2 ? "#fff0bd" : "#fbdada";
+    // UPDATE LABEL
+    strengthLabel.textContent = strength;
 
+    if (score === 4) {
+        strengthLabel.style.color = "#087f73";
+        strengthLabel.style.background = "#a1f3e7";
+    } else if (score >= 2) {
+        strengthLabel.style.color = "#8a6500";
+        strengthLabel.style.background = "#fff0bd";
+    } else {
+        strengthLabel.style.color = "#c62828";
+        strengthLabel.style.background = "#fbdada";
+    }
+
+    // ALSO CHECK PASSWORD MATCH
     updatePasswordMatch();
 }
 
+// CHECK PASSWORD MATCH
 function updatePasswordMatch() {
     const password = passwordInput.value;
     const confirmation = confirmPasswordInput.value;
@@ -103,9 +134,7 @@ function updatePasswordMatch() {
     }
 }
 
-passwordInput.addEventListener("input", updatePasswordStrength);
-confirmPasswordInput.addEventListener("input", updatePasswordMatch);
-
+// REGISTER ACCOUNT
 registerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
     clearMessage();
@@ -160,20 +189,12 @@ registerForm.addEventListener("submit", async function(event) {
             throw new Error("No user was returned. Please try again.");
         }
 
-        /*
-         * With email confirmation enabled, Supabase normally
-         * returns a user without an active session.
-         */
         if (!data.session) {
             window.location.href =
                 "otp.html?email=" + encodeURIComponent(email);
             return;
         }
 
-        /*
-         * A session can indicate that email confirmation is
-         * disabled. Do not assume the email was verified.
-         */
         showMessage(
             "Your account was created, but email verification may be disabled in Supabase. Please check your authentication settings.",
             "success"
@@ -193,5 +214,4 @@ registerForm.addEventListener("submit", async function(event) {
         registerButton.disabled = false;
         registerButton.textContent = "Register & Verify Email →";
     }
-
 });
