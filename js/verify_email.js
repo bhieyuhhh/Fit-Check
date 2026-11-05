@@ -137,15 +137,8 @@ otpForm.addEventListener("submit", async event => {
             );
         }
 
-        showMessage(
-            "Email verified successfully! Redirecting to your confirmation page...",
-            true
-        );
-
         // REDIRECT TO VERIFIED.HTML AFTER SUCCESSFUL VERIFICATION
-        setTimeout(() => {
-            window.location.href = "verified.html";
-        }, 1000);
+        window.location.href = "verified.html";
 
     } catch (error) {
         console.error("OTP verification error:", error);
