@@ -336,9 +336,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (!data.session) {
-
                 window.location.href =
-                    "otp.html?email=" + encodeURIComponent(email);
+                "verify_email.html?email=" + encodeURIComponent(email);
 
                 return;
             }
