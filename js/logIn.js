@@ -142,7 +142,7 @@ googleLoginButton.addEventListener("click", async function () {
     try {
 
         const redirectURL = new URL(
-            "Dashboard.html",
+            "/Dashboard.html",
             window.location.origin
         ).href;
 
