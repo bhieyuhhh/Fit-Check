@@ -1,9 +1,7 @@
 
 "use strict";
 
-/* ========================================
-   SUPABASE CONFIGURATION
-======================================== */
+// SUPABASE CONFIGURATION
 
 const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
@@ -15,10 +13,7 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-
-/* ========================================
-   HTML ELEMENTS
-======================================== */
+// HTML ELEMENTS
 
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
@@ -31,10 +26,7 @@ const loginMessage = document.getElementById("loginMessage");
 const togglePassword = document.getElementById("togglePassword");
 const eyeIcon = document.getElementById("eyeIcon");
 
-
-/* ========================================
-   DISPLAY MESSAGE
-======================================== */
+// DISPLAY MESSAGE
 
 function showMessage(message, isError = true) {
     loginMessage.textContent = message;
@@ -47,10 +39,7 @@ function clearMessage() {
     loginMessage.classList.remove("visible");
 }
 
-
-/* ========================================
-   SHOW / HIDE PASSWORD
-======================================== */
+// SHOW OR HIDE PASSWORD
 
 if (passwordInput && togglePassword && eyeIcon) {
 
@@ -62,7 +51,7 @@ if (passwordInput && togglePassword && eyeIcon) {
 
         if (passwordIsHidden) {
 
-            // PASSWORD VISIBLE: CROSSED-OUT EYE
+            // SHOW PASSWORD
             eyeIcon.innerHTML = `
                 <path d="M3 3l18 18"/>
                 <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
@@ -75,7 +64,7 @@ if (passwordInput && togglePassword && eyeIcon) {
 
         } else {
 
-            // PASSWORD HIDDEN: NORMAL EYE
+            // HIDE PASSWORD
             eyeIcon.innerHTML = `
                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
                 <circle cx="12" cy="12" r="3"/>
@@ -90,10 +79,7 @@ if (passwordInput && togglePassword && eyeIcon) {
     console.error("Password toggle elements not found.");
 }
 
-
-/* ========================================
-   EMAIL AND PASSWORD LOGIN
-======================================== */
+// EMAIL AND PASSWORD LOGIN
 
 loginForm.addEventListener("submit", async function (event) {
 
@@ -126,12 +112,8 @@ loginForm.addEventListener("submit", async function (event) {
             throw new Error("Login could not be completed. Please try again.");
         }
 
-        showMessage("Login successful! Redirecting...", false);
-
-        window.location.href = new URL(
-            "dashboard.html",
-            window.location.href
-        ).href;
+        // REDIRECT TO DASHBOARD
+        window.location.href = "/dashboard.html";
 
     } catch (error) {
 
@@ -143,15 +125,12 @@ loginForm.addEventListener("submit", async function (event) {
             showMessage(error.message || "Something went wrong. Please try again.");
         }
 
-    } finally {
-
         loginButton.disabled = false;
         loginButton.textContent = "Log In →";
     }
 });
 
-
-// Google Sign-In
+// GOOGLE SIGN-IN
 
 googleLoginButton.addEventListener("click", async function () {
 
@@ -163,8 +142,8 @@ googleLoginButton.addEventListener("click", async function () {
     try {
 
         const redirectURL = new URL(
-            "dashboard.html",
-            window.location.href
+            "/dashboard.html",
+            window.location.origin
         ).href;
 
         const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -190,8 +169,7 @@ googleLoginButton.addEventListener("click", async function () {
     }
 });
 
-
-/* RESET GOOGLE BUTTON */
+// RESET GOOGLE BUTTON
 
 function resetGoogleButton() {
 
