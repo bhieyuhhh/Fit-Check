@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggleNewPasswordBtn = document.getElementById("toggleNewPassword");
     const toggleConfirmPasswordBtn = document.getElementById("toggleConfirmPassword");
     const resetPasswordForm = document.getElementById("resetPasswordForm");
-
     const ruleLength = document.getElementById("ruleLength");
     const ruleNumber = document.getElementById("ruleNumber");
     const ruleUppercase = document.getElementById("ruleUppercase");
@@ -151,7 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const password = newPasswordInput.value;
             const confirmPassword = confirmPasswordInput.value;
-
             const isMinLength = password.length >= 8;
             const hasNumOrSpecial = /[\d!@#$%^&*(),.?":{}|<>]/.test(password);
             const hasUppercase = /[A-Z]/.test(password);
