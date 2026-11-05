@@ -1,3 +1,4 @@
+
 const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
@@ -131,17 +132,19 @@ otpForm.addEventListener("submit", async event => {
         }
 
         if (!data.user) {
-            throw new Error("Verification could not be completed. Please try again.");
+            throw new Error(
+                "Verification could not be completed. Please try again."
+            );
         }
 
         showMessage(
-            "Email verified successfully! Redirecting to login...",
+            "Email verified successfully! Redirecting to your confirmation page...",
             true
         );
 
-        // Redirect to your login page after successful verification.
+        // REDIRECT TO VERIFIED.HTML AFTER SUCCESSFUL VERIFICATION
         setTimeout(() => {
-            window.location.href = "logIn.html";
+            window.location.href = "verified.html";
         }, 1000);
 
     } catch (error) {
@@ -151,7 +154,6 @@ otpForm.addEventListener("submit", async event => {
             error.message || "Verification failed. Please try again."
         );
 
-    } finally {
         verifyButton.disabled = false;
         verifyButton.textContent = "Verify Email →";
     }
