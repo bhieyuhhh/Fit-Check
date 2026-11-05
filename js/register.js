@@ -1,4 +1,7 @@
 
+"use strict";
+
+// SUPABASE CONNECTION
 const supabaseClient = window.supabase.createClient(
     "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
     "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
@@ -61,7 +64,6 @@ function updatePasswordStrength() {
         symbol: "1+ symbol (!@#$%)"
     };
 
-    // UPDATE REQUIREMENTS
     Object.keys(checks).forEach(function(key) {
         const passed = checks[key];
 
@@ -71,10 +73,8 @@ function updatePasswordStrength() {
         requirements[key].classList.toggle("valid", passed);
     });
 
-    // COUNT PASSED REQUIREMENTS
     const score = Object.values(checks).filter(Boolean).length;
 
-    // UPDATE STRENGTH LABEL AND BARS
     let filledBars = 0;
     let strength = "ENTER PASSWORD";
 
@@ -91,12 +91,10 @@ function updatePasswordStrength() {
         }
     }
 
-    // UPDATE THREE BARS
     strengthBars.forEach(function(bar, index) {
         bar.classList.toggle("filled", index < filledBars);
     });
 
-    // UPDATE LABEL
     strengthLabel.textContent = strength;
 
     if (score === 4) {
@@ -110,7 +108,6 @@ function updatePasswordStrength() {
         strengthLabel.style.background = "#fbdada";
     }
 
-    // ALSO CHECK PASSWORD MATCH
     updatePasswordMatch();
 }
 
@@ -134,6 +131,28 @@ function updatePasswordMatch() {
     }
 }
 
+// PASSWORD INPUT EVENTS
+passwordInput.addEventListener("input", updatePasswordStrength);
+confirmPasswordInput.addEventListener("input", updatePasswordMatch);
+
+// SHOW / HIDE PASSWORD
+document.querySelectorAll(".toggle-password").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const targetId = button.getAttribute("data-target");
+        const targetInput = document.getElementById(targetId);
+
+        if (!targetInput) return;
+
+        const isPassword = targetInput.type === "password";
+        targetInput.type = isPassword ? "text" : "password";
+
+        button.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+    });
+});
+
 // REGISTER ACCOUNT
 registerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -150,6 +169,12 @@ registerForm.addEventListener("submit", async function(event) {
         return;
     }
 
+    if (!email) {
+        showMessage("Please enter your email address.", "error");
+        emailInput.focus();
+        return;
+    }
+
     if (password !== confirmPassword) {
         showMessage("Your passwords do not match.", "error");
         confirmPasswordInput.focus();
@@ -158,7 +183,9 @@ registerForm.addEventListener("submit", async function(event) {
 
     const checks = checkPasswordRequirements(password);
 
-    if (Object.values(checks).some(valid => !valid)) {
+    if (Object.values(checks).some(function(valid) {
+        return !valid;
+    })) {
         showMessage(
             "Password must have at least 8 characters, one uppercase letter, one number, and one symbol.",
             "error"
@@ -189,6 +216,7 @@ registerForm.addEventListener("submit", async function(event) {
             throw new Error("No user was returned. Please try again.");
         }
 
+        // REDIRECT TO OTP PAGE IF EMAIL VERIFICATION IS REQUIRED
         if (!data.session) {
             window.location.href =
                 "otp.html?email=" + encodeURIComponent(email);
@@ -196,7 +224,7 @@ registerForm.addEventListener("submit", async function(event) {
         }
 
         showMessage(
-            "Your account was created, but email verification may be disabled in Supabase. Please check your authentication settings.",
+            "Account created successfully. Email verification is currently disabled in Supabase.",
             "success"
         );
 

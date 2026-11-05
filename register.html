@@ -8,40 +8,28 @@
 </head>
 
 <body>
-    <!-- HEADER -->
     <header class="header">
         <div class="brand">
             <img src="images/logo.png" alt="Fit Check Logo" class="logo">
             <span class="brand-name">Fit Check</span>
         </div>
-
         <a href="index.html" class="back-link">← Back to Home</a>
     </header>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
-
-        <!-- PROGRESS BAR -->
         <div class="progress-bar">
             <div class="progress-step active">
-                <strong>1</strong>
-                Registration
+                <strong>1</strong> Registration
             </div>
-
             <div class="progress-step">
-                <strong>2</strong>
-                Email OTP
+                <strong>2</strong> Email OTP
             </div>
-
             <div class="progress-step">
-                <strong>3</strong>
-                Verified
+                <strong>3</strong> Verified
             </div>
         </div>
 
-        <!-- REGISTRATION CARD -->
         <section class="registration-card">
-
             <h1>Create Your Account</h1>
 
             <p class="description">
@@ -49,15 +37,12 @@
             </p>
 
             <form id="registerForm">
-
-                <!-- FULL NAME -->
                 <label for="fullname" class="field-label">
                     Full Name <span class="required">*</span>
                 </label>
 
                 <div class="input-wrapper name-input">
                     <img src="icons/user.png" alt="" class="input-icon">
-
                     <input
                         type="text"
                         id="fullname"
@@ -68,12 +53,10 @@
                     >
                 </div>
 
-                <!-- EMAIL ADDRESS -->
                 <div class="email-label-row">
                     <label for="email" class="field-label">
                         Email Address <span class="required">*</span>
                     </label>
-
                     <span class="valid-domain">◎ VALID DOMAIN</span>
                 </div>
 
@@ -89,7 +72,6 @@
                     >
                 </div>
 
-                <!-- PASSWORD -->
                 <label for="password" class="field-label">
                     Password <span class="required">*</span>
                 </label>
@@ -114,8 +96,7 @@
                         aria-label="Show password"
                         aria-pressed="false"
                     >
-                        <svg
-                            class="eye-icon"
+                        <svg class="eye-icon"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 24 24"
                             width="22"
@@ -124,17 +105,14 @@
                             stroke="currentColor"
                             stroke-width="1.8"
                             stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-                            <circle cx="12" cy="12" r="3"/>
+                            stroke-linejoin="round">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
                         </svg>
                     </button>
                 </div>
 
-                <!-- PASSWORD STRENGTH -->
                 <div class="password-strength-box">
-
                     <div class="strength-heading">
                         <span>Password Strength</span>
                         <span id="strengthLabel" class="strength-label">
@@ -156,13 +134,10 @@
                     </div>
                 </div>
 
-        
-                <!-- CONFIRM PASSWORD -->
                 <div class="confirm-label-row">
                     <label for="confirm-password" class="field-label">
                         Confirm Password <span class="required">*</span>
                     </label>
-
                     <span id="matchStatus" class="match-status"></span>
                 </div>
 
@@ -185,8 +160,7 @@
                         aria-label="Show confirm password"
                         aria-pressed="false"
                     >
-                        <svg
-                            class="eye-icon"
+                        <svg class="eye-icon"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 24 24"
                             width="22"
@@ -195,15 +169,13 @@
                             stroke="currentColor"
                             stroke-width="1.8"
                             stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-                            <circle cx="12" cy="12" r="3"/>
+                            stroke-linejoin="round">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
                         </svg>
                     </button>
                 </div>
 
-                <!-- EMAIL OTP INFORMATION -->
                 <div class="otp-information">
                     <span class="otp-icon">✉</span>
                     <p>
@@ -212,198 +184,31 @@
                     </p>
                 </div>
 
-                <!-- REGISTER BUTTON -->
                 <button type="submit" id="registerButton">
                     Register &amp; Verify Email →
                 </button>
 
                 <p id="formMessage" class="form-message" role="status"></p>
-
             </form>
 
-            <!-- LOGIN LINK -->
             <p class="login-link">
                 Already have an account?
                 <a href="logIn.html">Log In</a>
             </p>
 
-            <!-- SECURITY BADGE -->
             <div class="security-container">
                 <span class="security-badge">
                     <img src="icons/lock.png" alt="" class="security-icon">
                     End-to-End Encryption
                 </span>
             </div>
-
         </section>
     </main>
 
-    <!-- SUPABASE LIBRARY -->
+    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <!-- REGISTRATION JAVASCRIPT -->
-    <script src="register.js"></script>
-    
-    <script>
-    (function () {
-        const password = document.getElementById("password");
-        const strengthLabel = document.getElementById("strengthLabel");
-        const bars = document.querySelectorAll(".strength-bar");
-
-        const requirements = {
-            length: document.getElementById("reqLength"),
-            number: document.getElementById("reqNumber"),
-            uppercase: document.getElementById("reqUppercase"),
-            symbol: document.getElementById("reqSymbol")
-        };
-
-        const confirmPassword = document.getElementById("confirm-password");
-        const matchStatus = document.getElementById("matchStatus");
-
-        if (!password || !strengthLabel || bars.length !== 3) {
-            console.error("Password strength elements are missing!");
-            return;
-        }
-
-        password.addEventListener("input", function () {
-            const value = password.value;
-
-            const checks = {
-                length: value.length >= 8,
-                number: /[0-9]/.test(value),
-                uppercase: /[A-Z]/.test(value),
-                symbol: /[^A-Za-z0-9]/.test(value)
-            };
-
-            const labels = {
-                length: "8+ characters",
-                number: "1+ numeric digit",
-                uppercase: "1+ uppercase letter",
-                symbol: "1+ symbol (!@#$%)"
-            };
-
-            // Update requirements
-            Object.keys(checks).forEach(function (key) {
-                requirements[key].textContent =
-                    (checks[key] ? "✓ " : "○ ") + labels[key];
-
-                requirements[key].classList.toggle("valid", checks[key]);
-            });
-
-            // Calculate strength
-            const score = Object.values(checks).filter(Boolean).length;
-
-            let filled = 0;
-            let strength = "ENTER PASSWORD";
-
-            if (value.length > 0) {
-                if (score <= 1) {
-                    filled = 1;
-                    strength = "WEAK";
-                } else if (score <= 3) {
-                    filled = 2;
-                    strength = "MEDIUM";
-                } else {
-                    filled = 3;
-                    strength = "STRONG";
-                }
-            }
-
-            // Update bars
-            bars.forEach(function (bar, index) {
-                bar.classList.toggle("filled", index < filled);
-            });
-
-            // Update label
-            strengthLabel.textContent = strength;
-
-            strengthLabel.style.color =
-                score === 4 ? "#087f73" :
-                score >= 2 ? "#8a6500" : "#c62828";
-
-            strengthLabel.style.background =
-                score === 4 ? "#a1f3e7" :
-                score >= 2 ? "#fff0bd" : "#fbdada";
-
-            // Update password matching
-            if (confirmPassword && matchStatus && confirmPassword.value) {
-                const matches = value === confirmPassword.value;
-
-                matchStatus.textContent = matches
-                    ? "✓ Passwords match"
-                    : "✗ Passwords do not match";
-
-                matchStatus.className = matches
-                    ? "match-status match"
-                    : "match-status no-match";
-            }
-        });
-
-        // Also check matching when confirmation is typed
-        confirmPassword.addEventListener("input", function () {
-            if (!confirmPassword.value) {
-                matchStatus.textContent = "";
-                matchStatus.className = "match-status";
-                return;
-            }
-
-            const matches = password.value === confirmPassword.value;
-
-            matchStatus.textContent = matches
-                ? "✓ Passwords match"
-                : "✗ Passwords do not match";
-
-            matchStatus.className = matches
-                ? "match-status match"
-                : "match-status no-match";
-        });
-
-        console.log("Password strength feature loaded successfully!");
-    })();
-    </script>
-
-        <script>
-    (function () {
-        const toggleButtons = document.querySelectorAll(".toggle-password");
-
-        toggleButtons.forEach(function (button) {
-            button.onclick = function () {
-                const targetId = button.getAttribute("data-target");
-                const passwordField = document.getElementById(targetId);
-                const eyeIcon = button.querySelector(".eye-icon");
-
-                if (!passwordField || !eyeIcon) {
-                    console.error("Missing password field or eye icon:", targetId);
-                    return;
-                }
-
-                const reveal = passwordField.type === "password";
-
-                passwordField.type = reveal ? "text" : "password";
-
-                if (reveal) {
-                    eyeIcon.innerHTML = `
-                        <path d="M3 3l18 18"/>
-                        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/>
-                        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
-                    `;
-                } else {
-                    eyeIcon.innerHTML = `
-                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-                        <circle cx="12" cy="12" r="3"/>
-                    `;
-                }
-
-                button.setAttribute(
-                    "aria-label",
-                    reveal ? "Hide password" : "Show password"
-                );
-
-                button.setAttribute("aria-pressed", String(reveal));
-            };
-        });
-    })();
-    </script>
+    <script src="js/register.js"></script>
 </body>
 </html>

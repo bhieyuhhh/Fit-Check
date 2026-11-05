@@ -4,31 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Fit Check | Login</title>
+
     <link rel="stylesheet" href="css/logIn.css">
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header class="header">
         <div class="brand">
-            <img src="images/logo.png" alt="Fit Check Logo" class="header-logo">
+            <img
+                src="images/logo.png"
+                alt="Fit Check Logo"
+                class="header-logo"
+            >
             <span class="brand-name">Fit Check</span>
         </div>
-        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
     </header>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
+
         <section class="login-card">
 
+            <!-- LOGO -->
             <div class="logo-container">
-                <img src="images/logo.png" alt="Fit Check Logo" class="main-logo">
+                <img
+                    src="images/logo.png"
+                    alt="Fit Check Logo"
+                    class="main-logo"
+                >
             </div>
 
             <h1>Welcome Back</h1>
+
             <p class="description">
                 Log in to authenticate your session and access clothing classification features.
             </p>
 
+
+            <!-- LOGIN FORM -->
             <form id="loginForm">
 
                 <!-- EMAIL -->
@@ -36,11 +58,17 @@
                     <label for="email">
                         Email Address <span class="required">*</span>
                     </label>
+
                     <span class="required-badge">REQUIRED</span>
                 </div>
 
                 <div class="input-container">
-                    <img src="icons/mail.png" alt="" class="input-icon">
+                    <img
+                        src="icons/mail.png"
+                        alt=""
+                        class="input-icon"
+                    >
+
                     <input
                         type="email"
                         id="email"
@@ -51,8 +79,10 @@
                     >
                 </div>
 
-                
+
+                <!-- PASSWORD -->
                 <div class="label-row password-label-row">
+
                     <label for="password">
                         Password <span class="required">*</span>
                     </label>
@@ -60,9 +90,11 @@
                     <a href="forgot_pass.html" class="forgot-link">
                         Forgot Password?
                     </a>
+
                 </div>
 
                 <div class="input-container password-container">
+
                     <input
                         type="password"
                         id="password"
@@ -77,6 +109,7 @@
                         id="togglePassword"
                         class="toggle-password"
                         aria-label="Show password"
+                        aria-pressed="false"
                     >
                         <svg
                             id="eyeIcon"
@@ -94,76 +127,85 @@
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
                     </button>
+
                 </div>
 
 
-                <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+                <!-- LOGIN MESSAGE -->
+                <p
+                    id="loginMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
 
-                <button type="submit" id="loginButton" class="login-button">
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
                     Log In →
                 </button>
+
             </form>
 
+
+            <!-- DIVIDER -->
             <div class="divider">
                 <div></div>
                 <span>OR CONTINUE WITH</span>
                 <div></div>
             </div>
 
+
             <!-- GOOGLE LOGIN -->
-            <button type="button" id="googleLoginButton" class="google-button">
-                <img src="icons/google.png" alt="" class="google-icon">
+            <button
+                type="button"
+                id="googleLoginButton"
+                class="google-button"
+            >
+                <img
+                    src="icons/google.png"
+                    alt=""
+                    class="google-icon"
+                >
+
                 Continue with Google
             </button>
 
+
+            <!-- REGISTER LINK -->
             <p class="register-text">
                 Don't have an account?
                 <a href="register.html">Register</a>
             </p>
 
+
+            <!-- SECURITY BADGE -->
             <div class="security-container">
                 <span class="security-badge">
-                    <img src="icons/lock.png" alt="" class="security-icon">
+                    <img
+                        src="icons/lock.png"
+                        alt=""
+                        class="security-icon"
+                    >
+
                     End-to-End Encryption
                 </span>
             </div>
 
         </section>
+
     </main>
 
-    <!-- LOAD SUPABASE BEFORE YOUR JAVASCRIPT -->
+
+    <!-- SUPABASE CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="logIn.js"></script>
 
+    <!-- LOGIN JAVASCRIPT -->
+    <script src="js/logIn.js"></script>
 
-<script>
-(function () {
-    const password = document.getElementById("password");
-    const button = document.getElementById("togglePassword");
-    const icon = document.getElementById("eyeIcon");
-
-    if (!password || !button || !icon) {
-        console.error("Reveal password: HTML elements not found.");
-        return;
-    }
-
-    button.onclick = function () {
-        const reveal = password.type === "password";
-
-        password.type = reveal ? "text" : "password";
-
-        icon.innerHTML = reveal
-            ? '<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>'
-            : '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>';
-
-        button.setAttribute(
-            "aria-label",
-            reveal ? "Hide password" : "Show password"
-        );
-
-        console.log("Password visibility:", password.type);
-    };
-})();
-</script>
 </body>
 </html>
