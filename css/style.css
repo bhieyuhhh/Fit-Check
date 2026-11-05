@@ -1,16 +1,16 @@
-/* Base + header. Matches the login page (no zoom, no scaling) */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--tx:1;--mw:1180px;--mx:24px;--mt:32px;--mb:48px;--ink:#0f1b33;--mut:#475569;--blue:#e9effc;--blue2:#dce7fb;--line:#e3e9f5} /* CHANGED: removed --bz, --tx is now 1 (normal size) */
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f7f9;min-height:100vh;font-size:14px;padding-top:68px}
+:root{--tx:1;--mw:1180px;--mx:24px;--mt:32px;--mb:48px;--ink:#0f1b33;--mut:#475569;--blue:#e9effc;--blue2:#dce7fb;--line:#e3e9f5}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f7f9;min-height:100vh;font-size:16px;line-height:1.4;padding-top:68px} 
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font-family:Arial,Helvetica,sans-serif;font-size:15px} /* CHANGED: new, inputs use Arial 15px like login */
 .topbar{position:fixed;top:0;left:0;width:100%;height:68px;z-index:1000;background:#fff;display:flex;align-items:center;gap:20px;padding:0 5%;border-bottom:1px solid #e9ecef}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
 .brand span{font-size:20px;font-weight:500}
 .brand img{width:40px;height:40px;object-fit:contain}
-.nav{display:flex;gap:8px;background:#eff4ff;padding:4px;border-radius:10px;margin-left:6px} /* CHANGED: your colors back (box #EFF4FF, gap 8px) */
+.nav{display:flex;gap:8px;background:#eff4ff;padding:4px;border-radius:10px;margin-left:6px}
 .nav-btn{text-decoration:none;display:inline-block;padding:8px 18px;border-radius:7px;font-size:14px;font-weight:600;color:#475569}
-.nav-btn.active{background:#dce9ff;color:var(--ink)} /* CHANGED: your selected color #DCE9FF */
-.nav-btn:active{background:#dce9ff} /* CHANGED: same color while pressed */
+.nav-btn.active{background:#dce9ff;color:var(--ink)}
+.nav-btn:active{background:#dce9ff}
 .user{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
 .user-name{font-size:14px;font-weight:600;min-width:0}
 .avatar{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
@@ -20,9 +20,9 @@ a.avatar{text-decoration:none;transition:opacity .15s}a.avatar:hover{opacity:.8}
 .menu{position:absolute;top:46px;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,27,51,.12);padding:4px;z-index:20;min-width:150px}
 .menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:6px;font-size:14px}
 .menu button:hover{background:var(--blue)}
-.page{max-width:var(--mw);margin:0 auto;padding:var(--mt) var(--mx) var(--mb)} /* CHANGED: removed zoom */
+.page{max-width:var(--mw);margin:0 auto;padding:var(--mt) var(--mx) var(--mb)}
 .view{display:none}.view.active{display:block}
-h1{font-size:calc(32px * var(--tx));font-weight:800;line-height:1.2;letter-spacing:-.7px;margin:0 0 10px}
+h1{font-size:calc(32px * var(--tx));font-weight:bold;line-height:1.2;letter-spacing:-.7px;margin:0 0 10px} /* CHANGED: weight bold like login */
 .sub,.head-text p{font-size:calc(15px * var(--tx));color:var(--mut);line-height:1.6;max-width:520px}
 .c{position:absolute;width:18px;height:18px;border:2px solid #9db9e6}
 .tl{top:14px;left:14px;border-right:0;border-bottom:0;border-top-left-radius:4px}
