@@ -153,7 +153,7 @@ if (googleLoginButton) {
         try {
 
             const redirectURL = new URL(
-                "/dashboard.html",
+                "/Dashboard.html",
                 window.location.origin
             ).href;
 
