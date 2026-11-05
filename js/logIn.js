@@ -113,7 +113,7 @@ loginForm.addEventListener("submit", async function (event) {
         }
 
         // REDIRECT TO DASHBOARD
-        window.location.href = "/dashboard.html";
+        window.location.href = "Dashboard.html";
 
     } catch (error) {
 
@@ -142,7 +142,7 @@ googleLoginButton.addEventListener("click", async function () {
     try {
 
         const redirectURL = new URL(
-            "/dashboard.html",
+            "Dashboard.html",
             window.location.origin
         ).href;
 
