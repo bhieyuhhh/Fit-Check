@@ -29,12 +29,16 @@ const eyeIcon = document.getElementById("eyeIcon");
 // DISPLAY MESSAGE
 
 function showMessage(message, isError = true) {
+    if (!loginMessage) return;
+
     loginMessage.textContent = message;
     loginMessage.style.color = isError ? "#c62828" : "#168a80";
     loginMessage.classList.add("visible");
 }
 
 function clearMessage() {
+    if (!loginMessage) return;
+
     loginMessage.textContent = "";
     loginMessage.classList.remove("visible");
 }
@@ -51,7 +55,6 @@ if (passwordInput && togglePassword && eyeIcon) {
 
         if (passwordIsHidden) {
 
-            // SHOW PASSWORD
             eyeIcon.innerHTML = `
                 <path d="M3 3l18 18"/>
                 <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
@@ -64,7 +67,6 @@ if (passwordInput && togglePassword && eyeIcon) {
 
         } else {
 
-            // HIDE PASSWORD
             eyeIcon.innerHTML = `
                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
                 <circle cx="12" cy="12" r="3"/>
@@ -81,97 +83,112 @@ if (passwordInput && togglePassword && eyeIcon) {
 
 // EMAIL AND PASSWORD LOGIN
 
-loginForm.addEventListener("submit", async function (event) {
+if (loginForm) {
 
-    event.preventDefault();
-    clearMessage();
+    loginForm.addEventListener("submit", async function (event) {
 
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+        event.preventDefault();
+        clearMessage();
 
-    if (!email || !password) {
-        showMessage("Please enter your email address and password.");
-        return;
-    }
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
 
-    loginButton.disabled = true;
-    loginButton.textContent = "Logging in...";
-
-    try {
-
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) {
-            throw error;
+        if (!email || !password) {
+            showMessage("Please enter your email address and password.");
+            return;
         }
 
-        if (!data.session) {
-            throw new Error("Login could not be completed. Please try again.");
+        loginButton.disabled = true;
+        loginButton.textContent = "Logging in...";
+
+        try {
+
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            if (!data.session) {
+                throw new Error("Login could not be completed. Please try again.");
+            }
+
+            // REDIRECT TO DASHBOARD
+
+            window.location.href = "/dashboard.html";
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            if (error.message === "Invalid login credentials") {
+                showMessage("Incorrect email or password. Please try again.");
+            } else {
+                showMessage(error.message || "Something went wrong. Please try again.");
+            }
+
+            loginButton.disabled = false;
+            loginButton.textContent = "Log In →";
         }
+    });
 
-        // REDIRECT TO DASHBOARD
-        window.location.href = "Dashboard.html";
-
-    } catch (error) {
-
-        console.error("Login error:", error);
-
-        if (error.message === "Invalid login credentials") {
-            showMessage("Incorrect email or password. Please try again.");
-        } else {
-            showMessage(error.message || "Something went wrong. Please try again.");
-        }
-
-        loginButton.disabled = false;
-        loginButton.textContent = "Log In →";
-    }
-});
+} else {
+    console.error("Login form not found.");
+}
 
 // GOOGLE SIGN-IN
 
-googleLoginButton.addEventListener("click", async function () {
+if (googleLoginButton) {
 
-    clearMessage();
+    googleLoginButton.addEventListener("click", async function () {
 
-    googleLoginButton.disabled = true;
-    googleLoginButton.textContent = "Connecting to Google...";
+        clearMessage();
 
-    try {
+        googleLoginButton.disabled = true;
+        googleLoginButton.textContent = "Connecting to Google...";
 
-        const redirectURL = new URL(
-            "/Dashboard.html",
-            window.location.origin
-        ).href;
+        try {
 
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: "google",
-            options: {
-                redirectTo: redirectURL
+            const redirectURL = new URL(
+                "/dashboard.html",
+                window.location.origin
+            ).href;
+
+            const { error } = await supabaseClient.auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                    redirectTo: redirectURL
+                }
+            });
+
+            if (error) {
+                throw error;
             }
-        });
 
-        if (error) {
-            throw error;
+        } catch (error) {
+
+            console.error("Google sign-in error:", error);
+
+            showMessage(
+                error.message || "Unable to connect to Google. Please try again."
+            );
+
+            resetGoogleButton();
         }
+    });
 
-    } catch (error) {
-
-        console.error("Google sign-in error:", error);
-
-        showMessage(
-            error.message || "Unable to connect to Google. Please try again."
-        );
-
-        resetGoogleButton();
-    }
-});
+} else {
+    console.error("Google login button not found.");
+}
 
 // RESET GOOGLE BUTTON
 
 function resetGoogleButton() {
+
+    if (!googleLoginButton) return;
 
     googleLoginButton.disabled = false;
 
