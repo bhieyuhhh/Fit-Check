@@ -208,14 +208,30 @@ body {
     margin-bottom: 0;
 }
 
+/* EMAIL VALIDATION STATUS */
 .valid-domain {
-    font-size: 12px;
-    color: #168a80;
-    background: #e3f5f2;
+    font-size: 11px;
+    font-weight: 600;
     padding: 5px 10px;
     border-radius: 20px;
     white-space: nowrap;
     flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.valid-domain.is-empty {
+    color: #777;
+    background: #e9ebed;
+}
+
+.valid-domain.is-invalid {
+    color: #c62828;
+    background: #fbdada;
+}
+
+.valid-domain.is-valid {
+    color: #168a80;
+    background: #e3f5f2;
 }
 
 /* PASSWORD STRENGTH */

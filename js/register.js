@@ -1,12 +1,8 @@
-
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* ========================================
-       SUPABASE CONNECTION
-    ======================================== */
-
+    // Supabase connection
     if (!window.supabase) {
         console.error("Supabase library was not loaded.");
         return;
@@ -17,11 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
     );
 
-
-    /* ========================================
-       FORM ELEMENTS
-    ======================================== */
-
+    // Form elements
     const registerForm = document.getElementById("registerForm");
     const fullnameInput = document.getElementById("fullname");
     const emailInput = document.getElementById("email");
@@ -29,6 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const confirmPasswordInput = document.getElementById("confirm-password");
     const registerButton = document.getElementById("registerButton");
 
+    const emailStatus = document.getElementById("emailStatus");
     const strengthLabel = document.getElementById("strengthLabel");
     const strengthBars = document.querySelectorAll(".strength-bar");
 
@@ -42,11 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const matchStatus = document.getElementById("matchStatus");
     const formMessage = document.getElementById("formMessage");
 
-
-    /* ========================================
-       CHECK HTML ELEMENTS
-    ======================================== */
-
+    // Check required form elements
     if (
         !registerForm ||
         !fullnameInput ||
@@ -59,11 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-
-    /* ========================================
-       DISPLAY MESSAGE
-    ======================================== */
-
+    // Display form messages
     function showMessage(message, type) {
         if (!formMessage) return;
 
@@ -78,11 +63,43 @@ document.addEventListener("DOMContentLoaded", function () {
         formMessage.className = "form-message";
     }
 
+    // Validate email format
+    function isValidEmailFormat(value) {
+        const email = value.trim();
 
-    /* ========================================
-       PASSWORD REQUIREMENTS
-    ======================================== */
+        const emailPattern =
+            /^[^\s@]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
 
+        return emailPattern.test(email);
+    }
+
+    // Update email validation status
+    function updateEmailStatus() {
+        if (!emailStatus) return;
+
+        const email = emailInput.value.trim();
+
+        if (!email) {
+            emailStatus.textContent = "◎ ENTER EMAIL";
+            emailStatus.className = "valid-domain is-empty";
+        } else if (isValidEmailFormat(email)) {
+            emailStatus.textContent = "✓ VALID EMAIL";
+            emailStatus.className = "valid-domain is-valid";
+        } else {
+            emailStatus.textContent = "✕ INVALID EMAIL";
+            emailStatus.className = "valid-domain is-invalid";
+        }
+    }
+
+    // Check email while typing
+    emailInput.addEventListener("input", function () {
+        updateEmailStatus();
+        clearMessage();
+    });
+
+    emailInput.addEventListener("blur", updateEmailStatus);
+
+    // Check password requirements
     function checkPasswordRequirements(password) {
         return {
             length: password.length >= 8,
@@ -92,13 +109,8 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-
-    /* ========================================
-       PASSWORD STRENGTH
-    ======================================== */
-
+    // Update password strength
     function updatePasswordStrength() {
-
         const password = passwordInput.value;
         const checks = checkPasswordRequirements(password);
 
@@ -110,7 +122,6 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         Object.keys(checks).forEach(function (key) {
-
             const element = requirements[key];
 
             if (!element) return;
@@ -129,15 +140,12 @@ document.addEventListener("DOMContentLoaded", function () {
         let strength = "ENTER PASSWORD";
 
         if (password.length > 0) {
-
             if (score <= 1) {
                 filledBars = 1;
                 strength = "WEAK";
-
             } else if (score <= 3) {
                 filledBars = 2;
                 strength = "MEDIUM";
-
             } else {
                 filledBars = 3;
                 strength = "STRONG";
@@ -149,21 +157,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         if (strengthLabel) {
-
             strengthLabel.textContent = strength;
 
             if (password.length === 0) {
                 strengthLabel.style.color = "";
                 strengthLabel.style.background = "";
-
             } else if (score === 4) {
                 strengthLabel.style.color = "#087f73";
                 strengthLabel.style.background = "#a1f3e7";
-
             } else if (score >= 2) {
                 strengthLabel.style.color = "#8a6500";
                 strengthLabel.style.background = "#fff0bd";
-
             } else {
                 strengthLabel.style.color = "#c62828";
                 strengthLabel.style.background = "#fbdada";
@@ -173,13 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
         updatePasswordMatch();
     }
 
-
-    /* ========================================
-       PASSWORD MATCH
-    ======================================== */
-
+    // Check if passwords match
     function updatePasswordMatch() {
-
         if (!matchStatus) return;
 
         const password = passwordInput.value;
@@ -194,31 +193,19 @@ document.addEventListener("DOMContentLoaded", function () {
         if (password === confirmation) {
             matchStatus.textContent = "✓ Passwords match";
             matchStatus.className = "match-status match";
-
         } else {
             matchStatus.textContent = "✗ Passwords do not match";
             matchStatus.className = "match-status no-match";
         }
     }
 
-
-    /* ========================================
-       PASSWORD INPUT EVENTS
-    ======================================== */
-
+    // Listen for password changes
     passwordInput.addEventListener("input", updatePasswordStrength);
-
     confirmPasswordInput.addEventListener("input", updatePasswordMatch);
 
-
-    /* ========================================
-       SHOW / HIDE PASSWORD
-    ======================================== */
-
+    // Show and hide passwords
     document.querySelectorAll(".toggle-password").forEach(function (button) {
-
         button.addEventListener("click", function () {
-
             const targetId = button.getAttribute("data-target");
             const targetInput = document.getElementById(targetId);
             const icon = button.querySelector("svg");
@@ -233,8 +220,6 @@ document.addEventListener("DOMContentLoaded", function () {
             targetInput.type = isHidden ? "text" : "password";
 
             if (isHidden) {
-
-                // CROSSED EYE: PASSWORD VISIBLE
                 icon.innerHTML = `
                     <path d="M3 3L21 21"/>
                     <path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"/>
@@ -246,10 +231,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 `;
 
                 button.setAttribute("aria-label", "Hide password");
-
             } else {
-
-                // NORMAL EYE: PASSWORD HIDDEN
                 icon.innerHTML = `
                     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
                     <circle cx="12" cy="12" r="3"/>
@@ -262,18 +244,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 "aria-pressed",
                 isHidden ? "true" : "false"
             );
-
         });
-
     });
 
-
-    /* ========================================
-       REGISTER ACCOUNT
-    ======================================== */
-
+    // Register account
     registerForm.addEventListener("submit", async function (event) {
-
         event.preventDefault();
         clearMessage();
 
@@ -282,24 +257,40 @@ document.addEventListener("DOMContentLoaded", function () {
         const password = passwordInput.value;
         const confirmPassword = confirmPasswordInput.value;
 
+        // Validate full name
         if (!fullname) {
             showMessage("Please enter your full name.", "error");
             fullnameInput.focus();
             return;
         }
 
+        // Validate email
         if (!email) {
             showMessage("Please enter your email address.", "error");
             emailInput.focus();
+            updateEmailStatus();
             return;
         }
 
+        if (!isValidEmailFormat(email)) {
+            showMessage(
+                "Please enter a valid email address (e.g. name@gmail.com).",
+                "error"
+            );
+
+            emailInput.focus();
+            updateEmailStatus();
+            return;
+        }
+
+        // Check password match
         if (password !== confirmPassword) {
             showMessage("Your passwords do not match.", "error");
             confirmPasswordInput.focus();
             return;
         }
 
+        // Check password requirements
         const checks = checkPasswordRequirements(password);
 
         if (Object.values(checks).some(function (valid) {
@@ -318,7 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
         registerButton.textContent = "Registering...";
 
         try {
-
+            // Create Supabase account
             const { data, error } = await supabaseClient.auth.signUp({
                 email: email,
                 password: password,
@@ -335,9 +326,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error("No user was returned. Please try again.");
             }
 
+            // Redirect to email verification
             if (!data.session) {
                 window.location.href =
-                "verify_email.html?email=" + encodeURIComponent(email);
+                    "verify_email.html?email=" + encodeURIComponent(email);
 
                 return;
             }
@@ -348,7 +340,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         } catch (error) {
-
             console.error("Registration error:", error);
 
             showMessage(
@@ -358,19 +349,15 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         } finally {
-
             registerButton.disabled = false;
             registerButton.textContent = "Register & Verify Email →";
         }
     });
 
-
-    /* ========================================
-       INITIALIZE
-    ======================================== */
-
+    // Initialize registration form
     updatePasswordStrength();
     updatePasswordMatch();
+    updateEmailStatus();
 
     console.log("Fit Check registration JavaScript loaded successfully.");
 
