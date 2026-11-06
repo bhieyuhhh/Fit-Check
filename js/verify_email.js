@@ -137,7 +137,20 @@ otpForm.addEventListener("submit", async event => {
             );
         }
 
-        // REDIRECT TO VERIFIED.HTML AFTER SUCCESSFUL VERIFICATION
+        // GET VERIFIED USER INFORMATION FROM SUPABASE
+        const verifiedUser = data.user;
+
+        const fullName =
+            verifiedUser.user_metadata?.full_name || "Fit Check User";
+
+        const verifiedEmail =
+            verifiedUser.email || email;
+
+        // SAVE VERIFIED USER INFORMATION
+        sessionStorage.setItem("fitcheckFullName", fullName);
+        sessionStorage.setItem("fitcheckEmail", verifiedEmail);
+
+        // REDIRECT TO VERIFIED.HTML
         window.location.href = "verified.html";
 
     } catch (error) {

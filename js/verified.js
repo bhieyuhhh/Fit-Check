@@ -1,37 +1,52 @@
-const params = new URLSearchParams(window.location.search);
-const email = params.get("email");
 
-const userInitials = document.getElementById("userInitials");
-const userName = document.getElementById("userName");
-const userEmail = document.getElementById("userEmail");
-const loginButton = document.getElementById("loginButton");
+"use strict";
 
-// DISPLAY USER INFORMATION
-if (email) {
-    userEmail.textContent = email;
+document.addEventListener("DOMContentLoaded", function () {
 
-    // Display the part of the email before @ as the username.
-    const username = email.split("@")[0];
+    // GET VERIFIED USER INFORMATION
+    const fullName = sessionStorage.getItem("fitcheckFullName");
+    const email = sessionStorage.getItem("fitcheckEmail");
 
-    userName.textContent = username;
+    // HTML ELEMENTS
+    const userInitials = document.getElementById("userInitials");
+    const userName = document.getElementById("userName");
+    const userEmail = document.getElementById("userEmail");
+    const loginButton = document.getElementById("loginButton");
 
-    // Generate initials from the username.
-    const initials = username
-        .replace(/[^a-zA-Z0-9 ]/g, " ")
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean)
-        .map(word => word[0])
-        .join("")
-        .substring(0, 2)
-        .toUpperCase();
+    // DISPLAY USER INFORMATION
+    if (fullName && email) {
 
-    if (initials) {
-        userInitials.textContent = initials;
+        userName.textContent = fullName;
+        userEmail.textContent = email;
+
+        // GENERATE INITIALS FROM FULL NAME
+        const initials = fullName
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .map(word => word.charAt(0))
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        userInitials.textContent = initials || "FC";
+
+    } else {
+
+        userName.textContent = "Fit Check User";
+        userEmail.textContent = "Verified email unavailable";
+        userInitials.textContent = "FC";
+
+        console.warn("Verified user information is missing.");
     }
-}
 
-// CONTINUE TO LOGIN
-loginButton.addEventListener("click", function () {
-    window.location.href = "logIn.html";
+    // CONTINUE TO LOGIN
+    loginButton.addEventListener("click", function () {
+
+        sessionStorage.removeItem("fitcheckFullName");
+        sessionStorage.removeItem("fitcheckEmail");
+
+        window.location.href = "logIn.html";
+    });
+
 });
