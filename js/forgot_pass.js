@@ -47,16 +47,10 @@ if (resetForm) {
                 throw error;
             }
 
-            // SHOW SUCCESS MESSAGE
-
-            alert(
-                "If an account exists for this email, a recovery code will be sent. Please check your inbox."
-            );
-
             // REDIRECT TO OTP VERIFICATION PAGE
 
             window.location.href =
-                "otp-verification.html?email=" +
+                "otp_verif.html?email=" +
                 encodeURIComponent(email) +
                 "&flow=recovery";
 
