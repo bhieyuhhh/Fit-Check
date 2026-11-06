@@ -1,37 +1,84 @@
-// Initialize Supabase Client
+
+"use strict";
+
+// SUPABASE CONFIGURATION
+const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
+
 const supabaseClient = window.supabase.createClient(
-    "https://qzbzwqmwdtwubzxnmgyo.supabase.co",
-    "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
 );
 
-document.addEventListener("DOMContentLoaded", () => {
-    const resetForm = document.getElementById("resetForm");
+// HTML ELEMENTS
+const resetForm = document.getElementById("resetForm");
+const emailInput = document.getElementById("email");
+const submitButton = document.querySelector(".submit-btn");
 
-    if (resetForm) {
-        resetForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const email = document.getElementById("email").value.trim();
+// PASSWORD RECOVERY
+if (resetForm) {
 
-            if (!email) {
-                alert("Please enter a valid email address.");
-                return;
+    resetForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+
+        if (!email) {
+            alert("Please enter your email address.");
+            return;
+        }
+
+        // Disable button while processing
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending Recovery Code...";
+
+        try {
+
+            // REQUEST PASSWORD RECOVERY OTP
+
+            const { error } =
+                await supabaseClient.auth.resetPasswordForEmail(email);
+
+            if (error) {
+                throw error;
             }
 
-            try {
-                // Request password reset email via Supabase Auth
-                const { data, error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-                    redirectTo: window.location.origin + '/otp-verification.html',
-                });
+            // SHOW SUCCESS MESSAGE
 
-                if (error) {
-                    throw error;
-                }
+            alert(
+                "If an account exists for this email, a recovery code will be sent. Please check your inbox."
+            );
 
-                alert(`Recovery code dispatched to ${email}. Please check your inbox.`);
-            } catch (err) {
-                console.error("Error sending recovery code:", err.message);
-                alert("An error occurred: " + err.message);
-            }
-        });
-    }
-});
+            // REDIRECT TO OTP VERIFICATION PAGE
+
+            window.location.href =
+                "otp-verification.html?email=" +
+                encodeURIComponent(email) +
+                "&flow=recovery";
+
+        } catch (error) {
+
+            console.error("Password recovery error:", error);
+
+            alert(
+                error.message ||
+                "Unable to send recovery code. Please try again."
+            );
+
+            // RESTORE BUTTON
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Recovery Code →";
+
+        }
+
+    });
+
+} else {
+
+    console.error("Password recovery form not found.");
+
+}
