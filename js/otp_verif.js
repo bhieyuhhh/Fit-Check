@@ -226,13 +226,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw new Error("Recovery session could not be created.");
                 }
 
-                alert(
-                    "Recovery code verified successfully! You can now create your new password."
-                );
 
                 // GO TO NEW PASSWORD PAGE
 
-                window.location.href = "new_password.html";
+                window.location.href = "reset_pass.html";
 
             } catch (error) {
 
