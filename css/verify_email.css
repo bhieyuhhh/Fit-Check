@@ -74,35 +74,37 @@ body {
     display: flex;
     align-items: center;
     margin-bottom: 25px;
+    overflow: hidden;
 }
 
 .progress-step {
     flex: 1;
+    min-width: 0;
     text-align: center;
     font-size: 13px;
     color: #777;
     padding: 10px 4px;
-    border-radius: 25px;
     white-space: nowrap;
 }
 
-.active-step {
+.progress-step strong {
+    display: inline-block;
+    background: #dfe1e3;
+    color: #252525;
+    border-radius: 50%;
+    padding: 3px 7px;
+    font-size: 12px;
+    margin-right: 3px;
+}
+
+.progress-step.active {
     background: white;
+    border-radius: 25px;
     padding: 13px 5px;
     color: #222;
 }
 
-.step-number {
-    border-radius: 50%;
-    padding: 3px 7px;
-    font-size: 12px;
-}
-
-.step-inactive {
-    background: #dfe1e3;
-}
-
-.step-current {
+.progress-step.active strong {
     background: black;
     color: white;
 }
