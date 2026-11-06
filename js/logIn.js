@@ -118,7 +118,7 @@ if (loginForm) {
 
             // REDIRECT TO DASHBOARD
 
-            window.location.href = "/dashboard.html";
+            window.location.href = "/Dashboard.html";
 
         } catch (error) {
 
@@ -139,6 +139,7 @@ if (loginForm) {
     console.error("Login form not found.");
 }
 
+
 // GOOGLE SIGN-IN
 
 if (googleLoginButton) {
@@ -152,10 +153,7 @@ if (googleLoginButton) {
 
         try {
 
-            const redirectURL = new URL(
-                "/Dashboard.html",
-                window.location.origin
-            ).href;
+            const redirectURL = "https://tryfitcheck.lol/Dashboard.html";
 
             const { error } = await supabaseClient.auth.signInWithOAuth({
                 provider: "google",
