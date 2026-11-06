@@ -28,11 +28,20 @@
   $('changeBtn').onclick = () => $('fileInput').click();
   $('fileInput').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
   $('removeBtn').onclick = () => { state = { src: '', name: '', size: '' }; fcSave('fitcheck.image', ''); render(); toast('Photo removed'); };
-  $('expandBtn').onclick = () => $('frame').classList.toggle('zoom');
-  document.onkeydown = e => { if (e.key === 'Escape') $('frame').classList.remove('zoom'); };
+  const frame = $('frame');
+  const expandBtn = $('expandBtn');
+  function setZoom(expanded) {
+    frame.classList.toggle('zoom', expanded);
+    expandBtn.setAttribute('aria-expanded', expanded);
+    expandBtn.setAttribute('aria-label', expanded ? 'Collapse preview' : 'Expand preview');
+    if (!expanded) expandBtn.focus();
+  }
+  expandBtn.setAttribute('aria-expanded', 'false');
+  expandBtn.onclick = () => setZoom(!frame.classList.contains('zoom'));
+  $('zoomBackBtn').onclick = () => setZoom(false);
+  document.onkeydown = e => { if (e.key === 'Escape' && frame.classList.contains('zoom')) setZoom(false); };
 
   // Drag & drop onto the preview frame
-  const frame = $('frame');
   ['dragenter', 'dragover'].forEach(ev => frame.addEventListener(ev, e => e.preventDefault()));
   frame.addEventListener('drop', e => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
 

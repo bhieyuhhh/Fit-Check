@@ -40,7 +40,12 @@ if ($('menu') && $('avatarBtn')) {
   document.addEventListener('click', () => { $('menu').hidden = true; });
   $('menu').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (/log\s*out/i.test(b.textContent) && window.openLogout) openLogout({ role: 'user' });
+    if (/log\s*out/i.test(b.textContent) && window.openLogout) openLogout({ role: document.body.classList.contains('admin-page') ? 'admin' : 'user' });
     else toast(b.textContent + ' clicked');
+  });
+}
+if ($('logoutBtn')) {
+  $('logoutBtn').addEventListener('click', () => {
+    if (window.openLogout) openLogout({ role: document.body.classList.contains('admin-page') ? 'admin' : 'user' });
   });
 }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check – Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin-dashboard.css">
+<link rel="stylesheet" href="css/logout.css">
+</head>
+<body class="admin-page">
+<header class="topbar">
+  <a class="brand" href="admin-dashboard.html">
+    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+    <span>Fit Check</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-btn active" href="admin-dashboard.html" aria-current="page">Home</a>
+    <a class="nav-btn" href="Manage_users.html">Users</a>
+  </nav>
+  <div class="user">
+    <span class="admin-chip" aria-label="You are in the admin account">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      Admin Page
+    </span>
+    <span id="userName" class="user-name">Admin</span>
+    <button type="button" class="avatar" id="avatarBtn" aria-label="Account menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
+    </button>
+    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    <div class="menu" id="menu" hidden>
+      <button type="button" onclick="location.href='admin-profile.html'">Profile</button>
+      <button type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-dashboard">
+  <div class="dashboard-heading">
+    <h1>Admin Dashboard</h1>
+    <p>Monitor users and clothing<br class="desktop-break"> classification activities.</p>
+  </div>
+
+  <section class="summary" aria-label="System summary">
+    <article class="summary-card">
+      <div class="summary-label"><span>Total users</span><span class="summary-tag"><i></i>Active</span></div>
+      <strong id="totalUsers">0</strong>
+    </article>
+    <article class="summary-card">
+      <div class="summary-label"><span>Scans done</span><span class="summary-tag processed">✓ Processed</span></div>
+      <strong id="totalScans">0</strong>
+    </article>
+    <article class="summary-card taxonomy-card">
+      <div class="summary-label"><span>Classifier taxonomy</span><span class="summary-tag verified">Verified Admin</span></div>
+      <div class="taxonomy" aria-label="Enabled classifications">
+        <span>Girl</span><span>Boy</span><span>Unisex</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="users-panel" aria-labelledby="usersTitle">
+    <h2 id="usersTitle">Manage Users</h2>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="userSearch" type="search" placeholder="Search users by name" autocomplete="off" aria-label="Search users by name or email">
+    </label>
+  </section>
+
+  <section class="user-list" id="userList" aria-label="Registered users" aria-live="polite"></section>
+</main>
+
+<div class="modal" id="editModal" hidden>
+  <form class="modal-box" id="editForm" novalidate>
+    <h2>Edit User</h2>
+    <label for="editName">Full name</label>
+    <input id="editName" autocomplete="name">
+    <label for="editEmail">Email</label>
+    <input id="editEmail" type="email" autocomplete="email">
+    <p class="form-error" id="editError" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="action-button" id="editCancel">Cancel</button>
+      <button type="submit" class="action-button primary">Save changes</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="deleteModal" hidden>
+  <section class="modal-box" role="alertdialog" aria-labelledby="deleteTitle" aria-describedby="deleteMessage">
+    <h2 id="deleteTitle">Delete user?</h2>
+    <p id="deleteMessage"></p>
+    <div class="modal-actions">
+      <button type="button" class="action-button" id="deleteCancel">Cancel</button>
+      <button type="button" class="action-button danger" id="deleteConfirm">Delete user</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/logout.js"></script>
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>

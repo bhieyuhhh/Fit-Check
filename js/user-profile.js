@@ -86,13 +86,6 @@
   /* Change Password is now a link in profile.html (href="change-password.html"),
      so no JavaScript is needed for it here. */
 
-  /* ---------- Log out ---------- */
-  $('logoutBtn').addEventListener('click', function () {
-    sessionStorage.clear();
-    localStorage.removeItem('fitcheck_session');
-    location.href = 'login.html';
-  });
-
   renderUser();
   renderStats();
   applyTheme();

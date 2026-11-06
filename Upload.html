@@ -6,6 +6,7 @@
 <title>Fit Check – Upload Clothing</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/upload.css">
+<link rel="stylesheet" href="css/logout.css">
 </head>
 <body>
 <header class="topbar">
@@ -85,6 +86,10 @@
 
           <div class="frame" id="frame">
             <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <button type="button" class="zoom-back" id="zoomBackBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+              Back to preview
+            </button>
             <div class="photo" id="photo"><img id="previewImg" alt="Clothing preview"><div class="ph"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7b93bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 .5 9.5"/><path d="m12 12-3 3m3-3 3 3m-3-3v8"/></svg><span>No photo selected</span></div></div>
           </div>
 
@@ -113,6 +118,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/common.js"></script>
+<script src="js/logout.js"></script>
 <script src="js/upload.js"></script>
 </body>
 </html>

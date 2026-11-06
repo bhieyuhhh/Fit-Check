@@ -71,12 +71,5 @@
     toast('Profile updated');
   });
 
-  /* ---------- Log out ---------- */
-  $('logoutBtn').addEventListener('click', function () {
-    sessionStorage.clear();
-    localStorage.removeItem('fitcheck_session');
-    location.href = 'login.html';
-  });
-
   renderTax();
 })();

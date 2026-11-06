@@ -1,6 +1,6 @@
 // Log out confirmation. Call openLogout({ role: 'user' | 'admin', name, email })
 (() => {
-  const LOGIN_PAGE = 'login.html';   // where to go after logging out (rename to your real login page)
+  const LOGIN_PAGE = 'logIn.html';
   const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const IC = {
     out: svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>'),
@@ -28,7 +28,15 @@
     btn.disabled = true; label.textContent = 'Logging out…';
     try { if (window.onLogout) await window.onLogout(role); }            // your database sign-out goes here
     catch { btn.disabled = false; label.textContent = 'Log Out'; if (window.toast) toast('Could not log out. Try again.'); return; }
-    try { ['image', 'name', 'size', 'result'].forEach(k => sessionStorage.removeItem('fitcheck.' + k)); } catch {}
+    try {
+      sessionStorage.clear();
+      localStorage.removeItem('fitcheck_session');
+    } catch {
+      btn.disabled = false;
+      label.textContent = 'Log Out';
+      if (window.toast) toast('Could not log out. Try again.');
+      return;
+    }
     window.__fcMem = {};
     close();
     (window.afterLogout || (() => { window.location.href = LOGIN_PAGE; }))(role);
@@ -57,7 +65,7 @@
         <div class="lo-ico">${IC.out}</div>
         <div class="lo-tag">SESSION TERMINATION</div>
         <h2 class="lo-title" id="loTitle">Log Out of Portal</h2>
-        <p class="lo-text">Are you sure you want to log out? You will need to re-authenticate with your administrator credentials to access the Fit Check System.</p>
+        <p class="lo-text">Are you sure you want to log out? You will need to sign in again to access Fit Check.</p>
         <div class="lo-sess">
           <div class="lo-top"><span class="lo-lab">ACTIVE SESSION PROFILE</span><span class="lo-ok"><i></i>Session Verified</span></div>
           ${who}
