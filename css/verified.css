@@ -271,20 +271,23 @@ h1 {
     height: 35px;
     flex-shrink: 0;
     border-radius: 8px;
-    background: #e3f5f2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
 }
 
 .pipeline-icon {
-    color: #168a80;
-    font-size: 20px;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    filter: invert(42%) sepia(25%) saturate(1000%)
+            hue-rotate(125deg) brightness(90%);
 }
 
-.pipeline-content {
-    min-width: 0;
-    flex: 1;
+.pipeline-notice {
+    display: flex;
+    align-items: center;
 }
 
 .pipeline-title {

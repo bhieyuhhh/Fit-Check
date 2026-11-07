@@ -285,8 +285,14 @@ h1 {
 }
 
 .security-icon {
-    color: #168a80;
-    font-size: 20px;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+    align-self: center;
+
+    filter: invert(42%) sepia(25%) saturate(1000%)
+            hue-rotate(125deg) brightness(90%);
 }
 
 .security-title {
