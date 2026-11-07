@@ -228,7 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                 // GO TO NEW PASSWORD PAGE
-
                 window.location.href = "reset_pass.html";
 
             } catch (error) {

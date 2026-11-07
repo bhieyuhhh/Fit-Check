@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 alert("Naka-update na ang imong password! Gi-redirect ka karon sa login page...");
-                window.location.href = "login.html";
+                window.location.href = "logIn.html";
 
             } catch (err) {
                 console.error("Wala nagmadaugon ang pag-usab sa password:", err.message);
