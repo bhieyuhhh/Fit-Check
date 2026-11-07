@@ -67,13 +67,13 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCheckItem(ruleNumber, hasNumOrSpecial);
         updateCheckItem(ruleUppercase, hasUppercase);
 
-        // Calculate Score (0 to 3)
+        // Calculate Score (0 to 3) matching the 3 conditions
         let validCount = 0;
         if (isMinLength) validCount++;
         if (hasNumOrSpecial) validCount++;
         if (hasUppercase) validCount++;
 
-        // Update Meter Bars & Strength Label Text/Color
+        // Update the 3 Meter Bars & Strength Label Text/Color
         meterBars.forEach((bar, index) => {
             if (index < validCount && val.length > 0) {
                 bar.classList.add("active");
@@ -154,14 +154,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const hasNumOrSpecial = /[\d!@#$%^&*(),.?":{}|<>]/.test(password);
             const hasUppercase = /[A-Z]/.test(password);
 
-            // for checking
+            // Block submission if password requirements are not fully satisfied
             if (!isMinLength || !hasNumOrSpecial || !hasUppercase) {
-                alert("Palihug pagbutang og mas lig-on nga password. Kinahanglan kini moabot sa STRONG o VERY STRONG nga lebel ug mosunod sa Complexity Audit.");
+                alert("Please enter a stronger password that meets all complexity audit requirements (Strong or Very Strong).");
                 return;
             }
 
             if (password !== confirmPassword) {
-                alert("Dili pareho ang mga password. Palihug susihon pag-usab.");
+                alert("Passwords do not match. Please re-check both fields.");
                 return;
             }
 
@@ -174,12 +174,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw error;
                 }
 
-                alert("Naka-update na ang imong password! Gi-redirect ka karon sa login page...");
+                alert("Password updated successfully! Redirecting to login page...");
                 window.location.href = "logIn.html";
 
             } catch (err) {
-                console.error("Wala nagmadaugon ang pag-usab sa password:", err.message);
-                alert("Wala nahinayon ang pag-update sa password: " + err.message);
+                console.error("Password update failed:", err.message);
+                alert("Failed to update password: " + err.message);
             }
         });
     }
