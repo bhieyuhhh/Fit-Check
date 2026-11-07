@@ -347,6 +347,7 @@ body {
     color: #168a80;
     font-size: 20px;
     flex-shrink: 0;
+    align-self: center;
 }
 
 .otp-information p {
