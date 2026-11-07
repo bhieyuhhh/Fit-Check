@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sessionStorage.removeItem("fitcheckFullName");
         sessionStorage.removeItem("fitcheckEmail");
 
-        window.location.href = "logIn.html";
+        window.location.href = "login.html";
     });
 
 });
