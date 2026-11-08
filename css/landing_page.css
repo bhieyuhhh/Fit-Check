@@ -153,7 +153,7 @@ img {
 /* PREVIEW CARD */
 .preview-area {
     width: 100%; max-width: 410px; margin: auto;
-    position: relative; padding-top: 24px;
+    position: relative; padding-top: 36px;
 }
 
 .preview-label {
