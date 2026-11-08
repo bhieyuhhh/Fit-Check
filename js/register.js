@@ -72,7 +72,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const closeGoogleError = document.getElementById("closeGoogleError");
 
     if (registrationParams.get("google_error") === "unregistered") {
-        googleErrorModal.classList.add("show");
+
+        if (googleErrorModal) {
+            googleErrorModal.classList.add("show");
+        }
 
         window.history.replaceState(
             {},
@@ -82,10 +85,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // CLOSE GOOGLE ERROR POPUP
-    closeGoogleError.addEventListener("click", function () {
-        googleErrorModal.classList.remove("show");
-    });
-    
+    if (closeGoogleError && googleErrorModal) {
+        closeGoogleError.addEventListener("click", function () {
+            googleErrorModal.classList.remove("show");
+        });
+    }
+
     // Validate email format
     function isValidEmailFormat(value) {
         const email = value.trim();
