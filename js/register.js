@@ -68,15 +68,12 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.search
     );
 
-    console.log("Google error parameter:", registrationParams.get("google_error"));
+    const googleErrorModal = document.getElementById("googleErrorModal");
+    const closeGoogleError = document.getElementById("closeGoogleError");
+
     if (registrationParams.get("google_error") === "unregistered") {
+        googleErrorModal.classList.add("show");
 
-        showMessage(
-            "This Google account is not registered in FITCHECK. Please register an account first.",
-            "error"
-        );
-
-        // Remove the URL parameter after displaying the message
         window.history.replaceState(
             {},
             document.title,
@@ -84,6 +81,11 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    // CLOSE GOOGLE ERROR POPUP
+    closeGoogleError.addEventListener("click", function () {
+        googleErrorModal.classList.remove("show");
+    });
+    
     // Validate email format
     function isValidEmailFormat(value) {
         const email = value.trim();
