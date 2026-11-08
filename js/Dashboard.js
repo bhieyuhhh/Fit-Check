@@ -1,4 +1,4 @@
-// SUPABASE CONFIGURATION
+// SUPABASE CONFIGURATION (BEA NI)
 const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
@@ -9,50 +9,54 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-// HANDLE GOOGLE SIGNUP ERRORS (KA BEA)
-const hashParams = new URLSearchParams(
-    window.location.hash.substring(1)
-);
-
-const queryParams = new URLSearchParams(
-    window.location.search
-);
-
-const errorCode =
-    hashParams.get("error_code") ||
-    queryParams.get("error_code") ||
-    hashParams.get("error") ||
-    queryParams.get("error");
-
-const errorDescription =
-    hashParams.get("error_description") ||
-    queryParams.get("error_description");
-
-if (errorCode) {
-    alert(
-        errorDescription ||
-        "This Google account is not registered in FITCHECK. Please register an account first."
-    );
-
-    window.location.replace("/register.html");
-}
-
 // HOME / DASHBOARD
 (async () => {
 
-  document.body.style.display = "none";
+    // HIDE DASHBOARD WHILE CHECKING
+    document.body.style.display = "none";
 
-  // CHECK IF USER IS LOGGED IN
-  const { data: { session }, error } =
-    await supabaseClient.auth.getSession();
+    // HANDLE GOOGLE SIGNUP ERRORS
+    const hashParams = new URLSearchParams(
+        window.location.hash.substring(1)
+    );
 
-  if (error || !session) {
-      window.location.replace("/login.html");
-      return;
-  }
+    const queryParams = new URLSearchParams(
+        window.location.search
+    );
+
+    const errorCode =
+        hashParams.get("error_code") ||
+        queryParams.get("error_code") ||
+        hashParams.get("error") ||
+        queryParams.get("error");
+
+    const errorDescription =
+        hashParams.get("error_description") ||
+        queryParams.get("error_description");
+
+    if (errorCode) {
+        alert(
+            errorDescription ||
+            "This Google account is not registered in FITCHECK. Please register an account first."
+        );
+
+        window.location.replace("/register.html");
+        return;
+    }
+
+    // CHECK IF USER IS LOGGED IN
+    const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !session) {
+        window.location.replace("/login.html");
+        return;
+    }
+
     // SHOW DASHBOARD AFTER SUCCESSFUL LOGIN
     document.body.style.display = "";
-    //END HERE SA KANG BEA
+    //END BEA
+
 
   // Placeholder numbers from the design. Call renderDashboard(data) with real data (e.g. from Supabase).
   const demo = {
