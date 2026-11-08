@@ -524,10 +524,22 @@ body {
     animation: popupAppear 0.25s ease;
 }
 
+.google-error-icon {
+    width: 65px;
+    height: 65px;
+    background: #fff0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
 .error-icon-image {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     object-fit: contain;
+    display: block;
 }
 
 .google-error-modal h2 {
