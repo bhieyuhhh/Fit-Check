@@ -28,13 +28,9 @@ const errorDescription =
     hashParams.get("error_description") ||
     queryParams.get("error_description");
 
-if (errorCode) {
-    alert(
-        errorDescription ||
-        "This Google account is not registered in FITCHECK. Please register an account first."
-    );
-
+if (error || !session) {
     window.location.replace("/login.html");
+    return;
 }
 
 // HOME / DASHBOARD
