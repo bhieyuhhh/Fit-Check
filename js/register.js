@@ -68,6 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.search
     );
 
+    console.log("Google error parameter:", registrationParams.get("google_error"));
     if (registrationParams.get("google_error") === "unregistered") {
 
         showMessage(

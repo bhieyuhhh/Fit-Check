@@ -1,5 +1,4 @@
-
-// SUPABASE CONFIGURATION
+// SUPABASE CONFIGURATION BEA
 const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
@@ -46,7 +45,7 @@ const supabaseClient = window.supabase.createClient(
     }
 
     // SHOW DASHBOARD
-    document.body.style.display = "";
+    document.body.style.display = ""; //END BEA
 
     // PLACEHOLDER DASHBOARD DATA
     const demo = {
