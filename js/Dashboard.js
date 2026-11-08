@@ -1,4 +1,4 @@
-// SUPABASE CONFIGURATION (BEA NI)
+// SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
@@ -12,7 +12,7 @@ const supabaseClient = window.supabase.createClient(
 // HOME / DASHBOARD
 (async () => {
 
-    // HIDE DASHBOARD WHILE CHECKING
+    // HIDE DASHBOARD
     document.body.style.display = "none";
 
     // HANDLE GOOGLE SIGNUP ERRORS
@@ -24,9 +24,7 @@ const supabaseClient = window.supabase.createClient(
         window.location.search
     );
 
-    const errorCode =
-        hashParams.get("error_code") ||
-        queryParams.get("error_code") ||
+    const error =
         hashParams.get("error") ||
         queryParams.get("error");
 
@@ -34,29 +32,27 @@ const supabaseClient = window.supabase.createClient(
         hashParams.get("error_description") ||
         queryParams.get("error_description");
 
-    if (errorCode) {
+    if (error) {
         alert(
             errorDescription ||
-            "This Google account is not registered in FITCHECK. Please register an account first."
+            "This Google account is not registered in FITCHECK. Please register first."
         );
 
         window.location.replace("/register.html");
         return;
     }
 
-    // CHECK IF USER IS LOGGED IN
-    const { data: { session }, error } =
+    // CHECK USER SESSION
+    const { data: { session }, error: sessionError } =
         await supabaseClient.auth.getSession();
 
-    if (error || !session) {
+    if (sessionError || !session) {
         window.location.replace("/login.html");
         return;
     }
 
-    // SHOW DASHBOARD AFTER SUCCESSFUL LOGIN
+    // SHOW DASHBOARD
     document.body.style.display = "";
-    //END BEA
-
 
   // Placeholder numbers from the design. Call renderDashboard(data) with real data (e.g. from Supabase).
   const demo = {
