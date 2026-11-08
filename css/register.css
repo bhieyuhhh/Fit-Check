@@ -675,3 +675,30 @@ body {
         flex-direction: column;
     }
 }
+
+/* GOOGLE POPUP MOBILE FIX */
+@media (max-width: 600px) {
+    .google-error-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 999999 !important;
+        padding: 20px;
+    }
+
+    .google-error-overlay.show {
+        display: flex;
+    }
+
+    .google-error-modal {
+        position: relative;
+        width: 100%;
+        max-width: 380px;
+        margin: auto;
+    }
+}
