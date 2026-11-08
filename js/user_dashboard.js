@@ -74,7 +74,7 @@ const supabaseClient = window.supabase.createClient(
 
         const l = d.latest;
 
-        $('recentImg').src = l.image || fcLoad('fitcheck.image') || sample;
+        $('recentI').src = l.image || fcLoad('fitcheck.image') || sample;
         $('scanTag').textContent = 'Scan #' + l.id;
         $('whenText').textContent = l.time;
         $('recentCat').textContent = l.category;

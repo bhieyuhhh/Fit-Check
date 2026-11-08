@@ -1,6 +1,6 @@
 // Log out confirmation. Call openLogout({ role: 'user' | 'admin', name, email })
 (() => {
-  const LOGIN_PAGE = 'logIn.html';
+  const LOGIN_PAGE = 'login.html';
   const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const IC = {
     out: svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>'),
@@ -27,11 +27,12 @@
     const btn = root.querySelector('.lo-out'), label = btn.querySelector('span');
     btn.disabled = true; label.textContent = 'Logging out…';
     try { if (window.onLogout) await window.onLogout(role); }            // your database sign-out goes here
-    catch { btn.disabled = false; label.textContent = 'Log Out'; if (window.toast) toast('Could not log out. Try again.'); return; }
+    catch (error) { console.error('Logout failed:', error); btn.disabled = false; label.textContent = 'Log Out'; if (window.toast) toast('Could not log out. Try again.'); return; }
     try {
       sessionStorage.clear();
       localStorage.removeItem('fitcheck_session');
-    } catch {
+    } catch (error) {
+      console.error('Could not clear local session data:', error);
       btn.disabled = false;
       label.textContent = 'Log Out';
       if (window.toast) toast('Could not log out. Try again.');
