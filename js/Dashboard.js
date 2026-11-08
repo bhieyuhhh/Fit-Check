@@ -28,9 +28,13 @@ const errorDescription =
     hashParams.get("error_description") ||
     queryParams.get("error_description");
 
-if (error || !session) {
-    window.location.replace("/login.html");
-    return;
+if (errorCode) {
+    alert(
+        errorDescription ||
+        "This Google account is not registered in FITCHECK. Please register an account first."
+    );
+
+    window.location.replace("/register.html");
 }
 
 // HOME / DASHBOARD
@@ -43,7 +47,6 @@ if (error || !session) {
     await supabaseClient.auth.getSession();
 
   if (error || !session) {
-      alert("Please log in first to access FITCHECK.");
       window.location.replace("/login.html");
       return;
   }
