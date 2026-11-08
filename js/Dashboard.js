@@ -1,3 +1,20 @@
+// HANDLE GOOGLE SIGNUP ERRORS (KANG BEA NI)
+const authParams = new URLSearchParams(
+    window.location.hash.substring(1)
+);
+
+const errorCode = authParams.get("error_code");
+const errorDescription = authParams.get("error_description");
+
+if (errorCode) {
+    alert(
+        errorDescription ||
+        "This Google account is not registered in FITCHECK. Please register first."
+    );
+
+    window.location.replace("/login.html");
+} //END HERE SA KANG BEA
+
 // Home / Dashboard
 (() => {
   // Placeholder numbers from the design. Call renderDashboard(data) with real data (e.g. from Supabase).
