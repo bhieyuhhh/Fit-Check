@@ -1,22 +1,57 @@
-// HANDLE GOOGLE SIGNUP ERRORS (KANG BEA NI)
-const authParams = new URLSearchParams(
+// SUPABASE CONFIGURATION
+const SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+// HANDLE GOOGLE SIGNUP ERRORS (KA BEA)
+const hashParams = new URLSearchParams(
     window.location.hash.substring(1)
 );
 
-const errorCode = authParams.get("error_code");
-const errorDescription = authParams.get("error_description");
+const queryParams = new URLSearchParams(
+    window.location.search
+);
+
+const errorCode =
+    hashParams.get("error_code") ||
+    queryParams.get("error_code") ||
+    hashParams.get("error") ||
+    queryParams.get("error");
+
+const errorDescription =
+    hashParams.get("error_description") ||
+    queryParams.get("error_description");
 
 if (errorCode) {
     alert(
         errorDescription ||
-        "This Google account is not registered in FITCHECK. Please register first."
+        "This Google account is not registered in FITCHECK. Please register an account first."
     );
 
     window.location.replace("/login.html");
-} //END HERE SA KANG BEA
+}
+//END HERE SA KANG BEA
 
 // Home / Dashboard
-(() => {
+(async () => {
+
+  // CHECK IF USER IS LOGGED IN (BEAA)
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error || !session) {
+    alert("Please log in first to access FITCHECK.");
+
+    window.location.replace("/login.html");
+    return;
+  } //end bea
+
   // Placeholder numbers from the design. Call renderDashboard(data) with real data (e.g. from Supabase).
   const demo = {
     latency: 142, scans: 28, scansThisWeek: 4, scanGoal: 40, avgConf: 94.8,
