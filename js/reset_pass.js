@@ -174,8 +174,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw error;
                 }
 
-                alert("Password updated successfully! Redirecting to login page...");
-                window.location.href = "logIn.html";
+                // Redirect directly to the success confirmation page
+                window.location.href = "pass_upd.html";
 
             } catch (err) {
                 console.error("Password update failed:", err.message);

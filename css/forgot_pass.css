@@ -193,3 +193,26 @@ img {
     width: 10px; height: 10px; object-fit: contain;
     vertical-align: middle; flex-shrink: 0;
 }
+
+/* MOBILE RESPONSIVENESS FIX FOR 4-STEPPER */
+@media (max-width: 768px) {
+    .stepper-container {
+        max-width: 100%;
+    }
+    
+    .step {
+        font-size: 10px;
+        padding: 6px 1px;
+        gap: 2px;
+    }
+
+    .step.active {
+        padding: 8px 2px;
+    }
+
+    .step-badge {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+    }
+}
