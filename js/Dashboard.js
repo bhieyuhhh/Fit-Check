@@ -36,21 +36,24 @@ if (errorCode) {
 
     window.location.replace("/login.html");
 }
-//END HERE SA KANG BEA
 
-// Home / Dashboard
+// HOME / DASHBOARD
 (async () => {
 
-  // CHECK IF USER IS LOGGED IN (BEAA)
+  document.body.style.display = "none";
+
+  // CHECK IF USER IS LOGGED IN
   const { data: { session }, error } =
     await supabaseClient.auth.getSession();
 
   if (error || !session) {
-    alert("Please log in first to access FITCHECK.");
-
-    window.location.replace("/login.html");
-    return;
-  } //end bea
+      alert("Please log in first to access FITCHECK.");
+      window.location.replace("/login.html");
+      return;
+  }
+    // SHOW DASHBOARD AFTER SUCCESSFUL LOGIN
+    document.body.style.display = "";
+    //END HERE SA KANG BEA
 
   // Placeholder numbers from the design. Call renderDashboard(data) with real data (e.g. from Supabase).
   const demo = {
