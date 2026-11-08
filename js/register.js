@@ -63,6 +63,26 @@ document.addEventListener("DOMContentLoaded", function () {
         formMessage.className = "form-message";
     }
 
+    // CHECK GOOGLE SIGNUP ERROR
+    const registrationParams = new URLSearchParams(
+        window.location.search
+    );
+
+    if (registrationParams.get("google_error") === "unregistered") {
+
+        showMessage(
+            "This Google account is not registered in FITCHECK. Please register an account first.",
+            "error"
+        );
+
+        // Remove the URL parameter after displaying the message
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+    }
+
     // Validate email format
     function isValidEmailFormat(value) {
         const email = value.trim();
