@@ -118,7 +118,7 @@ if (loginForm) {
 
             // REDIRECT TO DASHBOARD
 
-            window.location.href = "/Dashboard.html";
+            window.location.href = "/user_dashboard.html";
 
         } catch (error) {
 
@@ -153,7 +153,7 @@ if (googleLoginButton) {
 
         try {
 
-            const redirectURL = "https://tryfitcheck.lol/Dashboard.html";
+            const redirectURL = "https://tryfitcheck.lol/user_dashboard.html";
 
             const { error } = await supabaseClient.auth.signInWithOAuth({
                 provider: "google",
