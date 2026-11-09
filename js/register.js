@@ -63,6 +63,34 @@ document.addEventListener("DOMContentLoaded", function () {
         formMessage.className = "form-message";
     }
 
+    // CHECK GOOGLE SIGNUP ERROR
+    const registrationParams = new URLSearchParams(
+        window.location.search
+    );
+
+    const googleErrorModal = document.getElementById("googleErrorModal");
+    const closeGoogleError = document.getElementById("closeGoogleError");
+
+    if (registrationParams.get("google_error") === "unregistered") {
+
+        if (googleErrorModal) {
+            googleErrorModal.classList.add("show");
+        }
+
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+    }
+
+    // CLOSE GOOGLE ERROR POPUP
+    if (closeGoogleError && googleErrorModal) {
+        closeGoogleError.addEventListener("click", function () {
+            googleErrorModal.classList.remove("show");
+        });
+    }
+
     // Validate email format
     function isValidEmailFormat(value) {
         const email = value.trim();

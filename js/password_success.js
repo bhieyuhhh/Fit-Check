@@ -2,7 +2,7 @@
   'use strict';
 
   /* ---------- "Password changed ..." text ----------
-     change-password.js saves the time under "fitcheck_pw_changed".
+     change_password.js saves the time under "fitcheck_pw_changed".
      Without it (opening this page directly), it shows "just now". */
   var stamp = parseInt(sessionStorage.getItem('fitcheck_pw_changed'), 10);
   var el = document.getElementById('whenText');

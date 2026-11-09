@@ -83,7 +83,7 @@
     toast('Profile updated');
   });
 
-  /* Change Password is now a link in profile.html (href="change-password.html"),
+  /* Change Password is now a link in user_profile.html (href="change_password.html"),
      so no JavaScript is needed for it here. */
 
   renderUser();

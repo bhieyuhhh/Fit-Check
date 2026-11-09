@@ -78,7 +78,7 @@
                     <input
                         type="email"
                         id="email"
-                        name="email"z
+                        name="email"
                         placeholder="e.g. juan.delacruz@example.com"
                         autocomplete="email"
                         required
@@ -217,6 +217,28 @@
             </div>
         </section>
     </main>
+
+    <!-- GOOGLE LOGIN ERROR POPUP -->
+    <div id="googleErrorModal" class="google-error-overlay">
+        <div class="google-error-modal">
+
+            <div class="google-error-icon">
+                <img src="icons/error.png" alt="Error" class="error-icon-image">
+            </div>
+
+            <h2>Google Account Not Registered</h2>
+
+            <p>
+                This Google account is not registered in FIT CHECK.
+                Please register an account first.
+            </p>
+
+            <button type="button" id="closeGoogleError">
+                OK
+            </button>
+
+        </div>
+    </div>
 
     <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
