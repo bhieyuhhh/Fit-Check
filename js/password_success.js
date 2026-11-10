@@ -15,8 +15,6 @@
     else                 el.textContent = 'Password changed earlier today';
   }
 
-  /* ---------- Both buttons end the session ----------
-     The card says other sessions are invalidated, so the user signs in again. */
   document.querySelectorAll('[data-logout]').forEach(function (a) {
     a.addEventListener('click', function () {
       sessionStorage.clear();

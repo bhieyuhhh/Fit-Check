@@ -10,6 +10,20 @@
     lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeAvatarUrl = value => {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' ? url.href : '';
+    } catch {
+      return '';
+    }
+  };
+  const avatarMarkup = (url, dark) => `
+    <span class="lo-av${dark ? ' dark' : ''}">
+      ${IC.person}
+      ${url ? `<img class="lo-avatar-img" src="${esc(url)}" alt="" referrerpolicy="no-referrer">` : ''}
+      <i class="d"></i>
+    </span>`;
   let root, opener, role;
 
   function close() { if (!root) return; root.hidden = true; document.removeEventListener('keydown', onKey); if (opener && opener.focus) opener.focus(); }
@@ -26,7 +40,7 @@
   async function doLogout() {
     const btn = root.querySelector('.lo-out'), label = btn.querySelector('span');
     btn.disabled = true; label.textContent = 'Logging out…';
-    try { if (window.onLogout) await window.onLogout(role); }            // your database sign-out goes here
+    try { if (window.onLogout) await window.onLogout(role); }
     catch (error) { console.error('Logout failed:', error); btn.disabled = false; label.textContent = 'Log Out'; if (window.toast) toast('Could not log out. Try again.'); return; }
     try {
       sessionStorage.clear();
@@ -43,16 +57,31 @@
     (window.afterLogout || (() => { window.location.href = LOGIN_PAGE; }))(role);
   }
 
-  window.openLogout = (o = {}) => {
+  window.openLogout = async (o = {}) => {
     role = o.role === 'admin' ? 'admin' : 'user';
     opener = document.activeElement;
+    let authUser = null;
+    try {
+      const client = await window.getFitCheckSupabaseClient();
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      authUser = data.session?.user || null;
+    } catch (error) {
+      console.error('Could not load the active session profile:', error);
+    }
+
+    const metadata = authUser?.user_metadata || {};
     const head = document.getElementById('userName');
     const cu = window.currentUser || {};
-    const name = o.name ?? cu.name ?? (head && head.textContent.trim()) ?? '';
-    const email = o.email ?? cu.email ?? '';
+    const metadataName = metadata.full_name || metadata.name;
+    const name = o.name ?? cu.name ?? metadataName ?? (head && head.textContent.trim()) ?? authUser?.email?.split('@')[0] ?? '';
+    const email = o.email ?? cu.email ?? authUser?.email ?? '';
+    const avatar = safeAvatarUrl(
+      metadata.avatar_url || metadata.picture || metadata.photo_url || metadata.profile_image
+    );
     const who = role === 'admin'
-      ? `<div class="lo-who"><span class="lo-av dark">${IC.person}<i class="d"></i></span><div class="lo-name">${esc(o.name || 'Admin')}${IC.check}</div></div>`
-      : `<div class="lo-who"><span class="lo-av">${IC.person}<i class="d"></i></span><div style="min-width:0"><div class="lo-name">${esc(name || 'Your account')}${IC.check}</div>${email ? `<div class="lo-email">${esc(email)}</div>` : ''}</div></div>`;
+      ? `<div class="lo-who">${avatarMarkup(avatar, true)}<div class="lo-name">${esc(name || 'Admin')}${IC.check}</div></div>`
+      : `<div class="lo-who">${avatarMarkup(avatar, false)}<div style="min-width:0"><div class="lo-name">${esc(name || 'Your account')}${IC.check}</div>${email ? `<div class="lo-email">${esc(email)}</div>` : ''}</div></div>`;
 
     if (!root) {
       root = document.createElement('div');
@@ -78,6 +107,14 @@
     root.querySelector('.lo-x').onclick = close;
     root.querySelector('.lo-cancel').onclick = close;
     root.querySelector('.lo-out').onclick = doLogout;
+    root.querySelectorAll('.lo-avatar-img').forEach(image => {
+      image.addEventListener('load', () => {
+        image.previousElementSibling.hidden = true;
+        image.hidden = false;
+      }, { once: true });
+      image.addEventListener('error', () => image.remove(), { once: true });
+      image.hidden = true;
+    });
     root.hidden = false;
     document.addEventListener('keydown', onKey);
     root.querySelector('.lo-cancel').focus();

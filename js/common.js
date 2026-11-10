@@ -1,6 +1,52 @@
 // Shared by every Fit Check page
 const $ = id => document.getElementById(id);
 
+const FITCHECK_SUPABASE_URL = 'https://qzbzwqmwdtwubzxnmgyo.supabase.co';
+const FITCHECK_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw';
+
+window.getFitCheckSupabaseClient = () => {
+  if (window.fcSupabase) return Promise.resolve(window.fcSupabase);
+  if (window.fcSupabasePromise) return window.fcSupabasePromise;
+
+  window.fcSupabasePromise = new Promise((resolve, reject) => {
+    const initializeClient = () => {
+      if (!window.supabase) {
+        reject(new Error('Supabase SDK did not load.'));
+        return;
+      }
+
+      window.fcSupabase = window.supabase.createClient(
+        FITCHECK_SUPABASE_URL,
+        FITCHECK_SUPABASE_PUBLISHABLE_KEY
+      );
+      resolve(window.fcSupabase);
+    };
+
+    if (window.supabase) {
+      initializeClient();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.onload = initializeClient;
+    script.onerror = () => reject(new Error('Could not load the Supabase SDK.'));
+    document.head.appendChild(script);
+  }).catch(error => {
+    window.fcSupabasePromise = null;
+    throw error;
+  });
+
+  return window.fcSupabasePromise;
+};
+
+if (window.supabase) {
+  window.fcSupabase = window.supabase.createClient(
+    FITCHECK_SUPABASE_URL,
+    FITCHECK_SUPABASE_PUBLISHABLE_KEY
+  );
+}
+
 const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="#e9eaee"/><path d="M320 80l40-14 40 22 40-22 40 14 130 150-34 30-70-60v150H294V200l-70 60-34-30z" fill="#e1cdb0" stroke="#cdb892" stroke-width="3"/><path d="M400 88v270" stroke="#cdb892" stroke-width="2"/></svg>');
 
@@ -28,12 +74,67 @@ const toast = msg => { const t = $('toast'); if (!t) return; t.textContent = msg
 window.classifyImage = window.classifyImage || (src => new Promise(res => setTimeout(() => res({ type: '—', gender: '—' }), 1500)));
 
 // Logo fallback if images/logo.png is missing
-$('logo').addEventListener('error', function () {
-  this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0b3a5b"/><path d="M9 6h6l2 3-2 1v8H9v-8L7 9z" fill="#7dd3fc"/></svg>');
-}, { once: true });
+if ($('logo')) {
+  $('logo').addEventListener('error', function () {
+    this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0b3a5b"/><path d="M9 6h6l2 3-2 1v8H9v-8L7 9z" fill="#7dd3fc"/></svg>');
+  }, { once: true });
+}
 
 // User name: call setUserName('Juan Delacruz') once Supabase gives you the name
-window.setUserName = name => { $('userName').textContent = name || ''; document.querySelectorAll('[data-user]').forEach(e => { e.textContent = name || ''; }); };
+window.setUserName = name => {
+  if ($('userName')) $('userName').textContent = name || '';
+  document.querySelectorAll('[data-user]').forEach(e => { e.textContent = name || ''; });
+};
+
+window.setUserAvatar = url => {
+  const avatar = $('avatarBtn');
+  if (!avatar) return;
+
+  const icon = avatar.querySelector('svg');
+  const previousImage = avatar.querySelector('img');
+  if (previousImage) previousImage.remove();
+  if (icon) icon.hidden = false;
+  if (!url) return;
+
+  let safeUrl;
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== 'https:') return;
+    safeUrl = parsedUrl.href;
+  } catch {
+    return;
+  }
+
+  const image = document.createElement('img');
+  image.alt = '';
+  image.referrerPolicy = 'no-referrer';
+  image.onload = () => {
+    if (avatar.contains(image) && icon) icon.hidden = true;
+  };
+  image.onerror = () => {
+    const isCurrentImage = avatar.contains(image);
+    image.remove();
+    if (isCurrentImage && icon) icon.hidden = false;
+  };
+  avatar.appendChild(image);
+  image.src = safeUrl;
+};
+
+  if ($('avatarBtn')) {
+    window.getFitCheckSupabaseClient()
+      .then(client => {
+        client.auth.onAuthStateChange((_event, session) => {
+          const metadata = session?.user?.user_metadata || {};
+          window.setUserAvatar(
+            metadata.avatar_url ||
+            metadata.picture ||
+            metadata.photo_url ||
+            metadata.profile_image
+          );
+        });
+      })
+      .catch(error => console.error('Could not load the signed-in user profile:', error));
+  }
 // Account menu (only on pages that have one; the admin avatar is a plain link to the admin profile)
 if ($('menu') && $('avatarBtn')) {
   $('avatarBtn').addEventListener('click', e => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; });
