@@ -1,103 +1,361 @@
 (function () {
-  'use strict';
+    'use strict';
 
-  var $ = function (id) { return document.getElementById(id); };
+    var $ = function (id) {
+        return document.getElementById(id);
+    };
 
-  function read(key) {
-    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
-  }
+    /* ---------- SUPABASE CONNECTION ---------- */
 
-  function toast(msg) {
-    var t = $('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toast.timer);
-    toast.timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
-  }
+    var SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
-  /* ---------- Name (temporary sample until accounts work) ---------- */
-  var user = read('fitcheck_user') || { name: 'Juan Delacruz' };
-  $('heroName').textContent = user.name;
+    var SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
 
-  /* ---------- Show / hide password ---------- */
-  document.querySelectorAll('.eye').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var input = $(btn.dataset.target);
-      var show = input.type === 'password';
-      input.type = show ? 'text' : 'password';
-      btn.setAttribute('aria-pressed', show);
-      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    if (!window.supabase) {
+        console.error("Supabase library was not loaded.");
+        return;
+    }
+
+    var supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    var currentUser = null;
+
+    /* ---------- TOAST MESSAGE ---------- */
+
+    function toast(msg) {
+        var t = $('toast');
+
+        if (!t) return;
+
+        t.textContent = msg;
+        t.classList.add('show');
+
+        clearTimeout(toast.timer);
+
+        toast.timer = setTimeout(function () {
+            t.classList.remove('show');
+        }, 2200);
+    }
+
+    /* ---------- LOAD LOGGED-IN USER ---------- */
+
+    async function loadUser() {
+        var { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "login.html";
+            return false;
+        }
+
+        currentUser = data.user;
+
+        var fullName =
+            currentUser.user_metadata.full_name || "User";
+
+        $('heroName').textContent = fullName;
+
+        return true;
+    }
+
+    /* ---------- SHOW / HIDE PASSWORD ---------- */
+
+    document.querySelectorAll('.eye').forEach(function (btn) {
+
+        btn.addEventListener('click', function () {
+
+            var input = $(btn.dataset.target);
+
+            if (!input) return;
+
+            var show = input.type === 'password';
+
+            input.type = show ? 'text' : 'password';
+
+            btn.setAttribute('aria-pressed', String(show));
+
+            btn.setAttribute(
+                'aria-label',
+                show ? 'Hide password' : 'Show password'
+            );
+        });
     });
-  });
 
-  /* ---------- Strength checklist ---------- */
-  var RULES = {
-    len: function (v) { return v.length >= 8; },
-    num: function (v) { return /[0-9]/.test(v) || /[^A-Za-z0-9]/.test(v); },
-    up:  function (v) { return /[A-Z]/.test(v); }
-  };
-  var LEVELS = ['Enter password', 'Weak', 'Moderate', 'Strong'];
+    /* ---------- PASSWORD STRENGTH CHECKLIST ---------- */
 
-  function checkRules(v) {
-    var met = 0;
-    document.querySelectorAll('.rules li').forEach(function (li) {
-      var ok = RULES[li.dataset.rule](v);
-      li.classList.toggle('met', ok);
-      if (ok) met++;
+    var RULES = {
+        len: function (v) {
+            return v.length >= 8;
+        },
+
+        num: function (v) {
+            return /[0-9]/.test(v) || /[^A-Za-z0-9]/.test(v);
+        },
+
+        up: function (v) {
+            return /[A-Z]/.test(v);
+        }
+    };
+
+    var LEVELS = [
+        'Enter password',
+        'Weak',
+        'Moderate',
+        'Strong'
+    ];
+
+    function checkRules(v) {
+        var met = 0;
+
+        document.querySelectorAll('.rules li').forEach(function (li) {
+
+            var rule = RULES[li.dataset.rule];
+
+            if (!rule) return;
+
+            var ok = rule(v);
+
+            li.classList.toggle('met', ok);
+
+            if (ok) {
+                met++;
+            }
+        });
+
+        return met;
+    }
+
+    function renderStrength() {
+        var v = $('newPw').value;
+
+        var met = checkRules(v);
+
+        $('strength').setAttribute('data-level', met);
+
+        $('level').textContent = LEVELS[met];
+
+        return met;
+    }
+
+    /* ---------- FIELD ERROR HELPERS ---------- */
+
+    function setErr(inputId, errId, msg) {
+        $(errId).textContent = msg || '';
+
+        $(inputId).closest('.field').classList.toggle(
+            'bad',
+            !!msg
+        );
+    }
+
+    function checkMatch() {
+        var ok = $('conPw').value === $('newPw').value;
+
+        setErr(
+            'conPw',
+            'conErr',
+            ok ? '' : 'Passwords do not match.'
+        );
+
+        return ok;
+    }
+
+    $('newPw').addEventListener('input', function () {
+
+        renderStrength();
+
+        setErr('newPw', 'newErr', '');
+
+        if ($('conPw').value) {
+            checkMatch();
+        }
     });
-    return met;
-  }
 
-  function renderStrength() {
-    var v = $('newPw').value;
-    var met = v ? checkRules(v) : (checkRules(''), 0);
-    $('strength').setAttribute('data-level', met);
-    $('level').textContent = LEVELS[met];
-    return met;
-  }
+    $('curPw').addEventListener('input', function () {
+        setErr('curPw', 'curErr', '');
+    });
 
-  /* ---------- Field error helpers ---------- */
-  function setErr(inputId, errId, msg) {
-    $(errId).textContent = msg || '';
-    $(inputId).closest('.field').classList.toggle('bad', !!msg);
-  }
+    $('conPw').addEventListener('input', checkMatch);
 
-  $('newPw').addEventListener('input', function () {
-    renderStrength();
-    setErr('newPw', 'newErr', '');
-    if ($('conPw').value) checkMatch();
-  });
-  $('curPw').addEventListener('input', function () { setErr('curPw', 'curErr', ''); });
-  $('conPw').addEventListener('input', checkMatch);
+    /* ---------- CHANGE PASSWORD ---------- */
 
-  function checkMatch() {
-    var ok = $('conPw').value === $('newPw').value;
-    setErr('conPw', 'conErr', ok ? '' : 'Passwords do not match.');
-    return ok;
-  }
+    $('pwForm').addEventListener('submit', async function (e) {
 
-  /* ---------- Submit ---------- */
-  $('pwForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var cur = $('curPw').value, nw = $('newPw').value, con = $('conPw').value;
-    var firstBad = null, bad = false;
+        e.preventDefault();
 
-    if (!cur) { setErr('curPw', 'curErr', 'Please enter your current password.'); firstBad = firstBad || 'curPw'; bad = true; }
+        var cur = $('curPw').value;
+        var nw = $('newPw').value;
+        var con = $('conPw').value;
 
-    if (!nw) { setErr('newPw', 'newErr', 'Please enter a new password.'); firstBad = firstBad || 'newPw'; bad = true; }
-    else if (renderStrength() < 3) { setErr('newPw', 'newErr', 'Your new password must meet every item in the checklist.'); firstBad = firstBad || 'newPw'; bad = true; }
-    else if (cur && nw === cur) { setErr('newPw', 'newErr', 'New password must be different from the current one.'); firstBad = firstBad || 'newPw'; bad = true; }
+        var firstBad = null;
+        var bad = false;
 
-    if (!con) { setErr('conPw', 'conErr', 'Please re-enter your new password.'); firstBad = firstBad || 'conPw'; bad = true; }
-    else if (!checkMatch()) { firstBad = firstBad || 'conPw'; bad = true; }
+        // Validate current password
+        if (!cur) {
+            setErr(
+                'curPw',
+                'curErr',
+                'Please enter your current password.'
+            );
 
-    if (bad) { $(firstBad).focus(); return; }
+            firstBad = firstBad || 'curPw';
+            bad = true;
+        }
 
-    var btn = $('updateBtn');
-    btn.disabled = true;
-    sessionStorage.setItem('fitcheck_pw_changed', Date.now());
-    location.href = 'password-success.html';
-  });
+        // Validate new password
+        if (!nw) {
 
-  renderStrength();
+            setErr(
+                'newPw',
+                'newErr',
+                'Please enter a new password.'
+            );
+
+            firstBad = firstBad || 'newPw';
+            bad = true;
+
+        } else if (renderStrength() < 3) {
+
+            setErr(
+                'newPw',
+                'newErr',
+                'Your new password must meet every item in the checklist.'
+            );
+
+            firstBad = firstBad || 'newPw';
+            bad = true;
+
+        } else if (cur && nw === cur) {
+
+            setErr(
+                'newPw',
+                'newErr',
+                'New password must be different from the current one.'
+            );
+
+            firstBad = firstBad || 'newPw';
+            bad = true;
+        }
+
+        // Validate confirmation
+        if (!con) {
+
+            setErr(
+                'conPw',
+                'conErr',
+                'Please re-enter your new password.'
+            );
+
+            firstBad = firstBad || 'conPw';
+            bad = true;
+
+        } else if (!checkMatch()) {
+
+            firstBad = firstBad || 'conPw';
+            bad = true;
+        }
+
+        if (bad) {
+            $(firstBad).focus();
+            return;
+        }
+
+        var btn = $('updateBtn');
+
+        btn.disabled = true;
+        btn.textContent = 'Updating Password...';
+
+        try {
+
+            if (!currentUser) {
+                throw new Error(
+                    'Your session has expired. Please log in again.'
+                );
+            }
+
+            // STEP 1: VERIFY CURRENT PASSWORD
+            var { error: loginError } =
+                await supabaseClient.auth.signInWithPassword({
+
+                    email: currentUser.email,
+
+                    password: cur
+
+                });
+
+            if (loginError) {
+
+                setErr(
+                    'curPw',
+                    'curErr',
+                    'Your current password is incorrect.'
+                );
+
+                $('curPw').focus();
+
+                return;
+            }
+
+            // STEP 2: UPDATE PASSWORD IN SUPABASE
+            var { error: updateError } =
+                await supabaseClient.auth.updateUser({
+
+                    password: nw
+
+                });
+
+            if (updateError) {
+                throw updateError;
+            }
+
+            // STEP 3: SAVE SUCCESS TIMESTAMP
+            sessionStorage.setItem(
+                'fitcheck_pw_changed',
+                Date.now()
+            );
+
+            // STEP 4: REDIRECT TO SUCCESS PAGE
+            window.location.href = 'password-success.html';
+
+        } catch (error) {
+
+            console.error('Password update error:', error);
+
+            toast(
+                error.message ||
+                'Unable to update your password. Please try again.'
+            );
+
+        } finally {
+
+            btn.disabled = false;
+
+            btn.innerHTML = `
+                <svg viewBox="0 0 24 24" width="14" height="14"
+                    fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m5 12.5 4.5 4.5L19 7.5"/>
+                </svg>
+                Update Password
+            `;
+        }
+    });
+
+    /* ---------- INITIALIZE PAGE ---------- */
+
+    async function initializePage() {
+
+        var loggedIn = await loadUser();
+
+        if (!loggedIn) return;
+
+        renderStrength();
+    }
+
+    initializePage();
+
 })();
