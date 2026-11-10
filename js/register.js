@@ -2,7 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Supabase connection
+    // SUPABASE CONNECTION
     if (!window.supabase) {
         console.error("Supabase library was not loaded.");
         return;
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw"
     );
 
-    // Form elements
+    // FORM ELEMENTS
     const registerForm = document.getElementById("registerForm");
     const fullnameInput = document.getElementById("fullname");
     const emailInput = document.getElementById("email");
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const matchStatus = document.getElementById("matchStatus");
     const formMessage = document.getElementById("formMessage");
 
-    // Check required form elements
+    // CHECK REQUIRED ELEMENTS
     if (
         !registerForm ||
         !fullnameInput ||
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Display form messages
+    // DISPLAY FORM MESSAGES
     function showMessage(message, type) {
         if (!formMessage) return;
 
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Validate email format
+    // VALIDATE EMAIL FORMAT
     function isValidEmailFormat(value) {
         const email = value.trim();
 
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return emailPattern.test(email);
     }
 
-    // Update email validation status
+    // UPDATE EMAIL VALIDATION STATUS
     function updateEmailStatus() {
         if (!emailStatus) return;
 
@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Check email while typing
+    // CHECK EMAIL WHILE TYPING
     emailInput.addEventListener("input", function () {
         updateEmailStatus();
         clearMessage();
@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     emailInput.addEventListener("blur", updateEmailStatus);
 
-    // Check password requirements
+    // CHECK PASSWORD REQUIREMENTS
     function checkPasswordRequirements(password) {
         return {
             length: password.length >= 8,
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-    // Update password strength
+    // UPDATE PASSWORD STRENGTH
     function updatePasswordStrength() {
         const password = passwordInput.value;
         const checks = checkPasswordRequirements(password);
@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updatePasswordMatch();
     }
 
-    // Check if passwords match
+    // CHECK IF PASSWORDS MATCH
     function updatePasswordMatch() {
         if (!matchStatus) return;
 
@@ -227,13 +227,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Listen for password changes
+    // LISTEN FOR PASSWORD CHANGES
     passwordInput.addEventListener("input", updatePasswordStrength);
     confirmPasswordInput.addEventListener("input", updatePasswordMatch);
 
-    // Show and hide passwords
+    // SHOW AND HIDE PASSWORDS
     document.querySelectorAll(".toggle-password").forEach(function (button) {
+
         button.addEventListener("click", function () {
+
             const targetId = button.getAttribute("data-target");
             const targetInput = document.getElementById(targetId);
             const icon = button.querySelector("svg");
@@ -259,7 +261,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 `;
 
                 button.setAttribute("aria-label", "Hide password");
+
             } else {
+
                 icon.innerHTML = `
                     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
                     <circle cx="12" cy="12" r="3"/>
@@ -275,8 +279,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Register account
+    // REGISTER ACCOUNT
     registerForm.addEventListener("submit", async function (event) {
+
         event.preventDefault();
         clearMessage();
 
@@ -285,14 +290,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const password = passwordInput.value;
         const confirmPassword = confirmPasswordInput.value;
 
-        // Validate full name
+        // VALIDATE FULL NAME
         if (!fullname) {
             showMessage("Please enter your full name.", "error");
             fullnameInput.focus();
             return;
         }
 
-        // Validate email
+        // VALIDATE EMAIL
         if (!email) {
             showMessage("Please enter your email address.", "error");
             emailInput.focus();
@@ -311,14 +316,14 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Check password match
+        // CHECK PASSWORD MATCH
         if (password !== confirmPassword) {
             showMessage("Your passwords do not match.", "error");
             confirmPasswordInput.focus();
             return;
         }
 
-        // Check password requirements
+        // CHECK PASSWORD REQUIREMENTS
         const checks = checkPasswordRequirements(password);
 
         if (Object.values(checks).some(function (valid) {
@@ -337,7 +342,8 @@ document.addEventListener("DOMContentLoaded", function () {
         registerButton.textContent = "Registering...";
 
         try {
-            // Create Supabase account
+
+            // CREATE SUPABASE ACCOUNT
             const { data, error } = await supabaseClient.auth.signUp({
                 email: email,
                 password: password,
@@ -354,10 +360,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error("No user was returned. Please try again.");
             }
 
-            // Redirect to email verification
+            // CHECK FOR EXISTING EMAIL
+            if (
+                data.user.identities &&
+                data.user.identities.length === 0
+            ) {
+                showMessage(
+                    "This email address is already registered. Please log in using your existing account.",
+                    "error"
+                );
+
+                emailInput.focus();
+                return;
+            }
+
+            // REDIRECT TO EMAIL VERIFICATION
             if (!data.session) {
+
                 window.location.href =
-                    "verify_email.html?email=" + encodeURIComponent(email);
+                    "verify_email.html?email=" +
+                    encodeURIComponent(email);
 
                 return;
             }
@@ -368,6 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         } catch (error) {
+
             console.error("Registration error:", error);
 
             showMessage(
@@ -377,12 +400,13 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         } finally {
+
             registerButton.disabled = false;
             registerButton.textContent = "Register & Verify Email →";
         }
     });
 
-    // Initialize registration form
+    // INITIALIZE REGISTRATION FORM
     updatePasswordStrength();
     updatePasswordMatch();
     updateEmailStatus();
