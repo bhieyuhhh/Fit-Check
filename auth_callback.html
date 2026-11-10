@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FITCHECK | Authenticating</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <div style="text-align:center; margin-top:100px;">
+        <h2>Authenticating your account...</h2>
+        <p id="status">Please wait while we verify your account.</p>
+    </div>
+
+    <script>
+    "use strict";
+
+    const SUPABASE_URL =
+        "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    async function handleAuthCallback() {
+
+        const status = document.getElementById("status");
+
+        try {
+
+            // GET AUTHENTICATED SESSION
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error) throw error;
+
+            if (!data.session) {
+                throw new Error("No authenticated session found.");
+            }
+
+            const userId = data.session.user.id;
+
+            // GET ACCOUNT ROLE
+            const { data: profile, error: profileError } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", userId)
+                    .single();
+
+            if (profileError || !profile) {
+                throw new Error("Unable to verify account permissions.");
+            }
+
+            // REDIRECT BASED ON ROLE
+            if (profile.role === "admin") {
+
+                window.location.replace("/admin_dashboard.html");
+
+            } else if (profile.role === "user") {
+
+                window.location.replace("/user_dashboard.html");
+
+            } else {
+
+                throw new Error("Invalid account role.");
+            }
+
+        } catch (error) {
+
+            console.error("Authentication callback error:", error);
+
+            await supabaseClient.auth.signOut();
+
+            status.textContent =
+                error.message || "Authentication failed.";
+
+        }
+    }
+
+    handleAuthCallback();
+
+    </script>
+
+</body>
+</html>
