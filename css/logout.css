@@ -8,13 +8,13 @@
 .lo-x:hover{background:var(--blue2)}.lo-x svg{width:14px;height:14px}
 .lo-ico{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,#ffd6d6 0,#ffe6e6 65%,#fff0f0 100%);box-shadow:0 0 0 8px #fff1f1;display:grid;place-items:center;color:#c62828}
 .lo-ico svg{width:24px;height:24px}
-.lo-tag{font-size:calc(11px * var(--tx));font-weight:700;letter-spacing:.09em;color:#c62828}
+.lo-tag{font-size:calc(12px * var(--tx));font-weight:700;letter-spacing:.09em;color:#c62828}
 .lo-title{font-size:calc(28px * var(--tx));font-weight:800;letter-spacing:-.5px;line-height:1.2;margin:8px 0 10px}
-.lo-text{font-size:calc(14px * var(--tx));color:#475569;line-height:1.6;max-width:400px;margin:0 auto 22px}
+.lo-text{font-size:calc(15px * var(--tx));color:#475569;line-height:1.6;max-width:400px;margin:0 auto 22px}
 .lo-sess{background:#eaf0fc;border-radius:14px;padding:14px 16px;text-align:left;margin-bottom:18px}
 .lo-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.lo-lab{font-size:calc(10.5px * var(--tx));font-weight:700;color:#475569;letter-spacing:.07em}
-.lo-ok{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f9d75;font-size:calc(11px * var(--tx));font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.lo-lab{font-size:calc(12px * var(--tx));font-weight:700;color:#475569;letter-spacing:.07em}
+.lo-ok{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f9d75;font-size:calc(12px * var(--tx));font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
 .lo-ok i{width:6px;height:6px;border-radius:50%;background:#0f9d75}
 .lo-who{display:flex;align-items:center;gap:12px;min-width:0}
 .lo-av{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;color:#334155;display:grid;place-items:center;flex:none}
@@ -23,11 +23,11 @@
 .lo-av .d{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#0f9d75;border:2px solid #eaf0fc}
 .lo-name{display:flex;align-items:center;gap:6px;font-size:calc(16px * var(--tx));font-weight:700}
 .lo-name svg{width:15px;height:15px;color:#1d6fb8;flex:none}
-.lo-email{font-size:calc(12.5px * var(--tx));color:#475569;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.lo-email{font-size:calc(13px * var(--tx));color:#475569;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
 .lo-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:16px;border-radius:12px;font-size:calc(15px * var(--tx));font-weight:600;transition:filter .12s}
 .lo-btn svg{width:16px;height:16px}
 .lo-out{background:#b91c1c;color:#fff}.lo-out:hover{background:#a31818}.lo-out:disabled{opacity:.7;cursor:wait}
 .lo-cancel{background:#dbe8fb;color:var(--ink);margin-top:10px}.lo-cancel:hover{background:#cfe0fb}
-.lo-foot{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px;font-size:calc(10px * var(--tx));font-weight:700;letter-spacing:.09em;color:#64748b}
+.lo-foot{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px;font-size:calc(11px * var(--tx));font-weight:700;letter-spacing:.09em;color:#64748b}
 .lo-foot svg{width:11px;height:11px}
 .lo-admin .lo-top{display:none}.lo-admin .lo-sess{padding:12px 14px}

@@ -43,6 +43,38 @@ function clearMessage() {
     loginMessage.classList.remove("visible");
 }
 
+
+// GET USER ROLE AND DETERMINE DASHBOARD
+
+async function redirectUserByRole(userId) {
+
+    const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", userId)
+        .single();
+
+    if (error || !profile) {
+        console.error("Unable to retrieve user role:", error);
+
+        await supabaseClient.auth.signOut();
+
+        throw new Error(
+            "Unable to verify your account permissions. Please try again."
+        );
+    }
+
+    if (profile.role === "admin") {
+        window.location.href = "/admin_dashboard.html";
+    } else if (profile.role === "user") {
+        window.location.href = "/user_dashboard.html";
+    } else {
+        await supabaseClient.auth.signOut();
+
+        throw new Error("Invalid account role.");
+    }
+}
+
 // SHOW OR HIDE PASSWORD
 
 if (passwordInput && togglePassword && eyeIcon) {
@@ -116,9 +148,8 @@ if (loginForm) {
                 throw new Error("Login could not be completed. Please try again.");
             }
 
-            // REDIRECT TO DASHBOARD
-
-            window.location.href = "/Dashboard.html";
+            // REDIRECT BASED ON ACCOUNT ROLE
+            await redirectUserByRole(data.user.id);
 
         } catch (error) {
 
@@ -153,7 +184,7 @@ if (googleLoginButton) {
 
         try {
 
-            const redirectURL = "https://tryfitcheck.lol/Dashboard.html";
+            const redirectURL = "https://tryfitcheck.lol/auth_callback.html";
 
             const { error } = await supabaseClient.auth.signInWithOAuth({
                 provider: "google",
