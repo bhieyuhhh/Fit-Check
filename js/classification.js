@@ -1,24 +1,167 @@
-// Step 2 – Classification Process
+
+"use strict";
+
+// Step 2 – Classification Process + Supabase Saving
 (() => {
-  const src = fcLoad('fitcheck.image');
-  if (!src) { window.location.href = 'upload.html'; return; } // no photo uploaded yet
-  $('procImg').src = src;
+    const src = fcLoad("fitcheck.image");
 
-  const t0 = Date.now();
-  let pct = 0, finished = false, timer;
+    if (!src) {
+        window.location.href = "upload.html";
+        return;
+    }
 
-  // Run your model; when it resolves, the bar completes and the Result page opens
-  window.classifyImage(src).then(r => { fcSave('fitcheck.result', JSON.stringify(r)); finished = true; });
+    $("procImg").src = src;
 
-  timer = setInterval(() => {
-    const target = finished ? 100 : Math.min(92, (Date.now() - t0) / 2000 * 92);
-    pct = Math.min(target, pct + Math.max(0.4, (target - pct) * 0.12));
-    const p = Math.round(pct);
-    $('barFill').style.width = pct + '%';
-    $('pct').textContent = p + '%';
-    $('bar').setAttribute('aria-valuenow', p);
-    if (finished && pct >= 100) { clearInterval(timer); setTimeout(() => { window.location.href = 'result.html'; }, 350); }
-  }, 30);
+    const t0 = Date.now();
+    let pct = 0;
+    let finished = false;
+    let timer;
+    let cancelled = false;
 
-  $('cancelBtn').onclick = () => { clearInterval(timer); window.location.href = 'upload.html'; };
+    async function saveScan(result) {
+        const supabase = window.supabaseClient;
+
+        if (!supabase) {
+            throw new Error("Supabase connection is unavailable.");
+        }
+
+        // 1. Get the currently logged-in user
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError) throw userError;
+
+        const user = userData.user;
+
+        if (!user) {
+            throw new Error("Please log in before saving your scan.");
+        }
+
+        // 2. Convert the uploaded image into a file
+        const imageResponse = await fetch(src);
+        const imageBlob = await imageResponse.blob();
+
+        // 3. Create a private Storage path under the user's UUID
+        const originalName =
+            fcLoad("fitcheck.name") || "clothing-image.jpg";
+
+        const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+        const filePath =
+            user.id + "/" + Date.now() + "-" + safeName;
+
+        // 4. Upload the image to the existing scan-images bucket
+        const { error: uploadError } = await supabase.storage
+            .from("scan-images")
+            .upload(filePath, imageBlob, {
+                contentType: imageBlob.type || "image/jpeg",
+                upsert: false
+            });
+
+        if (uploadError) throw uploadError;
+
+        // 5. Save the AI prediction and image path in public.scans
+        const { data: scanData, error: insertError } = await supabase
+            .from("scans")
+            .insert({
+                user_id: user.id,
+                name: result.type,
+                gender: "Unclassified",
+                category: result.type,
+                confidence: Math.round(result.confidence),
+                file_name: originalName,
+                image_path: filePath,
+                created_at: new Date().toISOString()
+            })
+            .select()
+            .single();
+
+        // Remove the uploaded image if saving the database record fails
+        if (insertError) {
+            await supabase.storage
+                .from("scan-images")
+                .remove([filePath]);
+
+            throw insertError;
+        }
+
+        console.log("Scan saved successfully:", scanData);
+
+        // Keep the saved scan ID for future use
+        fcSave("fitcheck.scanId", String(scanData.id));
+
+        return scanData;
+    }
+
+    async function processScan() {
+        try {
+            // 1. Run the Python AI model
+            const result = await window.classifyImage(src);
+
+            if (cancelled) return;
+
+            // 2. Save the AI result locally
+            fcSave("fitcheck.result", JSON.stringify(result));
+
+            // 3. Upload image and save scan record in Supabase
+            await saveScan(result);
+
+            if (cancelled) return;
+
+            // 4. Complete the progress bar
+            finished = true;
+
+        } catch (error) {
+            console.error("FIT CHECK scan error:", error);
+
+            clearInterval(timer);
+
+            alert(
+                "Unable to complete or save your scan.\n\n" +
+                error.message +
+                "\n\nPlease try again."
+            );
+
+            if (!cancelled) {
+                window.location.href = "upload.html";
+            }
+        }
+    }
+
+    // Progress bar
+    timer = setInterval(() => {
+        const target = finished
+            ? 100
+            : Math.min(92, (Date.now() - t0) / 2000 * 92);
+
+        pct = Math.min(
+            target,
+            pct + Math.max(0.4, (target - pct) * 0.12)
+        );
+
+        const p = Math.round(pct);
+
+        $("barFill").style.width = pct + "%";
+        $("pct").textContent = p + "%";
+        $("bar").setAttribute("aria-valuenow", p);
+
+        if (finished && pct >= 100) {
+            clearInterval(timer);
+            setTimeout(() => {
+                if (!cancelled) {
+                    window.location.href = "result.html";
+                }
+            }, 350);
+        }
+    }, 30);
+
+    // Start classification and saving
+    processScan();
+
+    // Cancel button
+    $("cancelBtn").onclick = () => {
+        cancelled = true;
+        clearInterval(timer);
+        window.location.href = "upload.html";
+    };
 })();

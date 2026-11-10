@@ -1,66 +1,154 @@
-(function () {
-  'use strict';
 
-  
-  var SAMPLE = {
-    name: 'Polo',
-    gender: 'Male',
-    img: 'images/shirt.png',
-    file: 'IMG_2026_0891.HEIC'
-  };
+"use strict";
 
-  function read(store, key) {
-    try { return JSON.parse(store.getItem(key) || 'null'); } catch (e) { return null; }
-  }
+(async function () {
+    const $ = id => document.getElementById(id);
 
-  function findScan() {
-    var id = new URLSearchParams(location.search).get('id');
-    if (id) {
-      var list = read(localStorage, 'fitcheck_history');
-      if (Array.isArray(list)) {
-        var hit = list.filter(function (s) { return String(s.id) === id; })[0];
-        if (hit) return hit;
-      }
-      // sample history items (same data as history.js) when nothing is saved yet
-      var demo = {
-        '28': {name:'Shirt',  gender:'Female', img:'images/shirt.png'},
-        '27': {name:'Pants',  gender:'Male',   img:'images/pants.png'},
-        '26': {name:'Blouse', gender:'Female', img:'images/blouse.png'},
-        '25': {name:'Skirt',  gender:'Female', img:'images/skirt.png'},
-        '24': {name:'Jacket', gender:'Male',   img:'images/jacket.png'}
-      };
-      if (demo[id]) return demo[id];
+    function read(store, key) {
+        try {
+            return JSON.parse(store.getItem(key) || "null");
+        } catch {
+            return null;
+        }
     }
-    return read(sessionStorage, 'fitcheck_result') ||
-           read(localStorage, 'fitcheck_result') ||
-           SAMPLE;
-  }
 
-  var scan = findScan();
-  var $ = function (id) { return document.getElementById(id); };
+    function showError(message) {
+        document.body.innerHTML = `
+            <p style="text-align:center;padding:50px;">
+                ${message}
+                <br><br>
+                <a href="history.html">Back to History</a>
+            </p>
+        `;
+    }
 
-  /* ---------- Fill the page ---------- */
-  var img = $('resImg');
-  img.src = scan.img || SAMPLE.img;
-  img.alt = scan.name ? scan.name + ' clothing image' : 'Classified clothing';
-  img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
+    let scan;
+    let imageUrl = "";
 
-  $('fileName').textContent = scan.file || (scan.name ? scan.name + '.png' : 'Uploaded image');
-  $('resName').textContent = scan.name || 'Unknown';
-  $('resGender').textContent = scan.gender || 'Unisex';
-  document.title = 'Fit Check – ' + (scan.name || 'Result');
+    try {
+        const supabase = window.supabaseClient;
 
-  /* ---------- Full image viewer ---------- */
-  var viewer = $('viewer');
+        // Check the logged-in user
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
 
-  $('expandBtn').addEventListener('click', function () {
-    $('viewerImg').src = img.src;
-    if (viewer.showModal) viewer.showModal();
-  });
+        if (userError) throw userError;
 
-  $('closeBtn').addEventListener('click', function () { viewer.close(); });
+        const user = userData.user;
 
-  viewer.addEventListener('click', function (e) {
-    if (e.target === viewer) viewer.close(); // click on the dark backdrop
-  });
+        if (!user) {
+            window.location.href = "logIn.html";
+            return;
+        }
+
+        // Check whether this is an older History scan
+        const scanId = new URLSearchParams(location.search).get("id");
+
+        if (scanId) {
+
+            // Retrieve the selected scan belonging to this user
+            const { data, error } = await supabase
+                .from("scans")
+                .select("*")
+                .eq("id", scanId)
+                .eq("user_id", user.id)
+                .single();
+
+            if (error) throw error;
+
+            scan = {
+                type: data.name,
+                gender: data.gender,
+                confidence: data.confidence,
+                file: data.file_name
+            };
+
+            // Retrieve the private image
+            const { data: imageData, error: imageError } =
+                await supabase.storage
+                    .from("scan-images")
+                    .createSignedUrl(data.image_path, 3600);
+
+            if (imageError) throw imageError;
+
+            imageUrl = imageData.signedUrl;
+
+        } else {
+
+            // Display the latest classification result
+            scan = read(sessionStorage, "fitcheck.result");
+
+            if (!scan) {
+                showError(
+                    "No classification result found. Please upload an image again."
+                );
+                return;
+            }
+
+            imageUrl = sessionStorage.getItem("fitcheck.image") || "";
+            scan.file = sessionStorage.getItem("fitcheck.name") || "Uploaded image";
+        }
+
+    } catch (error) {
+        console.error("Result loading error:", error);
+
+        showError(
+            "Unable to load this scan. It may not exist or you may not have permission to view it."
+        );
+
+        return;
+    }
+
+    // Display image
+    const img = $("resImg");
+
+    if (imageUrl) {
+        img.src = imageUrl;
+    }
+
+    img.alt = (scan.type || "Clothing") + " clothing image";
+
+    img.addEventListener("error", function () {
+        img.style.visibility = "hidden";
+    });
+
+    // Display scan information
+    $("fileName").textContent = scan.file || "Uploaded image";
+
+    $("resName").textContent = scan.type || "Unknown";
+
+    $("resGender").textContent = scan.gender || "Unclassified";
+
+    document.title = "Fit Check – " + (scan.type || "Result");
+
+    // Display confidence if the page has a confidence element
+    const confidenceEl = $("resConfidence");
+
+    if (confidenceEl && scan.confidence != null) {
+        confidenceEl.textContent = scan.confidence + "%";
+    }
+
+    // Full image viewer
+    const viewer = $("viewer");
+
+    if (viewer) {
+        $("expandBtn").addEventListener("click", function () {
+            $("viewerImg").src = img.src;
+
+            if (viewer.showModal) {
+                viewer.showModal();
+            }
+        });
+
+        $("closeBtn").addEventListener("click", function () {
+            viewer.close();
+        });
+
+        viewer.addEventListener("click", function (e) {
+            if (e.target === viewer) {
+                viewer.close();
+            }
+        });
+    }
+
 })();

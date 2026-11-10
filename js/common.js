@@ -24,28 +24,123 @@ const fcShrink = (src, max = 900) => new Promise(res => {
 
 const toast = msg => { const t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); };
 
-// Replace with your real model call. Return e.g. { type: 'Polo', gender: 'Male' }
-window.classifyImage = window.classifyImage || (src => new Promise(res => setTimeout(() => res({ type: '—', gender: '—' }), 1500)));
 
-// Logo fallback if images/logo.png is missing
-$('logo').addEventListener('error', function () {
-  this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0b3a5b"/><path d="M9 6h6l2 3-2 1v8H9v-8L7 9z" fill="#7dd3fc"/></svg>');
-}, { once: true });
+// ==========================================
+// FIT CHECK - BROWSER-BASED AI CLASSIFICATION
+// ==========================================
 
-// User name: call setUserName('Juan Delacruz') once Supabase gives you the name
-window.setUserName = name => { $('userName').textContent = name || ''; document.querySelectorAll('[data-user]').forEach(e => { e.textContent = name || ''; }); };
-// Account menu (only on pages that have one; the admin avatar is a plain link to the admin profile)
-if ($('menu') && $('avatarBtn')) {
-  $('avatarBtn').addEventListener('click', e => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; });
-  document.addEventListener('click', () => { $('menu').hidden = true; });
-  $('menu').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (/log\s*out/i.test(b.textContent) && window.openLogout) openLogout({ role: document.body.classList.contains('admin-page') ? 'admin' : 'user' });
-    else toast(b.textContent + ' clicked');
-  });
+let fitCheckModel = null;
+let fitCheckClasses = null;
+let fitCheckModelPromise = null;
+
+// Load the trained model and clothing labels once
+async function loadFitCheckModel() {
+    if (fitCheckModel && fitCheckClasses) {
+        return;
+    }
+
+    if (fitCheckModelPromise) {
+        return fitCheckModelPromise;
+    }
+
+    fitCheckModelPromise = (async () => {
+        try {
+            if (!window.tf) {
+                throw new Error("TensorFlow.js is not loaded.");
+            }
+
+            console.log("Loading FIT CHECK AI model...");
+
+            const [model, response] = await Promise.all([
+                tf.loadGraphModel("./models/fitcheck_tfjs/model.json"),
+                fetch("./models/clothing_classes.json")
+            ]);
+
+            if (!response.ok) {
+                throw new Error("Unable to load clothing labels.");
+            }
+
+            const classes = await response.json();
+
+            if (!Array.isArray(classes) || classes.length !== 8) {
+                throw new Error("Invalid clothing class labels.");
+            }
+
+            fitCheckModel = model;
+            fitCheckClasses = classes;
+
+            console.log("FIT CHECK AI model loaded!");
+            console.log("Clothing classes:", fitCheckClasses);
+
+        } catch (error) {
+            fitCheckModelPromise = null;
+            console.error("FIT CHECK Model Loading Error:", error);
+            throw error;
+        }
+    })();
+
+    return fitCheckModelPromise;
 }
-if ($('logoutBtn')) {
-  $('logoutBtn').addEventListener('click', () => {
-    if (window.openLogout) openLogout({ role: document.body.classList.contains('admin-page') ? 'admin' : 'user' });
-  });
-}
+
+// Convert an image into a prediction
+window.classifyImage = async function (src) {
+    let inputTensor = null;
+    let outputTensor = null;
+
+    try {
+        await loadFitCheckModel();
+
+        // Load the selected image
+        const image = new Image();
+
+        await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = () => reject(
+                new Error("Unable to read the selected image.")
+            );
+            image.src = src;
+        });
+
+        // Resize image to 224 x 224
+        // The model already contains its own Rescaling layer.
+        inputTensor = tf.tidy(() => {
+            return tf.browser.fromPixels(image)
+                .resizeBilinear([224, 224])
+                .toFloat()
+                .expandDims(0);
+        });
+
+        // Run the trained AI model
+        outputTensor = fitCheckModel.predict(inputTensor);
+
+        const scores = await outputTensor.data();
+
+        // Get the top 3 predictions
+        const topPredictions = Array.from(scores)
+            .map((confidence, index) => ({
+                category: fitCheckClasses[index],
+                confidence: confidence * 100
+            }))
+            .sort((a, b) => b.confidence - a.confidence)
+            .slice(0, 3);
+
+        const bestPrediction = topPredictions[0];
+
+        console.log("FIT CHECK Prediction:", topPredictions);
+
+        return {
+            type: bestPrediction.category,
+            gender: "Unclassified",
+            confidence: bestPrediction.confidence,
+            topPredictions: topPredictions
+        };
+
+    } catch (error) {
+        console.error("FIT CHECK AI Error:", error);
+        throw error;
+
+    } finally {
+        if (inputTensor) inputTensor.dispose();
+        if (outputTensor) outputTensor.dispose();
+    }
+};
