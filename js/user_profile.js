@@ -1,3 +1,4 @@
+
 (function () {
     'use strict';
 
@@ -24,15 +25,7 @@
 
     var user = null;
 
-    /* ---------- LOCAL STORAGE ---------- */
-
-    function read(key) {
-        try {
-            return JSON.parse(localStorage.getItem(key) || 'null');
-        } catch (e) {
-            return null;
-        }
-    }
+    /* ---------- HELPERS ---------- */
 
     function toast(msg) {
         var t = $('toast');
@@ -49,13 +42,19 @@
         }, 2200);
     }
 
+    function getPictureKey() {
+        return user ? 'fitcheck_profile_picture_' + user.id : null;
+    }
+
     /* ---------- USER INFORMATION ---------- */
 
     function renderUser() {
         if (!user) return;
 
         var fullName =
-            user.user_metadata.full_name || 'User';
+            user.user_metadata.full_name ||
+            user.user_metadata.name ||
+            'User';
 
         var email = user.email || '';
 
@@ -85,14 +84,11 @@
     async function loadUser() {
         var { data, error } = await supabaseClient.auth.getUser();
 
-        if (error) {
+        if (error || !data.user) {
             console.error("Unable to retrieve user:", error);
-            toast("Unable to load your account information.");
-            return false;
-        }
 
-        if (!data.user) {
             window.location.href = "login.html";
+
             return false;
         }
 
@@ -105,35 +101,61 @@
 
     /* ---------- ACTIVITY STATISTICS ---------- */
 
-    function renderStats() {
-        var list = read('fitcheck_history');
+    async function renderStats() {
+        if (!user) return;
 
-        var s = {
-            total: 23,
-            Female: 7,
-            Male: 5,
-            Unisex: 11
-        };
+        var totalEl = $('sTotal');
+        var femaleEl = $('sFemale');
+        var maleEl = $('sMale');
+        var unisexEl = $('sUnisex');
 
-        if (Array.isArray(list) && list.length) {
-            s = {
-                total: list.length,
-                Female: 0,
-                Male: 0,
-                Unisex: 0
-            };
+        // Show loading values
+        if (totalEl) totalEl.textContent = '...';
+        if (femaleEl) femaleEl.textContent = '...';
+        if (maleEl) maleEl.textContent = '...';
+        if (unisexEl) unisexEl.textContent = '...';
 
-            list.forEach(function (x) {
-                if (s[x.gender] !== undefined) {
-                    s[x.gender]++;
-                }
-            });
+        var { data, error } = await supabaseClient
+            .from('scans')
+            .select('gender')
+            .eq('user_id', user.id);
+
+        if (error) {
+            console.error("Unable to load scan statistics:", error);
+
+            toast("Unable to load Fit Check activity.");
+
+            if (totalEl) totalEl.textContent = '—';
+            if (femaleEl) femaleEl.textContent = '—';
+            if (maleEl) maleEl.textContent = '—';
+            if (unisexEl) unisexEl.textContent = '—';
+
+            return;
         }
 
-        if ($('sTotal')) $('sTotal').textContent = s.total;
-        if ($('sFemale')) $('sFemale').textContent = s.Female;
-        if ($('sMale')) $('sMale').textContent = s.Male;
-        if ($('sUnisex')) $('sUnisex').textContent = s.Unisex;
+        var stats = {
+            total: data.length,
+            Female: 0,
+            Male: 0,
+            Unisex: 0
+        };
+
+        data.forEach(function (scan) {
+            var gender = String(scan.gender || '').trim().toLowerCase();
+
+            if (gender === 'female') {
+                stats.Female++;
+            } else if (gender === 'male') {
+                stats.Male++;
+            } else if (gender === 'unisex') {
+                stats.Unisex++;
+            }
+        });
+
+        if (totalEl) totalEl.textContent = stats.total;
+        if (femaleEl) femaleEl.textContent = stats.Female;
+        if (maleEl) maleEl.textContent = stats.Male;
+        if (unisexEl) unisexEl.textContent = stats.Unisex;
     }
 
     /* ---------- DIALOG HELPERS ---------- */
@@ -168,7 +190,9 @@
         if (!user) return;
 
         $('nameInput').value =
-            user.user_metadata.full_name || '';
+            user.user_metadata.full_name ||
+            user.user_metadata.name ||
+            '';
 
         $('nameErr').textContent = '';
 
@@ -188,6 +212,7 @@
             if (v.length < 2) {
                 $('nameErr').textContent =
                     'Please enter your full name (at least 2 characters).';
+
                 return;
             }
 
@@ -231,23 +256,67 @@
         });
     }
 
-    /* ---------- CHANGE PROFILE PICTURE ---------- */
+    /* ---------- PROFILE PICTURE ---------- */
 
     var changePictureBtn = $('changePictureBtn');
     var profilePictureInput = $('profilePictureInput');
     var profilePicture = $('profilePicture');
     var defaultProfileIcon = $('defaultProfileIcon');
 
-    var pictureKey = null;
-
     function showProfilePicture(src) {
-        if (profilePicture) {
-            profilePicture.src = src;
+        if (!profilePicture || !src) return;
+
+        profilePicture.onerror = function () {
+            profilePicture.hidden = true;
+
+            if (defaultProfileIcon) {
+                defaultProfileIcon.hidden = false;
+            }
+        };
+
+        profilePicture.onload = function () {
             profilePicture.hidden = false;
+
+            if (defaultProfileIcon) {
+                defaultProfileIcon.hidden = true;
+            }
+        };
+
+        profilePicture.src = src;
+    }
+
+    function loadProfilePicture() {
+        if (!user) return;
+
+        // First check for a picture uploaded through Fit Check
+        var pictureKey = getPictureKey();
+        var savedPicture = localStorage.getItem(pictureKey);
+
+        if (savedPicture) {
+            showProfilePicture(savedPicture);
+            return;
         }
 
-        if (defaultProfileIcon) {
-            defaultProfileIcon.hidden = true;
+        // Otherwise, use the Google/Supabase account picture
+        var metadata = user.user_metadata || {};
+
+        var googlePicture =
+            metadata.picture ||
+            metadata.avatar_url ||
+            metadata.profile_picture ||
+            '';
+
+        if (googlePicture) {
+            showProfilePicture(googlePicture);
+        } else {
+            if (profilePicture) {
+                profilePicture.hidden = true;
+                profilePicture.removeAttribute('src');
+            }
+
+            if (defaultProfileIcon) {
+                defaultProfileIcon.hidden = false;
+            }
         }
     }
 
@@ -268,19 +337,31 @@
                 return;
             }
 
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Please select an image smaller than 5 MB.');
+                this.value = '';
+                return;
+            }
+
             var reader = new FileReader();
 
             reader.onload = function (event) {
-                showProfilePicture(event.target.result);
+                var pictureKey = getPictureKey();
 
-                if (pictureKey) {
+                try {
                     localStorage.setItem(
                         pictureKey,
                         event.target.result
                     );
-                }
 
-                toast('Profile picture updated');
+                    showProfilePicture(event.target.result);
+
+                    toast('Profile picture updated');
+                } catch (error) {
+                    console.error("Picture storage error:", error);
+
+                    toast('Image is too large to save in this browser.');
+                }
             };
 
             reader.onerror = function () {
@@ -289,21 +370,6 @@
 
             reader.readAsDataURL(file);
         });
-    }
-
-    /* ---------- LOAD ACCOUNT PROFILE PICTURE ---------- */
-
-    function loadProfilePicture() {
-        if (!user) return;
-
-        pictureKey =
-            'fitcheck_profile_picture_' + user.id;
-
-        var savedPicture = localStorage.getItem(pictureKey);
-
-        if (savedPicture) {
-            showProfilePicture(savedPicture);
-        }
     }
 
     /* ---------- ACCOUNT DROPDOWN ---------- */
@@ -366,7 +432,8 @@
         if (!loggedIn) return;
 
         loadProfilePicture();
-        renderStats();
+
+        await renderStats();
     }
 
     initializeProfile();
