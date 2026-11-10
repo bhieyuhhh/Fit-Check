@@ -82,7 +82,6 @@ body { background: var(--p-bg); }
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--p-ink);
 }
 .card-head .eyebrow { margin-bottom: 0; }
@@ -154,17 +153,53 @@ body { background: var(--p-bg); }
   display: grid;
   place-items: center;
 }
-.ava .dot {
-  position: absolute;
-  right: 2px;
-  bottom: 4px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--p-green);
-  border: 2px solid var(--p-card);
-}
+
 .ava.black { width: 44px; height: 44px; background: #000; }
+
+/* ---------- User Profile Picture ---------- */
+
+.profile-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Pencil button beside the profile picture */
+
+.avatar-edit-btn {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  z-index: 3;
+
+  width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid var(--p-card);
+  border-radius: 50%;
+
+  background: var(--p-accent);
+  color: #ffffff;
+
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.avatar-edit-btn:hover {
+  background: #0b3a5b;
+  transform: scale(1.08);
+}
+
+.avatar-edit-btn:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 3px;
+}
 
 /* ---------- Grid ---------- */
 .grid {
@@ -376,4 +411,71 @@ body { background: var(--p-bg); }
   .admin-page .admin-hero h2 { font-size: 18px; }
   .admin-page .field-row { max-width: none; }
   .admin-page .row b { font-size: 16px; }
+}
+body.admin-page .chev,
+body.admin-page .chev-btn { display: none; }
+
+
+/* User Profile - Larger Account Information Text */
+
+/* Account Information heading */
+.user-page .card-head .eyebrow {
+  font-size: 18px;
+  letter-spacing: normal;
+}
+
+/* Name and Registered Email labels */
+.user-page .row small {
+  font-size: 13px;
+}
+
+/* Name and Email values */
+.user-page .row b {
+  font-size: 18px;
+}
+
+/* Registered email */
+.user-page .row b.light {
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   Admin – bigger text in "System Identity Details"
+   ========================================================= */
+body.admin-page .sys { gap: 28px; }
+
+/* heading */
+body.admin-page .sys .sm-title { font-size: 22px; gap: 14px; }
+body.admin-page .sys .sm-title .ico { width: 40px; height: 40px; flex-basis: 40px; }
+body.admin-page .sys .sm-title .ico svg { width: 20px; height: 20px; }
+
+/* Full Name box */
+body.admin-page .sys .field-row { max-width: 440px; padding: 20px 24px; }
+body.admin-page .sys .field-row small { font-size: 14px; }
+body.admin-page .sys .field-row b { font-size: 24px; }
+body.admin-page .sys .field-row .end svg { width: 18px; height: 18px; }
+
+/* taxonomy */
+body.admin-page .sys .tax-head h4 { font-size: 20px; }
+body.admin-page .sys .tax-head p { font-size: 15px; margin-top: 6px; }
+body.admin-page .sys .tag.mint { font-size: 12px; padding: 6px 14px; }
+body.admin-page .sys .tax-chips { gap: 12px; }
+body.admin-page .sys .tchip { font-size: 16px; padding: 12px 20px; gap: 12px; }
+body.admin-page .sys .tchip small { font-size: 13px; }
+body.admin-page .sys .tchip i { width: 20px; height: 20px; }
+
+/* buttons */
+body.admin-page .sys .btn { font-size: 17px; min-height: 56px; }
+body.admin-page .sys .btn svg { width: 18px; height: 18px; }
+
+/* phones */
+@media (max-width: 560px) {
+  body.admin-page .sys .sm-title { font-size: 18px; }
+  body.admin-page .sys .field-row { max-width: none; padding: 16px 18px; }
+  body.admin-page .sys .field-row b { font-size: 20px; }
+  body.admin-page .sys .tax-head h4 { font-size: 17px; }
+  body.admin-page .sys .tax-head p { font-size: 13px; }
+  body.admin-page .sys .tchip { font-size: 14px; padding: 10px 16px; }
+  body.admin-page .sys .btn { font-size: 15px; min-height: 50px; }
 }
