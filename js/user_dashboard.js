@@ -1,5 +1,5 @@
 // Reuse the shared client initialized by common.js.
-const supabaseClient = window.fcSupabase;
+const supabaseClient = window.supabaseClient;
 
 // HOME / DASHBOARD
 (async () => {
