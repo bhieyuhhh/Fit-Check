@@ -11,62 +11,61 @@
 <body>
 
     <!-- HEADER -->
-    <header class="site-header">
-        <div class="brand-container">
-            <img src="images/logo.png" alt="Fit Check Logo" class="brand-img">
-            <span class="brand-title">Fit Check</span>
+    <header class="header">
+        <div class="brand">
+            <img src="images/logo.png" alt="Fit Check Logo" class="logo">
+            <span class="brand-name">Fit Check</span>
         </div>
         <a href="index.html" class="back-link">← Back to Home</a>
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="main-container">
+    <main class="main-content">
 
-        <!-- PROGRESS BAR / STEPPER -->
-        <div class="stepper-container">
-            <div class="step active">
-                <strong class="step-badge active-badge">1</strong>
-                Email Recovery
+        <!-- PROGRESS BAR (Synced with Register classes & expanded width for 4 steps) -->
+        <div class="progress-bar">
+            <div class="progress-step active">
+                <strong>1</strong>
+                <span>Email Recovery</span>
             </div>
-            <div class="step">
-                <strong class="step-badge">2</strong>
-                Email OTP
+            <div class="progress-step">
+                <strong>2</strong>
+                <span>Email OTP</span>
             </div>
-            <div class="step">
-                <strong class="step-badge">3</strong>
-                New Password
+            <div class="progress-step">
+                <strong>3</strong>
+                <span>New Password</span>
             </div>
-            <div class="step">
-                <strong class="step-badge">4</strong>
-                Verified
+            <div class="progress-step">
+                <strong>4</strong>
+                <span>Verified</span>
             </div>
         </div>
 
-        <!-- RESET CARD -->
-        <section class="card">
+        <!-- RESET CARD (Using registration-card class to match layout) -->
+        <section class="registration-card">
 
             <!-- TITLE & DESCRIPTION -->
-            <h1 class="card-title">Reset Your Password</h1>
-            <p class="card-desc">
-                Enter the email address associated with your Fit Check account to receive a 6-digit verification code. </p>
+            <h1>Reset Your Password</h1>
+            <p class="description">
+                Enter the email address associated with your Fit Check account to receive a 6-digit verification code. 
+            </p>
 
             <form id="resetForm">
                 <!-- EMAIL ADDRESS LABEL -->
-                <div class="input-header">
-                    <label for="email" class="input-label">
-                        Email Address
-                    </label>
-                </div>
+                <label for="email" class="field-label">
+                    Email Address
+                </label>
 
                 <!-- EMAIL INPUT -->
-                <div class="input-group">
-                    <span class="input-icon">✉</span>
+                <div class="input-wrapper email-input">
+                    <img src="icons/mail.png" alt="" class="input-icon">
                     <input type="email" id="email" name="email"
                            placeholder="e.g. juan.delacruz@example.com"
-                           autocomplete="email" required class="text-input">
+                           autocomplete="email" required>
                 </div>
 
-                <!-- INFO BOX (Synced with Registration Style & Text) -->
+                <!-- INFO BOX -->
                 <div class="otp-information">
                     <span class="otp-icon">✉</span>
                     <p>
@@ -75,21 +74,22 @@
                 </div>
 
                 <!-- SUBMIT BUTTON -->
-                <button type="submit" class="submit-btn">
+                <button type="submit" id="registerButton" class="submit-btn">
                     Send Recovery Code →
                 </button>
 
             </form>
 
             <!-- LOGIN LINK -->
-            <p class="login-prompt">
+            <p class="login-link">
                 Remember your password?
-                <a href="login.html" class="login-link">Log In</a> </p>
+                <a href="login.html">Log In</a> 
+            </p>
 
-            <!-- SECURITY BADGE (Synced with Login Page) -->
+            <!-- SECURITY BADGE -->
             <div class="security-container">
                 <span class="security-badge">
-                    <img src="icons/lock.png" alt="Lock Icon" class="security-icon">
+                    <img src="icons/lock.png" alt="" class="security-icon">
                     End-to-End Encryption
                 </span>
             </div>
