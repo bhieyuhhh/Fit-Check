@@ -6,87 +6,226 @@
     <title>FITCHECK | Authenticating</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* BASE BACKGROUND */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #faf8f2;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ARCTIC FROST BACKGROUND */
+        .aura-bg {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* LAYER 1 */
+        .aura-layer-1 {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(207, 250, 254, 0.9) 0%,
+                rgba(165, 243, 252, 0.4) 50%,
+                rgba(34, 211, 238, 0.3) 100%
+            );
+            mix-blend-mode: normal;
+            transform: translateZ(0);
+            pointer-events: none;
+        }
+
+        /* LAYER 2 */
+        .aura-layer-2 {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at 30% 30%,
+                rgba(6, 182, 212, 0.5) 0%,
+                transparent 40%
+            );
+            mix-blend-mode: multiply;
+            filter: blur(125px);
+            transform: translateZ(0);
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* LAYER 3 */
+        .aura-layer-3 {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at 70% 70%,
+                rgba(14, 165, 233, 0.4) 0%,
+                transparent 35%
+            );
+            mix-blend-mode: multiply;
+            filter: blur(150px);
+            transform: translateZ(0);
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* LAYER 4 */
+        .aura-layer-4 {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.6) 0%,
+                rgba(255, 255, 255, 0) 50%,
+                rgba(255, 255, 255, 0.4) 100%
+            );
+            mix-blend-mode: multiply;
+            filter: blur(50px);
+            transform: translateZ(0);
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .page-content h2 {
+            margin-bottom: 10px;
+            color: #263b43;
+            font-size: 24px;
+        }
+
+        .page-content p {
+            margin: 0;
+            color: #607780;
+            font-size: 15px;
+        }
+
+        /* DESKTOP BLUR */
+        @media (min-width: 768px) {
+            .aura-layer-2 {
+                filter: blur(180px);
+            }
+
+            .aura-layer-3 {
+                filter: blur(216px);
+            }
+
+            .aura-layer-4 {
+                filter: blur(72px);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div style="text-align:center; margin-top:100px;">
-        <h2>Authenticating your account...</h2>
-        <p id="status">Please wait while we verify your account.</p>
+    <div class="aura-bg">
+
+        <!-- DECORATIVE GRADIENT LAYERS -->
+        <div class="aura-layer-1" aria-hidden="true"></div>
+        <div class="aura-layer-2" aria-hidden="true"></div>
+        <div class="aura-layer-3" aria-hidden="true"></div>
+        <div class="aura-layer-4" aria-hidden="true"></div>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+            <h2>Authenticating your account...</h2>
+            <p id="status">
+                Please wait while we verify your account.
+            </p>
+        </div>
+
     </div>
 
     <script>
-    "use strict";
+        "use strict";
 
-    const SUPABASE_URL =
-        "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
+        const SUPABASE_URL =
+            "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
 
-    const SUPABASE_PUBLISHABLE_KEY =
-        "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
+        const SUPABASE_PUBLISHABLE_KEY =
+            "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
 
-    const supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
 
-    async function handleAuthCallback() {
+        async function handleAuthCallback() {
 
-        const status = document.getElementById("status");
+            const status = document.getElementById("status");
 
-        try {
+            try {
 
-            // GET AUTHENTICATED SESSION
-            const { data, error } =
-                await supabaseClient.auth.getSession();
+                // GET AUTHENTICATED SESSION
+                const { data, error } =
+                    await supabaseClient.auth.getSession();
 
-            if (error) throw error;
+                if (error) throw error;
 
-            if (!data.session) {
-                throw new Error("No authenticated session found.");
+                if (!data.session) {
+                    throw new Error("No authenticated session found.");
+                }
+
+                const userId = data.session.user.id;
+
+                // GET ACCOUNT ROLE
+                const { data: profile, error: profileError } =
+                    await supabaseClient
+                        .from("profiles")
+                        .select("role")
+                        .eq("id", userId)
+                        .single();
+
+                if (profileError || !profile) {
+                    throw new Error(
+                        "Unable to verify account permissions."
+                    );
+                }
+
+                // REDIRECT BASED ON ROLE
+                if (profile.role === "admin") {
+
+                    window.location.replace("/admin_dashboard.html");
+
+                } else if (profile.role === "user") {
+
+                    window.location.replace("/user_dashboard.html");
+
+                } else {
+
+                    throw new Error("Invalid account role.");
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Authentication callback error:",
+                    error
+                );
+
+                await supabaseClient.auth.signOut();
+
+                status.textContent =
+                    error.message || "Authentication failed.";
+
             }
-
-            const userId = data.session.user.id;
-
-            // GET ACCOUNT ROLE
-            const { data: profile, error: profileError } =
-                await supabaseClient
-                    .from("profiles")
-                    .select("role")
-                    .eq("id", userId)
-                    .single();
-
-            if (profileError || !profile) {
-                throw new Error("Unable to verify account permissions.");
-            }
-
-            // REDIRECT BASED ON ROLE
-            if (profile.role === "admin") {
-
-                window.location.replace("/admin_dashboard.html");
-
-            } else if (profile.role === "user") {
-
-                window.location.replace("/user_dashboard.html");
-
-            } else {
-
-                throw new Error("Invalid account role.");
-            }
-
-        } catch (error) {
-
-            console.error("Authentication callback error:", error);
-
-            await supabaseClient.auth.signOut();
-
-            status.textContent =
-                error.message || "Authentication failed.";
-
         }
-    }
 
-    handleAuthCallback();
-
+        handleAuthCallback();
     </script>
 
 </body>
