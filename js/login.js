@@ -121,7 +121,6 @@ if (passwordInput && togglePassword && eyeIcon) {
 }
 
 // EMAIL AND PASSWORD LOGIN
-
 if (loginForm) {
 
     loginForm.addEventListener("submit", async function (event) {

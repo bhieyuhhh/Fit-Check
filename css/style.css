@@ -13,8 +13,9 @@ input,textarea,select{font-family:Arial,sans-serif;font-size:15px} /* CHANGED: n
 .nav-btn:active{background:#dce9ff}
 .user{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
 .user-name{font-size:14px;font-weight:600;min-width:0}
-.avatar{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
+.avatar{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center;position:relative;overflow:hidden}
 .avatar svg{width:18px;height:18px}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 a.user-name{color:inherit;text-decoration:none}a.user-name:hover{text-decoration:underline}
 a.avatar{text-decoration:none;transition:opacity .15s}a.avatar:hover{opacity:.8}.chev{width:14px;height:14px}
 .menu{position:absolute;top:46px;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,27,51,.12);padding:4px;z-index:20;min-width:150px}

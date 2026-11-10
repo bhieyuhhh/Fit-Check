@@ -23,6 +23,7 @@
 .user-card-top{display:flex;align-items:center;gap:10px;min-height:32px}
 .user-avatar{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#edf3ff;color:#718096}
 .user-avatar svg{width:16px;height:16px}
+.user-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .user-avatar i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:#13a886}
 .user-heading{display:flex;align-items:center;gap:5px;min-width:0;font-size:14px;font-weight:700}
 .user-heading span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -61,6 +61,10 @@ body {
     margin-left: 12px;
 }
 
+.back-link:hover {
+    color: #168a80;
+}
+
 /* MAIN CONTENT */
 .main-content {
     width: 100%;

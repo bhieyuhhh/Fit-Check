@@ -32,46 +32,30 @@
   <h1>Manage Users</h1>
 
   <section class="ustats">
-    <div class="ustat"><span class="lab">ACTIVE USERS</span><b id="activeCount">4</b></div>
-    <div class="ustat"><span class="lab">TOTAL INGESTED SCANS</span><b id="scanTotal">67</b></div>
+    <div class="ustat"><span class="lab">ACTIVE USERS</span><b id="activeCount">—</b></div>
+    <div class="ustat"><span class="lab">TOTAL INGESTED SCANS</span><b id="scanTotal">—</b></div>
   </section>
 
   <section class="toolbar card">
     <label class="search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search users by name..." autocomplete="off" aria-label="Search users by name"></label>
     <div class="filter">
-      <button class="status-btn" id="statusBtn" aria-haspopup="listbox" aria-expanded="false"><span id="statusLabel">All Statuses (4)</span></button>
+      <button class="status-btn" id="statusBtn" aria-haspopup="listbox" aria-expanded="false"><span id="statusLabel">Loading statuses…</span></button>
       <ul class="status-menu" id="statusMenu" role="listbox" hidden></ul>
     </div>
   </section>
 
   <section class="utable card">
-    <div class="thead"><span>OPERATOR IDENTITY &amp; AUTH HANDLE</span><span class="h-mid">BATCH INFERENCES</span><span class="h-end">MANAGEMENT ACTIONS</span></div>
+    <div class="thead"><span>REGISTERED ACCOUNT</span><span class="h-mid">LAST SIGN-IN</span><span class="h-end">ACCOUNT STATUS</span></div>
     <div id="rows"></div>
     <div class="tfoot">
-      <span class="showing"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="showing">Showing 1 – 4 of 4 registered users</span></span>
+      <span class="showing"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="showing">Loading registered users…</span></span>
       <div class="pager" id="pager"></div>
     </div>
   </section>
 </main>
 
-<div class="modal" id="editModal" hidden>
-  <form class="modal-box" id="editForm" novalidate>
-    <h3>Edit Info</h3>
-    <label>Full name<input id="editName" required></label>
-    <label>Email<input id="editEmail" type="email" required></label>
-    <p class="err" id="editErr" hidden></p>
-    <div class="m-actions"><button type="button" class="m-btn" id="editCancel">Cancel</button><button type="submit" class="m-btn dark">Save changes</button></div>
-  </form>
-</div>
-<div class="modal" id="delModal" hidden>
-  <div class="modal-box">
-    <h3>Delete user?</h3>
-    <p class="m-text" id="delText"></p>
-    <div class="m-actions"><button class="m-btn" id="delCancel">Cancel</button><button class="m-btn danger" id="delOk">Delete</button></div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/common.js"></script>
 <script src="js/manage_users.js"></script>
 </body>

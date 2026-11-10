@@ -28,8 +28,11 @@
     </button>
     <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
     <div class="menu" id="menu" hidden>
-      <button>Profile</button><button>Log out</button>
-    </div>
+  <button type="button" onclick="window.location.href='user_profile.html'">
+    Profile
+  </button>
+  <button type="button">Log out</button>
+</div>
   </div>
 </header>
 
@@ -118,12 +121,12 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
-
 <script src="js/common.js"></script>
 <script src="js/logout.js"></script>
 <script src="js/upload.js"></script>
+</body>
+</html>
 </body>
 </html>
