@@ -75,7 +75,7 @@ body {
     padding: 118px 20px 60px;
 }
 
-/* PROGRESS BAR (Synced with forgot_pass layout) */
+/* PROGRESS BAR */
 .progress-bar {
     width: 100%;
     max-width: 615px;
@@ -206,7 +206,7 @@ body {
     border-radius: 50%;
 }
 
-/* Header Typography */
+/* Header */
 .card-title {
     font-size: 30px;
     font-weight: 700;
