@@ -92,6 +92,7 @@ const supabaseClient = window.supabaseClient;
         const recentScans = scans.filter(scan => Date.parse(scan.created_at) >= weekStart);
         const confidences = scans
             .map(scan => {
+                if (scan.confidence == null || scan.confidence === '') return null;
                 const value = Number(scan.confidence);
                 return Number.isFinite(value) && value >= 0 && value <= 100
                     ? value <= 1 ? value * 100 : value
@@ -106,10 +107,23 @@ const supabaseClient = window.supabaseClient;
             : Math.round(averageConfidence * 10) / 10;
         const latest = scans[0] || null;
         const imagePath = latest && latest.image_path;
-        const imageUrl = typeof imagePath === 'string' &&
-            (/^https?:\/\//i.test(imagePath) || imagePath.startsWith('data:'))
-            ? imagePath
-            : '';
+        let imageUrl = '';
+        if (typeof imagePath === 'string') {
+            if (/^https?:\/\//i.test(imagePath) || imagePath.startsWith('data:')) {
+                imageUrl = imagePath;
+            } else if (imagePath) {
+                const { data: imageData, error: imageError } = await supabaseClient
+                    .storage
+                    .from('scan-images')
+                    .createSignedUrl(imagePath, 3600);
+
+                if (imageError) {
+                    console.error('Could not load the latest scan image:', imageError);
+                } else {
+                    imageUrl = imageData.signedUrl;
+                }
+            }
+        }
 
         window.renderDashboard({
             scans: scans.length,

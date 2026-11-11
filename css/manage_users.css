@@ -18,7 +18,7 @@
 .status-menu li{padding:10px 12px;border-radius:6px;font-size:calc(14px * var(--tx));cursor:pointer;display:flex;justify-content:space-between;gap:16px}
 .status-menu li:hover{background:var(--blue)}
 .status-menu li[aria-selected="true"]{font-weight:700;background:var(--blue)}
-.utable{margin-top:20px;overflow:hidden;--cols:minmax(0,1fr) 190px 250px}
+.utable{margin-top:20px;overflow:hidden;--cols:minmax(0,1fr) 190px 150px}
 .thead,.urow{display:grid;grid-template-columns:var(--cols);align-items:center;gap:16px;padding:0 28px}
 .thead{background:var(--blue);padding-top:16px;padding-bottom:16px;font-size:calc(12px * var(--tx));font-weight:700;color:#475569;letter-spacing:.05em}
 .thead .h-mid{text-align:center}.thead .h-end{text-align:right}
@@ -35,6 +35,8 @@
 .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nm svg{width:15px;height:15px;color:#1d6fb8;flex:none}
 .em{font-size:calc(14px * var(--tx));color:#475569;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-status{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#e3efff;color:#1462a0;font-size:11px;font-weight:700}
+.account-status.inactive{background:#eef1f5;color:#64748b}
 .sc{text-align:center}
 .scans{display:inline-flex;align-items:center;gap:7px;background:#dbe8fb;color:#1e3a8a;font-size:calc(13px * var(--tx));font-weight:700;padding:7px 14px;border-radius:9px}
 .scans svg{width:14px;height:14px}
@@ -43,7 +45,7 @@
 .acts{display:flex;justify-content:flex-end;gap:8px}
 .ubtn{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px * var(--tx));font-weight:700;padding:9px 16px;border-radius:9px;background:#e3eaf7;color:#334155;transition:filter .12s}
 .ubtn:hover{filter:brightness(.95)}
-.ubtn.del{background:#fde6e6;color:#dc2626}.ubtn svg{width:14px;height:14px}
+.ubtn.del{background:#fde6e6;color:#dc2626}.ubtn svg{width:14px;height:14px}.ubtn:disabled{opacity:.6;cursor:wait}
 .empty{padding:40px 28px;text-align:center;color:#475569;font-size:calc(14px * var(--tx))}
 .tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);padding:16px 28px}
 .showing{display:flex;align-items:center;gap:8px;font-size:calc(14px * var(--tx));color:#475569}

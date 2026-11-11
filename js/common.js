@@ -7,6 +7,20 @@
 
 const $ = id => document.getElementById(id);
 
+window.getFitCheckSupabaseClient = function () {
+  if (window.supabaseClient) return Promise.resolve(window.supabaseClient);
+
+  if (!window.supabase) {
+    return Promise.reject(new Error('Supabase SDK did not load.'));
+  }
+
+  window.supabaseClient = window.supabase.createClient(
+    window.SUPABASE_URL || 'https://qzbzwqmwdtwubzxnmgyo.supabase.co',
+    window.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw'
+  );
+  return Promise.resolve(window.supabaseClient);
+};
+
 const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="#e9eaee"/><path d="M320 80l40-14 40 22 40-22 40 14 130 150-34 30-70-60v150H294V200l-70 60-34-30z" fill="#e1cdb0" stroke="#cdb892" stroke-width="3"/><path d="M400 88v270" stroke="#cdb892" stroke-width="2"/></svg>'
 );

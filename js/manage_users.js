@@ -1,8 +1,9 @@
 // Manage Users (admin)
 (() => {
   const PAGE_SIZE = 4;
-  const supabaseClient = window.fcSupabase;
+  const supabaseClient = window.supabaseClient;
   let users = [];
+  let currentUserId = null;
   let query = '', status = 'all', page = 1;
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -45,7 +46,10 @@
     const visible = list.slice(from, from + PAGE_SIZE);
 
     $('activeCount').textContent = count('active');
-    $('scanTotal').textContent = '—';
+    const scanCounts = users.map(user => user.scanCount);
+    $('scanTotal').textContent = scanCounts.every(Number.isFinite)
+      ? scanCounts.reduce((sum, value) => sum + value, 0)
+      : '—';
     $('statusLabel').textContent =
       ({ all: 'All Statuses', active: 'Active', inactive: 'Inactive' }[status]) +
       ' (' + count(status) + ')';
@@ -56,10 +60,10 @@
           <span class="av"><span class="pic">${user.avatar
             ? `<img src="${esc(user.avatar)}" alt="">`
             : ICON.person}</span><i class="dot ${user.status === 'active' ? '' : 'off'}"></i></span>
-          <div style="min-width:0"><div class="nm"><span>${esc(user.name)}</span></div><div class="em">${esc(user.email)}</div></div>
+          <div style="min-width:0"><div class="nm"><span>${esc(user.name)}</span></div><div class="em">${esc(user.email)}</div><span class="account-status ${user.status === 'active' ? '' : 'inactive'}">${user.status === 'active' ? 'Active' : 'Inactive'}</span></div>
         </div>
-        <div class="sc"><span class="scans">${user.lastSignIn ? esc(new Date(user.lastSignIn).toLocaleString()) : 'Never'}</span></div>
-        <span class="user-status ${user.status === 'active' ? '' : 'inactive'}">${user.status === 'active' ? 'Active' : 'Inactive'}</span>
+        <div class="sc"><span class="scans">${Number.isFinite(user.scanCount) ? `${user.scanCount} scans` : '—'}</span></div>
+        <div class="acts"><button class="ubtn del" type="button" data-delete-user="${esc(user.id)}">Delete</button></div>
       </div>`).join('') : '<div class="empty">No registered users match these filters.</div>';
 
     $('showing').textContent = list.length
@@ -102,6 +106,33 @@
     page = Number(button.dataset.p);
     render();
   });
+  $('rows').addEventListener('click', async event => {
+    const button = event.target.closest('[data-delete-user]');
+    if (!button) return;
+
+    const user = users.find(item => item.id === button.dataset.deleteUser);
+    if (!user || user.id === currentUserId) return;
+    if (!window.confirm(`Delete the account for ${user.name} (${user.email})? This cannot be undone.`)) return;
+
+    button.disabled = true;
+    try {
+      const { data, error } = await supabaseClient.functions.invoke('admin-users', {
+        body: { action: 'delete', userId: user.id }
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      if (data?.deleted !== true) {
+        throw new Error('The admin-users function did not confirm deletion. Add and deploy its delete action before trying again.');
+      }
+
+      users = users.filter(item => item.id !== user.id);
+      render();
+    } catch (error) {
+      console.error('Could not delete user account:', error);
+      window.alert(error.message || 'Could not delete this account. Please try again.');
+      button.disabled = false;
+    }
+  });
   document.addEventListener('click', event => {
     if (!event.target.closest('.filter')) {
       $('statusMenu').hidden = true;
@@ -117,6 +148,7 @@
       window.location.replace('login.html');
       return;
     }
+    currentUserId = sessionData.session.user.id;
 
     const { data, error } = await supabaseClient.functions.invoke('admin-users', {
       body: { action: 'list' }
@@ -125,7 +157,9 @@
     if (!data || !Array.isArray(data.users)) {
       throw new Error('The admin service returned an invalid user list.');
     }
-    users = data.users.map(user => {
+    users = data.users
+      .filter(user => user.id !== currentUserId)
+      .map(user => {
       const metadata = user.user_metadata || user.metadata || {};
       return {
         id: user.id,
@@ -141,6 +175,9 @@
           metadata.profile_image
         ),
         lastSignIn: user.lastSignIn || null,
+        scanCount: Number.isInteger(user.scanCount)
+          ? user.scanCount
+          : Number.isInteger(user.scan_count) ? user.scan_count : null,
         status: user.status === 'active' ? 'active' : 'inactive'
       };
     });
