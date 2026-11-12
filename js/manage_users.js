@@ -27,6 +27,19 @@
     (status === 'all' || user.status === status) &&
     (!query || `${user.name} ${user.email}`.toLowerCase().includes(query));
   const count = value => users.filter(user => value === 'all' || user.status === value).length;
+  const sortByScanCount = list => {
+    const direction = $('scanSort').value === 'asc' ? 1 : -1;
+    return list.sort((a, b) => {
+      const aCount = Number.isInteger(a.scanCount) ? a.scanCount : null;
+      const bCount = Number.isInteger(b.scanCount) ? b.scanCount : null;
+      if (aCount == null && bCount != null) return 1;
+      if (aCount != null && bCount == null) return -1;
+      if (aCount != null && bCount != null && aCount !== bCount) {
+        return (aCount - bCount) * direction;
+      }
+      return String(a.name).localeCompare(String(b.name));
+    });
+  };
 
   function showMessage(message) {
     $('rows').innerHTML = `<div class="empty">${esc(message)}</div>`;
@@ -39,7 +52,7 @@
   }
 
   function render() {
-    const list = users.filter(matches);
+    const list = sortByScanCount(users.filter(matches));
     const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     page = Math.min(page, pages);
     const from = (page - 1) * PAGE_SIZE;
@@ -63,7 +76,10 @@
           <div style="min-width:0"><div class="nm"><span>${esc(user.name)}</span></div><div class="em">${esc(user.email)}</div><span class="account-status ${user.status === 'active' ? '' : 'inactive'}">${user.status === 'active' ? 'Active' : 'Inactive'}</span></div>
         </div>
         <div class="sc"><span class="scans">${Number.isFinite(user.scanCount) ? `${user.scanCount} scans` : '—'}</span></div>
-        <div class="acts"><button class="ubtn del" type="button" data-delete-user="${esc(user.id)}">Delete</button></div>
+        <div class="acts">
+          <button class="ubtn details" type="button" data-user-details="${esc(user.id)}">Details</button>
+          <button class="ubtn del" type="button" data-delete-user="${esc(user.id)}">Delete</button>
+        </div>
       </div>`).join('') : '<div class="empty">No registered users match these filters.</div>';
 
     $('showing').textContent = list.length
@@ -82,6 +98,10 @@
 
   $('search').addEventListener('input', event => {
     query = event.target.value.trim().toLowerCase();
+    page = 1;
+    render();
+  });
+  $('scanSort').addEventListener('change', () => {
     page = 1;
     render();
   });
@@ -107,6 +127,21 @@
     render();
   });
   $('rows').addEventListener('click', async event => {
+    const detailsButton = event.target.closest('[data-user-details]');
+    if (detailsButton) {
+      const user = users.find(item => item.id === detailsButton.dataset.userDetails);
+      if (!user) return;
+      $('detailsName').textContent = user.name;
+      $('detailsEmail').textContent = user.email || 'Not provided';
+      $('detailsStatus').textContent = user.status === 'active' ? 'Active' : 'Inactive';
+      $('detailsLastSignIn').textContent = formatLastSignIn(user.lastSignIn);
+      $('detailsScanCount').textContent = Number.isFinite(user.scanCount)
+        ? String(user.scanCount)
+        : 'Unavailable';
+      $('userDetails').showModal();
+      return;
+    }
+
     const button = event.target.closest('[data-delete-user]');
     if (!button) return;
 
@@ -132,6 +167,11 @@
       window.alert(error.message || 'Could not delete this account. Please try again.');
       button.disabled = false;
     }
+  });
+  $('detailsClose').addEventListener('click', () => $('userDetails').close());
+  $('detailsDone').addEventListener('click', () => $('userDetails').close());
+  $('userDetails').addEventListener('click', event => {
+    if (event.target === $('userDetails')) $('userDetails').close();
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('.filter')) {
@@ -174,7 +214,7 @@
           metadata.photo_url ||
           metadata.profile_image
         ),
-        lastSignIn: user.lastSignIn || null,
+        lastSignIn: user.lastSignIn || user.last_sign_in_at || null,
         scanCount: Number.isInteger(user.scanCount)
           ? user.scanCount
           : Number.isInteger(user.scan_count) ? user.scan_count : null,
@@ -182,6 +222,12 @@
       };
     });
     render();
+  }
+
+  function formatLastSignIn(value) {
+    if (!value) return 'Never';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleString();
   }
 
   $('rows').addEventListener('error', event => {

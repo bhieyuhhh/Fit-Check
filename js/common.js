@@ -110,7 +110,12 @@ async function loadFitCheckModel() {
 
       const classes = await response.json();
 
-      if (!Array.isArray(classes) || classes.length !== 8) {
+      if (
+        !Array.isArray(classes) ||
+        classes.length !== 8 ||
+        classes.some(label => typeof label !== "string" || !label.trim()) ||
+        new Set(classes).size !== classes.length
+      ) {
         throw new Error("Invalid clothing class labels.");
       }
 
@@ -159,6 +164,18 @@ window.classifyImage = async function (src) {
     outputTensor = fitCheckModel.predict(inputTensor);
 
     const scores = await outputTensor.data();
+
+    if (
+      scores.length !== fitCheckClasses.length ||
+      Array.from(scores).some(score => !Number.isFinite(score) || score < 0 || score > 1)
+    ) {
+      throw new Error("The classification model returned invalid prediction scores.");
+    }
+
+    const scoreTotal = Array.from(scores).reduce((total, score) => total + score, 0);
+    if (Math.abs(scoreTotal - 1) > 0.01) {
+      throw new Error("The classification model returned invalid prediction probabilities.");
+    }
 
     const topPredictions = Array.from(scores)
       .map((confidence, index) => ({

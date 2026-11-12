@@ -12,13 +12,15 @@
 .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:calc(14px * var(--tx));color:var(--ink);padding:13px 0}
 .search:focus-within{box-shadow:0 0 0 2px #9db9e6}
 .filter{position:relative}
+.sort-control{display:flex;align-items:center;gap:8px;flex:none;color:#475569;font-size:12px;font-weight:700;white-space:nowrap}
+.sort-control select{padding:10px;border:1px solid #dbe3f1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-weight:600}
 .status-btn{background:#000;color:#fff;font-size:calc(14px * var(--tx));font-weight:700;padding:11px 20px;border-radius:10px;white-space:nowrap}
 .status-btn:hover{background:#252525}
 .status-menu{position:absolute;right:0;top:calc(100% + 8px);list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,27,51,.14);padding:4px;min-width:190px;z-index:30}
 .status-menu li{padding:10px 12px;border-radius:6px;font-size:calc(14px * var(--tx));cursor:pointer;display:flex;justify-content:space-between;gap:16px}
 .status-menu li:hover{background:var(--blue)}
 .status-menu li[aria-selected="true"]{font-weight:700;background:var(--blue)}
-.utable{margin-top:20px;overflow:hidden;--cols:minmax(0,1fr) 190px 150px}
+.utable{margin-top:20px;overflow:hidden;--cols:minmax(0,1fr) 190px 180px}
 .thead,.urow{display:grid;grid-template-columns:var(--cols);align-items:center;gap:16px;padding:0 28px}
 .thead{background:var(--blue);padding-top:16px;padding-bottom:16px;font-size:calc(12px * var(--tx));font-weight:700;color:#475569;letter-spacing:.05em}
 .thead .h-mid{text-align:center}.thead .h-end{text-align:right}
@@ -45,6 +47,7 @@
 .acts{display:flex;justify-content:flex-end;gap:8px}
 .ubtn{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px * var(--tx));font-weight:700;padding:9px 16px;border-radius:9px;background:#e3eaf7;color:#334155;transition:filter .12s}
 .ubtn:hover{filter:brightness(.95)}
+.ubtn.details{background:#e3eaf7;color:#334155}
 .ubtn.del{background:#fde6e6;color:#dc2626}.ubtn svg{width:14px;height:14px}.ubtn:disabled{opacity:.6;cursor:wait}
 .empty{padding:40px 28px;text-align:center;color:#475569;font-size:calc(14px * var(--tx))}
 .tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);padding:16px 28px}
@@ -66,9 +69,21 @@
 .m-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .m-btn{padding:13px 22px;border-radius:9px;font-size:14px;font-weight:600;background:var(--blue)}
 .m-btn.dark{background:#000;color:#fff}.m-btn.danger{background:#dc2626;color:#fff}
+.user-details{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;width:min(480px,calc(100% - 32px));max-width:none;padding:0;border:0;border-radius:14px;box-shadow:0 16px 48px rgba(15,27,51,.24);color:var(--ink)}
+.user-details::backdrop{background:rgba(15,27,51,.55)}
+.user-details-box{padding:26px}
+.user-details-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.user-details-heading h2{font-size:20px;font-weight:800}
+.user-details-heading p{margin-top:5px;color:#475569}
+.details-close{width:34px;height:34px;border-radius:8px;background:var(--blue);font-size:23px;line-height:1}
+.details-list{display:grid;gap:0;margin:20px 0}
+.details-list div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #eef2fa}
+.details-list dt{color:#64748b;font-size:14px}
+.details-list dd{text-align:right;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.details-actions{display:flex;justify-content:flex-end}
 @media(max-width:900px){.utable{--cols:minmax(0,1fr) 140px 220px}}
 @media(max-width:760px){
- .toolbar{flex-direction:column;align-items:stretch}.search{width:100%}.status-btn{width:100%}.status-menu{left:0;right:0}
+ .toolbar{flex-direction:column;align-items:stretch}.search{width:100%}.sort-control{justify-content:space-between}.status-btn{width:100%}.status-menu{left:0;right:0}
  .thead{display:none}
  .urow{grid-template-columns:1fr;gap:12px;padding:18px 20px;border-bottom:1px solid #eef2fa}
  .sc{text-align:left}.acts{justify-content:flex-start}

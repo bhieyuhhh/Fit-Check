@@ -66,7 +66,7 @@
             .insert({
                 user_id: user.id,
                 name: result.type,
-                gender: "Unclassified",
+                gender: result.gender || "Unclassified",
                 category: result.type,
                 confidence: Math.round(result.confidence),
                 file_name: originalName,
@@ -95,7 +95,7 @@
 
     async function processScan() {
         try {
-            // 1. Run the Python AI model
+            // 1. Run the browser-based TensorFlow.js model
             const result = await window.classifyImage(src);
 
             if (cancelled) return;
