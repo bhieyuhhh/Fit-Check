@@ -21,9 +21,14 @@
     const pagesEl = $("pages");
     const countEl = $("count");
     const deleteAllBtn = $("deleteAllBtn");
+
+    // Create the scan details pop-up
     const detailModal = document.createElement("div");
     detailModal.className = "scan-modal";
     detailModal.hidden = true;
+    detailModal.setAttribute("role", "dialog");
+    detailModal.setAttribute("aria-modal", "true");
+    detailModal.setAttribute("aria-labelledby", "scanModalTitle");
     document.body.appendChild(detailModal);
 
     function esc(value) {
@@ -43,13 +48,13 @@
     function fmt(iso) {
         const d = new Date(iso);
 
-        if (isNaN(d)) return "";
+        if (isNaN(d)) return "—";
 
         return d.toLocaleDateString("en-US", {
             month: "short",
             day: "numeric",
             year: "numeric"
-        }) + " • " + d.toLocaleTimeString("en-US", {
+        }) + ", " + d.toLocaleTimeString("en-US", {
             hour: "numeric",
             minute: "2-digit"
         });
@@ -106,16 +111,16 @@
                 }
 
                 return {
-                id: scan.id,
-                name: scan.name,
-                gender: scan.gender || "Unclassified",
-                category: scan.category || "Unclassified",
-                conf: scan.confidence ?? 0,
-                date: scan.created_at,
-                img: imageUrl,
-                imagePath: scan.image_path,
-                fileName: scan.file_name || "—"
-            };
+                    id: scan.id,
+                    name: scan.name || "Unnamed clothing",
+                    gender: scan.gender || "Unclassified",
+                    category: scan.category || "Unclassified",
+                    conf: scan.confidence ?? 0,
+                    date: scan.created_at,
+                    img: imageUrl,
+                    imagePath: scan.image_path,
+                    fileName: scan.file_name || "—"
+                };
             }));
 
             renderCounts();
@@ -155,6 +160,9 @@
 
     const ARROW =
         '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+
+    const TRASH =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>';
 
     function renderCounts() {
         $("cAll").textContent = all.length;
@@ -205,82 +213,88 @@
                             role="button"
                             tabindex="0"
                             data-details-id="${esc(x.id)}"
-                            aria-label="View scan details">
+                            aria-label="View scan details"
+                            title="View scan details">
                             ${ARROW}
                         </span>
 
                     </a>
-
-                    <button
-                        type="button"
-                        class="delete-scan-btn"
-                        data-delete-id="${esc(x.id)}"
-                        ${deleting ? "disabled" : ""}>
-                        Delete
-                    </button>
 
                 </div>
             `;
         }).join("");
     }
 
-    // Open scan details
-function openScanDetails(scan) {
-    detailModal.innerHTML = `
-        <div class="scan-modal-content">
-
-            <button type="button" class="modal-close"
-                aria-label="Close">&times;</button>
-
-            <h2>Scan Details</h2>
-
-            ${scan.img
-                ? `<img class="modal-scan-image"
-                        src="${esc(scan.img)}"
-                        alt="${esc(scan.name)}">`
-                : '<div class="modal-no-image">No image available</div>'}
-
-            <div class="modal-info">
-                <p><strong>Scan ID:</strong> #${pad(scan.id)}</p>
-                <p><strong>Clothing Name:</strong> ${esc(scan.name)}</p>
-                <p><strong>Gender:</strong> ${esc(scan.gender)}</p>
-                <p><strong>Category:</strong> ${esc(scan.category)}</p>
-                <p><strong>Confidence:</strong> ${esc(scan.conf)}%</p>
-                <p><strong>Date Scanned:</strong> ${esc(fmt(scan.date))}</p>
-                <p><strong>Filename:</strong> ${esc(scan.fileName)}</p>
+    // Display one information row in the pop-up
+    function detailRow(label, value) {
+        return `
+            <div class="modal-detail-row">
+                <span class="modal-detail-label">${esc(label)}</span>
+                <strong class="modal-detail-value">${esc(value)}</strong>
             </div>
+        `;
+    }
 
-            <button type="button"
-                class="modal-delete-btn"
-                data-delete-id="${esc(scan.id)}"
-                aria-label="Delete this scan"
-                title="Delete scan">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="19" height="19"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <path d="M3 6h18"/>
-                    <path d="M8 6V4h8v2"/>
-                    <path d="m19 6-1 14H6L5 6"/>
-                    <path d="M10 11v5"/>
-                    <path d="M14 11v5"/>
-                </svg>
-                Delete Scan
-            </button>
+    // Open scan details
+    function openScanDetails(scan) {
+        detailModal.innerHTML = `
+            <div class="scan-modal-content">
 
-        </div>
-    `;
+                <div class="modal-heading">
+                    <div>
+                        <h2 id="scanModalTitle">Scan Details</h2>
+                        <p class="modal-subtitle">${esc(scan.name)}</p>
+                    </div>
 
-    detailModal.hidden = false;
-}
+                    <button type="button"
+                        class="modal-close"
+                        aria-label="Close details"
+                        title="Close">
+                        &times;
+                    </button>
+                </div>
 
-function closeScanDetails() {
-    detailModal.hidden = true;
-}
+                <div class="modal-info">
+
+                    ${detailRow("Scan ID", "#" + pad(scan.id))}
+                    ${detailRow("Clothing name", scan.name)}
+                    ${detailRow("Gender", scan.gender)}
+                    ${detailRow("Category", scan.category)}
+                    ${detailRow("Confidence", scan.conf + "%")}
+                    ${detailRow("Filename", scan.fileName)}
+                    ${detailRow("Date scanned", fmt(scan.date))}
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                        class="modal-delete-btn"
+                        data-delete-id="${esc(scan.id)}"
+                        aria-label="Delete this scan"
+                        title="Delete scan"
+                        ${deleting ? "disabled" : ""}>
+                        ${TRASH}
+                    </button>
+
+                    <button type="button" class="modal-done-btn">
+                        Done
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        detailModal.hidden = false;
+
+        const closeButton = detailModal.querySelector(".modal-close");
+        if (closeButton) closeButton.focus();
+    }
+
+    function closeScanDetails() {
+        detailModal.hidden = true;
+    }
 
     // Pagination
     function renderPager(total, pages) {
@@ -357,12 +371,16 @@ function closeScanDetails() {
         if (!confirmed) return;
 
         deleting = true;
-        listEl.querySelectorAll(".delete-scan-btn").forEach(button => {
-            button.disabled = true;
-        });
+
+        const modalDeleteButton =
+            detailModal.querySelector(".modal-delete-btn");
+
+        if (modalDeleteButton) {
+            modalDeleteButton.disabled = true;
+        }
 
         try {
-            // Delete the database record belonging to this user
+            // Delete only this user's database record
             const { data, error } = await supabaseClient
                 .from("scans")
                 .delete()
@@ -373,7 +391,9 @@ function closeScanDetails() {
             if (error) throw error;
 
             if (!data || data.length === 0) {
-                throw new Error("The scan could not be deleted. Check your Supabase permissions.");
+                throw new Error(
+                    "The scan could not be deleted. Check your Supabase permissions."
+                );
             }
 
             // Remove the associated image from private Storage
@@ -385,12 +405,15 @@ function closeScanDetails() {
 
                 if (imageError) {
                     console.error("Image cleanup error:", imageError);
-                    alert("The history record was deleted, but its stored image could not be removed. Please check Storage permissions.");
+
+                    alert(
+                        "The history record was deleted, but its stored image could not be removed. Please check Storage permissions."
+                    );
                 }
             }
 
             all = all.filter(x => String(x.id) !== String(id));
-            
+
             closeScanDetails();
             renderCounts();
             render();
@@ -436,7 +459,9 @@ function closeScanDetails() {
             if (error) throw error;
 
             if (!data || data.length === 0) {
-                throw new Error("No records were deleted. Check your Supabase permissions.");
+                throw new Error(
+                    "No records were deleted. Check your Supabase permissions."
+                );
             }
 
             // Delete associated images from private Storage
@@ -461,13 +486,16 @@ function closeScanDetails() {
             all = [];
             state.page = 1;
 
+            closeScanDetails();
             renderCounts();
             render();
 
             deleteAllBtn.disabled = true;
 
             if (imageCleanupFailed) {
-                alert("Your history records were deleted, but some stored images could not be removed. Please check Storage permissions.");
+                alert(
+                    "Your history records were deleted, but some stored images could not be removed. Please check Storage permissions."
+                );
             } else {
                 alert("All your scan history has been deleted successfully.");
             }
@@ -551,13 +579,12 @@ function closeScanDetails() {
         }
     });
 
-    // Open details and handle individual deletion
-listEl.addEventListener("click", e => {
+    // Open details when the history arrow is clicked
+    listEl.addEventListener("click", e => {
+        const detailsButton = e.target.closest(".go");
 
-    // Open scan details
-    const detailsButton = e.target.closest(".go");
+        if (!detailsButton) return;
 
-    if (detailsButton) {
         e.preventDefault();
         e.stopPropagation();
 
@@ -565,56 +592,56 @@ listEl.addEventListener("click", e => {
             x => String(x.id) === String(detailsButton.dataset.detailsId)
         );
 
-        if (scan) openScanDetails(scan);
-        return;
-    }
+        if (scan) {
+            openScanDetails(scan);
+        }
+    });
 
-    // Individual delete button
-    const button = e.target.closest(".delete-scan-btn");
+    // Keyboard support for the history arrow
+    listEl.addEventListener("keydown", e => {
+        if (
+            (e.key === "Enter" || e.key === " ") &&
+            e.target.classList.contains("go")
+        ) {
+            e.preventDefault();
 
-    if (!button) return;
+            const scan = all.find(
+                x => String(x.id) === String(e.target.dataset.detailsId)
+            );
 
-    e.preventDefault();
-    e.stopPropagation();
+            if (scan) {
+                openScanDetails(scan);
+            }
+        }
+    });
 
-    deleteScan(button.dataset.deleteId);
-});
+    // Pop-up buttons
+    detailModal.addEventListener("click", e => {
+        if (
+            e.target === detailModal ||
+            e.target.closest(".modal-close") ||
+            e.target.closest(".modal-done-btn")
+        ) {
+            closeScanDetails();
+            return;
+        }
 
-// Keyboard support for the arrow
-listEl.addEventListener("keydown", e => {
-    if (
-        (e.key === "Enter" || e.key === " ") &&
-        e.target.classList.contains("go")
-    ) {
-        e.preventDefault();
+        // Delete from inside the details pop-up
+        const deleteButton = e.target.closest(".modal-delete-btn");
 
-        const scan = all.find(
-            x => String(x.id) === String(e.target.dataset.detailsId)
-        );
+        if (deleteButton && !deleteButton.disabled) {
+            deleteScan(deleteButton.dataset.deleteId);
+        }
+    });
 
-        if (scan) openScanDetails(scan);
-    }
-});
+    // Close pop-up with Escape key
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !detailModal.hidden) {
+            closeScanDetails();
+        }
+    });
 
-// Close details pop-up
-detailModal.addEventListener("click", e => {
-    if (
-        e.target === detailModal ||
-        e.target.closest(".modal-close")
-    ) {
-        closeScanDetails();
-        return;
-    }
-
-    // Delete scan from inside the pop-up
-    const deleteButton = e.target.closest(".modal-delete-btn");
-
-    if (deleteButton) {
-        deleteScan(deleteButton.dataset.deleteId);
-    }
-});
-
-    // Delete all button
+    // Delete All button
     deleteAllBtn.addEventListener("click", deleteAllScans);
 
     // Hide broken thumbnails

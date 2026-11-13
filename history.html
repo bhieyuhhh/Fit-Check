@@ -2,288 +2,446 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="images/logo.png">
-<title>Fit Check – History</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/history.css">
-<link rel="stylesheet" href="css/logout.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<style>
-.history-title-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-}
+    <link rel="icon" type="image/png" href="images/logo.png">
 
-.delete-all-btn,
-.delete-scan-btn {
-    border: none;
-    border-radius: 8px;
-    background: #dc3545;
-    color: white;
-    padding: 9px 15px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
+    <title>Fit Check – History</title>
 
-.delete-all-btn:hover,
-.delete-scan-btn:hover {
-    background: #b02a37;
-}
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+    <link rel="stylesheet" href="css/logout.css">
 
-.delete-all-btn:disabled,
-.delete-scan-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
+    <style>
+        /* History heading */
+        .history-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
 
-.history-entry {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    margin-bottom: 12px;
-}
+        /* Delete All button */
+        .delete-all-btn {
+            border: none;
+            border-radius: 8px;
+            background: #dc3545;
+            color: white;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
 
-.history-entry > .item {
-    flex: 1;
-    min-width: 0;
-}
+        .delete-all-btn:hover {
+            background: #b02a37;
+        }
 
-.delete-scan-btn {
-    flex-shrink: 0;
-}
+        .delete-all-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-@media (max-width: 480px) {
-    .history-entry {
-        flex-wrap: wrap;
-    }
+        /* History item layout */
+        .history-entry {
+            width: 100%;
+            margin-bottom: 12px;
+        }
 
-    .history-entry > .item {
-        width: 100%;
-    }
+        .history-entry > .item {
+            width: 100%;
+        }
 
-    .delete-scan-btn {
-        margin-left: auto;
-    }
+        /* Scan details pop-up background */
+        .scan-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
 
-    /* Scan details pop-up */
-.scan-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(15, 23, 42, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
+        .scan-modal[hidden] {
+            display: none;
+        }
 
-.scan-modal[hidden] {
-    display: none;
-}
+        /* Pop-up box */
+        .scan-modal-content {
+            position: relative;
+            background: #ffffff;
+            color: #14213d;
+            width: 100%;
+            max-width: 470px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 26px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: modalAppear 0.2s ease;
+        }
 
-.scan-modal-content {
-    position: relative;
-    background: white;
-    width: 100%;
-    max-width: 480px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 28px;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-}
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
 
-.scan-modal-content h2 {
-    margin: 0 0 20px;
-    font-size: 24px;
-}
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-.modal-close {
-    position: absolute;
-    top: 15px;
-    right: 18px;
-    border: none;
-    background: #f1f5f9;
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    font-size: 23px;
-    cursor: pointer;
-}
+        /* Pop-up heading */
+        .modal-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
 
-.modal-scan-image {
-    display: block;
-    width: 150px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 0 auto 22px;
-}
+        .modal-heading h2 {
+            margin: 0;
+            color: #14213d;
+            font-size: 22px;
+            font-weight: 750;
+        }
 
-.modal-no-image {
-    text-align: center;
-    padding: 30px;
-    background: #f1f5f9;
-    border-radius: 12px;
-    margin-bottom: 20px;
-}
+        .modal-subtitle {
+            margin: 8px 0 0;
+            color: #64748b;
+            font-size: 14px;
+        }
 
-.modal-info {
-    background: #f8fafc;
-    padding: 16px;
-    border-radius: 12px;
-}
+        /* Close X button */
+        .modal-close {
+            flex-shrink: 0;
+            border: none;
+            background: #eaf0ff;
+            color: #14213d;
+            border-radius: 9px;
+            width: 35px;
+            height: 35px;
+            font-size: 23px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
 
-.modal-info p {
-    margin: 10px 0;
-    font-size: 14px;
-    color: #334155;
-    overflow-wrap: anywhere;
-}
+        .modal-close:hover {
+            background: #dce6ff;
+        }
 
-.modal-delete-btn {
-    margin-top: 20px;
-    width: 100%;
-    height: 44px;
-    border: none;
-    border-radius: 10px;
-    background: #e83243;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    cursor: pointer;
-    font-weight: 600;
-}
+        /* Information rows */
+        .modal-info {
+            width: 100%;
+        }
 
-.modal-delete-btn:hover {
-    background: #c92132;
-}
-}
-</style>
+        .modal-detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .modal-detail-label {
+            color: #64748b;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .modal-detail-value {
+            color: #14213d;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* Bottom buttons */
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* Trash icon button */
+        .modal-delete-btn {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            background: #fce8e8;
+            color: #dc3545;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .modal-delete-btn:hover {
+            background: #f8d3d5;
+            transform: scale(1.05);
+        }
+
+        .modal-delete-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Done button */
+        .modal-done-btn {
+            min-width: 78px;
+            height: 44px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 9px;
+            background: #111111;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-done-btn:hover {
+            background: #333333;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 480px) {
+            .history-title-row {
+                gap: 8px;
+            }
+
+            .scan-modal {
+                padding: 14px;
+            }
+
+            .scan-modal-content {
+                padding: 22px 18px;
+                max-height: 88vh;
+            }
+
+            .modal-heading h2 {
+                font-size: 20px;
+            }
+
+            .modal-detail-row {
+                gap: 10px;
+            }
+
+            .modal-detail-label {
+                font-size: 13px;
+            }
+
+            .modal-detail-value {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header class="topbar">
-    <a class="brand" href="user_dashboard.html">
-        <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
-        <span>Fit Check</span>
-    </a>
+    <header class="topbar">
 
-    <nav class="nav" aria-label="Main">
-        <a class="nav-btn" href="user_dashboard.html">Home</a>
-        <a class="nav-btn" href="upload.html">Upload</a>
-        <a class="nav-btn active" href="history.html" aria-current="page">History</a>
-    </nav>
+        <a class="brand" href="user_dashboard.html">
+            <img id="logo"
+                 src="images/logo.png"
+                 alt="Fit Check logo"
+                 width="40"
+                 height="40">
 
-    <div class="user">
-        <span id="userName" class="user-name"></span>
+            <span>Fit Check</span>
+        </a>
 
-        <button class="avatar" id="avatarBtn" aria-label="Account menu">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                stroke="#fff" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="8" r="3.2"/>
-                <path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/>
+        <nav class="nav" aria-label="Main">
+            <a class="nav-btn" href="user_dashboard.html">Home</a>
+            <a class="nav-btn" href="upload.html">Upload</a>
+            <a class="nav-btn active"
+               href="history.html"
+               aria-current="page">History</a>
+        </nav>
+
+        <div class="user">
+
+            <span id="userName" class="user-name"></span>
+
+            <button class="avatar"
+                    id="avatarBtn"
+                    aria-label="Account menu">
+
+                <svg viewBox="0 0 24 24"
+                     width="16"
+                     height="16"
+                     fill="none"
+                     stroke="#fff"
+                     stroke-width="2"
+                     stroke-linecap="round">
+
+                    <circle cx="12" cy="8" r="3.2"/>
+                    <path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/>
+
+                </svg>
+            </button>
+
+            <svg class="chev"
+                 viewBox="0 0 24 24"
+                 width="12"
+                 height="12"
+                 fill="none"
+                 stroke="#334155"
+                 stroke-width="2.5"
+                 stroke-linecap="round">
+
+                <path d="m6 9 6 6 6-6"/>
             </svg>
-        </button>
 
-        <svg class="chev" viewBox="0 0 24 24" width="12" height="12"
-            fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round">
-            <path d="m6 9 6 6 6-6"/>
-        </svg>
-
-        <div class="menu" id="menu" hidden>
-            <button type="button" onclick="window.location.href='user_profile.html'">
-                Profile
-            </button>
-            <button type="button">Log out</button>
-        </div>
-    </div>
-</header>
-
-<main class="page">
-
-    <section class="card hist-head">
-
-        <div class="history-title-row">
-            <h1 class="h1-tight">History</h1>
-
-            <button type="button" id="deleteAllBtn" class="delete-all-btn">
-                Delete All
-            </button>
-        </div>
-
-        <div class="filter-row">
-
-            <div class="chips" id="chips" role="tablist" aria-label="Filter by gender">
-
-                <button class="chip active" role="tab" aria-selected="true" data-filter="all">
-                    All (<span id="cAll">0</span>)
+            <div class="menu" id="menu" hidden>
+                <button type="button"
+                        onclick="window.location.href='user_profile.html'">
+                    Profile
                 </button>
 
-                <button class="chip" role="tab" aria-selected="false" data-filter="Female">
-                    Female (<span id="cFemale">0</span>)
+                <button type="button">
+                    Log out
                 </button>
+            </div>
 
-                <button class="chip" role="tab" aria-selected="false" data-filter="Male">
-                    Male (<span id="cMale">0</span>)
+        </div>
+    </header>
+
+    <main class="page">
+
+        <section class="card hist-head">
+
+            <div class="history-title-row">
+
+                <h1 class="h1-tight">History</h1>
+
+                <button type="button"
+                        id="deleteAllBtn"
+                        class="delete-all-btn">
+                    Delete All
                 </button>
 
             </div>
 
-            <div class="date-wrap">
+            <div class="filter-row">
 
-                <button class="date-btn" id="dateBtn"
-                    aria-label="Filter by date" aria-expanded="false">
+                <div class="chips"
+                     id="chips"
+                     role="tablist"
+                     aria-label="Filter by gender">
 
-                    <svg viewBox="0 0 24 24" width="16" height="16"
-                        fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="5" width="16" height="16" rx="2"/>
-                        <path d="M8 3v4M16 3v4M4 10h16"/>
-                    </svg>
-
-                </button>
-
-                <div class="date-pop" id="datePop" hidden>
-                    <label for="dateInput">Show scans on</label>
-                    <input type="date" id="dateInput">
-                    <button class="clear" id="dateClear" type="button">
-                        Clear date
+                    <button class="chip active"
+                            role="tab"
+                            aria-selected="true"
+                            data-filter="all">
+                        All (<span id="cAll">0</span>)
                     </button>
+
+                    <button class="chip"
+                            role="tab"
+                            aria-selected="false"
+                            data-filter="Female">
+                        Female (<span id="cFemale">0</span>)
+                    </button>
+
+                    <button class="chip"
+                            role="tab"
+                            aria-selected="false"
+                            data-filter="Male">
+                        Male (<span id="cMale">0</span>)
+                    </button>
+
+                </div>
+
+                <div class="date-wrap">
+
+                    <button class="date-btn"
+                            id="dateBtn"
+                            aria-label="Filter by date"
+                            aria-expanded="false">
+
+                        <svg viewBox="0 0 24 24"
+                             width="16"
+                             height="16"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <rect x="4" y="5" width="16" height="16" rx="2"/>
+                            <path d="M8 3v4M16 3v4M4 10h16"/>
+
+                        </svg>
+
+                    </button>
+
+                    <div class="date-pop" id="datePop" hidden>
+
+                        <label for="dateInput">Show scans on</label>
+
+                        <input type="date" id="dateInput">
+
+                        <button class="clear"
+                                id="dateClear"
+                                type="button">
+                            Clear date
+                        </button>
+
+                    </div>
+
                 </div>
 
             </div>
-        </div>
 
-    </section>
+        </section>
 
-    <section id="list" class="list" aria-live="polite"></section>
+        <section id="list"
+                 class="list"
+                 aria-live="polite">
+        </section>
 
-    <footer class="card pager">
-        <span class="count" id="count"></span>
-        <nav class="pages" id="pages" aria-label="Pagination"></nav>
-    </footer>
+        <footer class="card pager">
 
-</main>
+            <span class="count" id="count"></span>
 
-<div class="toast" id="toast" role="status"></div>
+            <nav class="pages"
+                 id="pages"
+                 aria-label="Pagination">
+            </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
-<script src="js/common.js"></script>
-<script src="js/logout.js"></script>
-<script src="js/history.js"></script>
+        </footer>
+
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/history.js"></script>
 
 </body>
 </html>
