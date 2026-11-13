@@ -234,13 +234,6 @@ window.setUserName = name => {
   });
 };
 
-<<<<<<< Updated upstream
-// Google profile avatar
-=======
-
-/* ---------- SHARED USER AVATAR ---------- */
-
->>>>>>> Stashed changes
 window.setUserAvatar = url => {
   const avatar = $('avatarBtn');
   if (!avatar) return;
@@ -291,7 +284,7 @@ window.setUserAvatar = url => {
   image.src = safeUrl;
 };
 
-<<<<<<< Updated upstream
+
 // Load signed-in user's Google avatar
 if (
   $('avatarBtn') &&
@@ -318,13 +311,6 @@ if (
     });
 }
 
-
-// ==========================================
-// ACCOUNT MENU
-// ==========================================
-
-=======
-/* ---------- LOAD USER AVATAR ---------- */
 
 window.loadFitCheckAvatar = async () => {
   try {
@@ -415,7 +401,6 @@ window.getFitCheckSupabaseClient()
       .catch(error => console.error('Could not load the signed-in user profile:', error));
   }
 // Account menu (only on pages that have one; the admin avatar is a plain link to the admin profile)
->>>>>>> Stashed changes
 if ($('menu') && $('avatarBtn')) {
   $('avatarBtn').addEventListener('click', e => {
     e.stopPropagation();
