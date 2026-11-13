@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,70 +9,281 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/history.css">
 <link rel="stylesheet" href="css/logout.css">
+
+<style>
+.history-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.delete-all-btn,
+.delete-scan-btn {
+    border: none;
+    border-radius: 8px;
+    background: #dc3545;
+    color: white;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.delete-all-btn:hover,
+.delete-scan-btn:hover {
+    background: #b02a37;
+}
+
+.delete-all-btn:disabled,
+.delete-scan-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.history-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.history-entry > .item {
+    flex: 1;
+    min-width: 0;
+}
+
+.delete-scan-btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .history-entry {
+        flex-wrap: wrap;
+    }
+
+    .history-entry > .item {
+        width: 100%;
+    }
+
+    .delete-scan-btn {
+        margin-left: auto;
+    }
+
+    /* Scan details pop-up */
+.scan-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.scan-modal[hidden] {
+    display: none;
+}
+
+.scan-modal-content {
+    position: relative;
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.scan-modal-content h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.modal-scan-image {
+    display: block;
+    width: 150px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 22px;
+}
+
+.modal-no-image {
+    text-align: center;
+    padding: 30px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.modal-info {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.modal-info p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.modal-delete-btn {
+    margin-top: 20px;
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: #e83243;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.modal-delete-btn:hover {
+    background: #c92132;
+}
+}
+</style>
 </head>
+
 <body>
+
 <header class="topbar">
-  <a class="brand" href="user_dashboard.html">
-    <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
-    <span>Fit Check</span>
-  </a>
-  <nav class="nav" aria-label="Main">
-    <a class="nav-btn" href="user_dashboard.html">Home</a>
-    <a class="nav-btn" href="upload.html">Upload</a>
-    <a class="nav-btn active" href="history.html" aria-current="page">History</a>
-  </nav>
-  <div class="user">
-    <span id="userName" class="user-name"></span>
-    <button class="avatar" id="avatarBtn" aria-label="Account menu">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg>
-    </button>
-    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-    <div class="menu" id="menu" hidden>
-  <button type="button" onclick="window.location.href='user_profile.html'">
-    Profile
-  </button>
-  <button type="button">Log out</button>
-</div>
-  </div>
+    <a class="brand" href="user_dashboard.html">
+        <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
+        <span>Fit Check</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+        <a class="nav-btn" href="user_dashboard.html">Home</a>
+        <a class="nav-btn" href="upload.html">Upload</a>
+        <a class="nav-btn active" href="history.html" aria-current="page">History</a>
+    </nav>
+
+    <div class="user">
+        <span id="userName" class="user-name"></span>
+
+        <button class="avatar" id="avatarBtn" aria-label="Account menu">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                stroke="#fff" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="8" r="3.2"/>
+                <path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/>
+            </svg>
+        </button>
+
+        <svg class="chev" viewBox="0 0 24 24" width="12" height="12"
+            fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+        <div class="menu" id="menu" hidden>
+            <button type="button" onclick="window.location.href='user_profile.html'">
+                Profile
+            </button>
+            <button type="button">Log out</button>
+        </div>
+    </div>
 </header>
 
 <main class="page">
-  <section class="card hist-head">
-    <h1 class="h1-tight">History</h1>
-    <div class="filter-row">
-      <div class="chips" id="chips" role="tablist" aria-label="Filter by gender">
-        <button class="chip active" role="tab" aria-selected="true" data-filter="all">All (<span id="cAll">0</span>)</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="Female">Female (<span id="cFemale">0</span>)</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="Male">Male (<span id="cMale">0</span>)</button>
-      </div>
-      <div class="date-wrap">
-        <button class="date-btn" id="dateBtn" aria-label="Filter by date" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
-        </button>
-        <div class="date-pop" id="datePop" hidden>
-          <label for="dateInput">Show scans on</label>
-          <input type="date" id="dateInput">
-          <button class="clear" id="dateClear" type="button">Clear date</button>
+
+    <section class="card hist-head">
+
+        <div class="history-title-row">
+            <h1 class="h1-tight">History</h1>
+
+            <button type="button" id="deleteAllBtn" class="delete-all-btn">
+                Delete All
+            </button>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="list" class="list" aria-live="polite"></section>
+        <div class="filter-row">
 
-  <footer class="card pager">
-    <span class="count" id="count"></span>
-    <nav class="pages" id="pages" aria-label="Pagination"></nav>
-  </footer>
+            <div class="chips" id="chips" role="tablist" aria-label="Filter by gender">
+
+                <button class="chip active" role="tab" aria-selected="true" data-filter="all">
+                    All (<span id="cAll">0</span>)
+                </button>
+
+                <button class="chip" role="tab" aria-selected="false" data-filter="Female">
+                    Female (<span id="cFemale">0</span>)
+                </button>
+
+                <button class="chip" role="tab" aria-selected="false" data-filter="Male">
+                    Male (<span id="cMale">0</span>)
+                </button>
+
+            </div>
+
+            <div class="date-wrap">
+
+                <button class="date-btn" id="dateBtn"
+                    aria-label="Filter by date" aria-expanded="false">
+
+                    <svg viewBox="0 0 24 24" width="16" height="16"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="5" width="16" height="16" rx="2"/>
+                        <path d="M8 3v4M16 3v4M4 10h16"/>
+                    </svg>
+
+                </button>
+
+                <div class="date-pop" id="datePop" hidden>
+                    <label for="dateInput">Show scans on</label>
+                    <input type="date" id="dateInput">
+                    <button class="clear" id="dateClear" type="button">
+                        Clear date
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="list" class="list" aria-live="polite"></section>
+
+    <footer class="card pager">
+        <span class="count" id="count"></span>
+        <nav class="pages" id="pages" aria-label="Pagination"></nav>
+    </footer>
+
 </main>
 
 <div class="toast" id="toast" role="status"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/common.js"></script>
 <script src="js/logout.js"></script>
 <script src="js/history.js"></script>
-</body>
-</html>
+
 </body>
 </html>
