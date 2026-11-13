@@ -356,7 +356,12 @@
 
                     showProfilePicture(event.target.result);
 
-                    toast('Profile picture updated');
+                  // Update the small header avatar too
+                  if (window.setUserAvatar) {
+                  window.setUserAvatar(event.target.result);
+                  }
+
+toast('Profile picture updated');
                 } catch (error) {
                     console.error("Picture storage error:", error);
 

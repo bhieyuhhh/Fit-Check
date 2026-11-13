@@ -98,6 +98,11 @@
             // 1. Run the browser-based TensorFlow.js model
             const result = await window.classifyImage(src);
 
+            console.log("FULL AI RESULT:", result);
+            console.log("CLOTHING TYPE:", result.type);
+            console.log("CLOTHING GENDER:", result.gender);
+            console.log("CONFIDENCE:", result.confidence);
+
             if (cancelled) return;
 
             // 2. Save the AI result locally

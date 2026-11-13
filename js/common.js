@@ -234,7 +234,13 @@ window.setUserName = name => {
   });
 };
 
+<<<<<<< Updated upstream
 // Google profile avatar
+=======
+
+/* ---------- SHARED USER AVATAR ---------- */
+
+>>>>>>> Stashed changes
 window.setUserAvatar = url => {
   const avatar = $('avatarBtn');
   if (!avatar) return;
@@ -243,6 +249,7 @@ window.setUserAvatar = url => {
   const previousImage = avatar.querySelector('img');
 
   if (previousImage) previousImage.remove();
+
   if (icon) icon.hidden = false;
 
   if (!url) return;
@@ -272,6 +279,7 @@ window.setUserAvatar = url => {
 
   image.onerror = () => {
     const isCurrentImage = avatar.contains(image);
+
     image.remove();
 
     if (isCurrentImage && icon) {
@@ -283,6 +291,7 @@ window.setUserAvatar = url => {
   image.src = safeUrl;
 };
 
+<<<<<<< Updated upstream
 // Load signed-in user's Google avatar
 if (
   $('avatarBtn') &&
@@ -314,6 +323,99 @@ if (
 // ACCOUNT MENU
 // ==========================================
 
+=======
+/* ---------- LOAD USER AVATAR ---------- */
+
+window.loadFitCheckAvatar = async () => {
+  try {
+    const client = await window.getFitCheckSupabaseClient();
+
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+      window.setUserAvatar('');
+      return;
+    }
+
+    const user = data.user;
+
+    const pictureKey = 'fitcheck_profile_picture_' + user.id;
+
+    const savedPicture = localStorage.getItem(pictureKey);
+
+    const metadata = user.user_metadata || {};
+
+    const googlePicture =
+      metadata.avatar_url ||
+      metadata.picture ||
+      metadata.photo_url ||
+      metadata.profile_image ||
+      '';
+
+    window.setUserAvatar(savedPicture || googlePicture);
+
+  } catch (error) {
+    console.error('Could not load user avatar:', error);
+  }
+};
+
+/* ---------- AUTHENTICATION CHANGES ---------- */
+
+window.getFitCheckSupabaseClient()
+  .then(client => {
+
+    client.auth.onAuthStateChange((_event, session) => {
+
+      if (!session || !session.user) {
+        window.setUserAvatar('');
+        return;
+      }
+
+      const user = session.user;
+
+      const pictureKey =
+        'fitcheck_profile_picture_' + user.id;
+
+      const savedPicture = localStorage.getItem(pictureKey);
+
+      const metadata = user.user_metadata || {};
+
+      const googlePicture =
+        metadata.avatar_url ||
+        metadata.picture ||
+        metadata.photo_url ||
+        metadata.profile_image ||
+        '';
+
+      window.setUserAvatar(savedPicture || googlePicture);
+
+    });
+
+    window.loadFitCheckAvatar();
+
+  })
+  .catch(error => {
+    console.error('Could not load the signed-in user profile:', error);
+  });
+
+
+  if ($('avatarBtn')) {
+    window.getFitCheckSupabaseClient()
+      .then(client => {
+        client.auth.onAuthStateChange((_event, session) => {
+          const metadata = session?.user?.user_metadata || {};
+          window.setUserAvatar(
+            metadata.avatar_url ||
+            metadata.picture ||
+            metadata.photo_url ||
+            metadata.profile_image
+          );
+        });
+      })
+      .catch(error => console.error('Could not load the signed-in user profile:', error));
+  }
+// Account menu (only on pages that have one; the admin avatar is a plain link to the admin profile)
+>>>>>>> Stashed changes
 if ($('menu') && $('avatarBtn')) {
   $('avatarBtn').addEventListener('click', e => {
     e.stopPropagation();
