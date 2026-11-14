@@ -1,3 +1,4 @@
+
 (function () {
     'use strict';
 
@@ -7,21 +8,7 @@
 
     /* ---------- SUPABASE CONNECTION ---------- */
 
-    var SUPABASE_URL = "https://qzbzwqmwdtwubzxnmgyo.supabase.co";
-
-    var SUPABASE_PUBLISHABLE_KEY =
-        "sb_publishable_q4URHrdgijmrDR600IoBOQ_lH87NhRw";
-
-    if (!window.supabase) {
-        console.error("Supabase library was not loaded.");
-        return;
-    }
-
-    var supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
-
+    var supabaseClient = null;
     var currentUser = null;
 
     /* ---------- TOAST MESSAGE ---------- */
@@ -41,24 +28,106 @@
         }, 2200);
     }
 
+    /* ---------- LOAD PROFILE PICTURE ---------- */
+
+    function loadProfilePicture(user) {
+        var avatar = $('profileAvatar');
+        var defaultIcon = $('defaultProfileIcon');
+
+        if (!avatar || !defaultIcon || !user) return;
+
+        var metadata = user.user_metadata || {};
+        var picture = '';
+
+        try {
+            var savedPicture = localStorage.getItem(
+                'fitcheck_profile_picture_' + user.id
+            );
+
+            if (savedPicture && savedPicture.startsWith('data:image/')) {
+                picture = savedPicture;
+            }
+
+            if (!picture) {
+                var providerPicture =
+                    metadata.avatar_url ||
+                    metadata.picture ||
+                    metadata.photo_url ||
+                    metadata.profile_image ||
+                    '';
+
+                if (providerPicture) {
+                    var url = new URL(providerPicture);
+
+                    if (url.protocol === 'https:') {
+                        picture = url.href;
+                    }
+                }
+            }
+
+        } catch (error) {
+            console.error('Could not load profile picture:', error);
+        }
+
+        if (!picture) {
+            avatar.style.display = 'none';
+            defaultIcon.style.display = '';
+            return;
+        }
+
+        avatar.onload = function () {
+            avatar.style.display = 'block';
+            defaultIcon.style.display = 'none';
+        };
+
+        avatar.onerror = function () {
+            avatar.style.display = 'none';
+            defaultIcon.style.display = '';
+        };
+
+        avatar.style.display = 'none';
+        defaultIcon.style.display = '';
+        avatar.src = picture;
+    }
+
     /* ---------- LOAD LOGGED-IN USER ---------- */
 
     async function loadUser() {
-        var { data, error } = await supabaseClient.auth.getUser();
+        try {
+            if (!window.getFitCheckSupabaseClient) {
+                throw new Error('Shared Supabase client is unavailable.');
+            }
 
-        if (error || !data.user) {
-            window.location.href = "login.html";
+            supabaseClient = await window.getFitCheckSupabaseClient();
+
+            var { data, error } = await supabaseClient.auth.getUser();
+
+            if (error || !data.user) {
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            currentUser = data.user;
+
+            var metadata = currentUser.user_metadata || {};
+
+            var fullName =
+                metadata.full_name ||
+                metadata.name ||
+                currentUser.email ||
+                'User';
+
+            $('heroName').textContent = fullName;
+
+            loadProfilePicture(currentUser);
+
+            return true;
+
+        } catch (error) {
+            console.error('Could not load user:', error);
+            toast('Unable to load your account. Please try again.');
             return false;
         }
-
-        currentUser = data.user;
-
-        var fullName =
-            currentUser.user_metadata.full_name || "User";
-
-        $('heroName').textContent = fullName;
-
-        return true;
     }
 
     /* ---------- SHOW / HIDE PASSWORD ---------- */
