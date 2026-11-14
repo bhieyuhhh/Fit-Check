@@ -59,7 +59,7 @@
         }
     }
 
-    /* ---------- PROFILE PICTURE ---------- */
+        /* ---------- PROFILE PICTURE ---------- */
 
     var profilePicture = $('profilePicture');
     var defaultProfileIcon = $('defaultProfileIcon');
@@ -119,23 +119,44 @@
         profilePicture.src = src;
     }
 
-    function loadProfilePicture() {
-        if (!user) return;
+    async function loadProfilePicture() {
+        if (!user || !supabaseClient) return;
 
-        var pictureKey = getPictureKey();
-        var savedPicture = null;
+        var metadata = user.user_metadata || {};
+        var picture = '';
 
-        try {
-            savedPicture = localStorage.getItem(pictureKey);
-        } catch (error) {
-            console.error('Unable to read saved profile picture:', error);
+        // First, try loading the picture from Supabase Storage.
+        if (metadata.profile_picture_path) {
+            var result = await supabaseClient.storage
+                .from('profile-pictures')
+                .createSignedUrl(metadata.profile_picture_path, 3600);
+
+            if (!result.error && result.data) {
+                picture = result.data.signedUrl;
+            } else {
+                console.error(
+                    'Unable to load profile picture from Storage:',
+                    result.error
+                );
+            }
         }
 
-        var picture = savedPicture || getGooglePicture();
+        // Fall back to the old browser-saved picture if necessary.
+        if (!picture) {
+            try {
+                picture = localStorage.getItem(getPictureKey()) || '';
+            } catch (error) {
+                console.error('Unable to read saved profile picture:', error);
+            }
+        }
+
+        // Last fallback: Google profile picture.
+        if (!picture) {
+            picture = getGooglePicture();
+        }
 
         showProfilePicture(picture);
 
-        // Use the same picture for the header avatar.
         if (window.setUserAvatar) {
             window.setUserAvatar(picture);
         }
@@ -195,7 +216,7 @@
         });
     }
 
-    if (changePictureBtn && profilePictureInput) {
+        if (changePictureBtn && profilePictureInput) {
 
         changePictureBtn.addEventListener('click', function () {
             profilePictureInput.click();
@@ -227,27 +248,73 @@
             changePictureBtn.disabled = true;
 
             try {
+                // Resize and compress the selected picture.
                 var pictureData = await prepareProfilePicture(file);
-                var pictureKey = getPictureKey();
 
-                // Save the picture for this specific account.
-                localStorage.setItem(pictureKey, pictureData);
+                // Convert the compressed picture into a file Blob.
+                var pictureBlob = await fetch(pictureData).then(function (response) {
+                    return response.blob();
+                });
 
-                // Update the large profile picture.
-                showProfilePicture(pictureData);
+                // Save the picture under this user's own folder.
+                var picturePath = user.id + '/profile.jpg';
 
-                // Update the small header picture immediately.
+                var uploadResult = await supabaseClient.storage
+                    .from('profile-pictures')
+                    .upload(picturePath, pictureBlob, {
+                        contentType: 'image/jpeg',
+                        upsert: true
+                    });
+
+                if (uploadResult.error) {
+                    throw uploadResult.error;
+                }
+
+                // Save the Storage path in the user's Supabase metadata.
+                var updateResult = await supabaseClient.auth.updateUser({
+                    data: {
+                        profile_picture_path: picturePath
+                    }
+                });
+
+                if (updateResult.error) {
+                    throw updateResult.error;
+                }
+
+                user = updateResult.data.user;
+
+                // Generate a temporary URL to display the private picture.
+                var signedResult = await supabaseClient.storage
+                    .from('profile-pictures')
+                    .createSignedUrl(picturePath, 3600);
+
+                if (signedResult.error) {
+                    throw signedResult.error;
+                }
+
+                var signedUrl = signedResult.data.signedUrl;
+
+                // Display the newly uploaded picture.
+                showProfilePicture(signedUrl);
+
                 if (window.setUserAvatar) {
-                    window.setUserAvatar(pictureData);
+                    window.setUserAvatar(signedUrl);
+                }
+
+                // Keep a local fallback for this browser.
+                try {
+                    localStorage.setItem(getPictureKey(), pictureData);
+                } catch (error) {
+                    console.warn('Unable to save local picture fallback:', error);
                 }
 
                 showToast('Profile picture updated successfully.');
 
             } catch (error) {
-                console.error('Profile picture error:', error);
+                console.error('Profile picture upload error:', error);
 
                 showToast(
-                    'Unable to save picture. Please try another image.'
+                    'Unable to upload picture. Please try again.'
                 );
 
             } finally {
