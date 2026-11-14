@@ -142,7 +142,7 @@
         return all.filter(x => {
             const matchesGender =
                 state.filter === "all" ||
-                x.gender === state.filter;
+                x.gender.trim().toLowerCase() === state.filter.toLowerCase();
 
             const matchesDate =
                 !state.date || sameDay(x.date, state.date);
@@ -164,14 +164,18 @@
     const TRASH =
         '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>';
 
+    // Update gender filter counts
     function renderCounts() {
         $("cAll").textContent = all.length;
 
         $("cFemale").textContent =
-            all.filter(x => x.gender === "Female").length;
+            all.filter(x => x.gender.trim().toLowerCase() === "female").length;
 
         $("cMale").textContent =
-            all.filter(x => x.gender === "Male").length;
+            all.filter(x => x.gender.trim().toLowerCase() === "male").length;
+
+        $("cUnisex").textContent =
+            all.filter(x => x.gender.trim().toLowerCase() === "unisex").length;
     }
 
     // Display history records
