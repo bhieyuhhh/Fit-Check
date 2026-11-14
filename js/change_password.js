@@ -30,7 +30,7 @@
 
     /* ---------- LOAD PROFILE PICTURE ---------- */
 
-    function loadProfilePicture(user) {
+    async function loadProfilePicture(user) {
         var avatar = $('profileAvatar');
         var defaultIcon = $('defaultProfileIcon');
 
@@ -39,23 +39,69 @@
         var metadata = user.user_metadata || {};
         var picture = '';
 
-        try {
-            var savedPicture = localStorage.getItem(
-                'fitcheck_profile_picture_' + user.id
-            );
+        // STEP 1: LOAD UPLOADED PICTURE FROM SUPABASE STORAGE
+        var picturePath = metadata.profile_picture_path;
 
-            if (savedPicture && savedPicture.startsWith('data:image/')) {
-                picture = savedPicture;
+        if (
+            typeof picturePath === 'string' &&
+            picturePath.startsWith(user.id + '/')
+        ) {
+            try {
+                var { data, error } = await supabaseClient
+                    .storage
+                    .from('profile-pictures')
+                    .createSignedUrl(picturePath, 3600);
+
+                if (!error && data && data.signedUrl) {
+                    picture = data.signedUrl;
+                } else if (error) {
+                    console.warn(
+                        'Could not load Supabase profile picture:',
+                        error.message
+                    );
+                }
+
+            } catch (error) {
+                console.error(
+                    'Error generating profile picture URL:',
+                    error
+                );
             }
+        }
 
-            if (!picture) {
-                var providerPicture =
-                    metadata.avatar_url ||
-                    metadata.picture ||
-                    metadata.photo_url ||
-                    metadata.profile_image ||
-                    '';
+        // STEP 2: USE OLDER LOCALSTORAGE PICTURE AS FALLBACK
+        if (!picture) {
+            try {
+                var savedPicture = localStorage.getItem(
+                    'fitcheck_profile_picture_' + user.id
+                );
 
+                if (
+                    savedPicture &&
+                    savedPicture.startsWith('data:image/')
+                ) {
+                    picture = savedPicture;
+                }
+
+            } catch (error) {
+                console.error(
+                    'Could not load saved profile picture:',
+                    error
+                );
+            }
+        }
+
+        // STEP 3: USE GOOGLE / PROVIDER PICTURE AS FALLBACK
+        if (!picture) {
+            var providerPicture =
+                metadata.avatar_url ||
+                metadata.picture ||
+                metadata.photo_url ||
+                metadata.profile_image ||
+                metadata.profile_picture ||
+                '';
+
+            try {
                 if (providerPicture) {
                     var url = new URL(providerPicture);
 
@@ -63,12 +109,15 @@
                         picture = url.href;
                     }
                 }
+            } catch (error) {
+                console.error(
+                    'Invalid provider profile picture URL:',
+                    error
+                );
             }
-
-        } catch (error) {
-            console.error('Could not load profile picture:', error);
         }
 
+        // STEP 4: DISPLAY THE PICTURE
         if (!picture) {
             avatar.style.display = 'none';
             defaultIcon.style.display = '';
@@ -119,7 +168,8 @@
 
             $('heroName').textContent = fullName;
 
-            loadProfilePicture(currentUser);
+            // Wait for the latest profile picture to load.
+            await loadProfilePicture(currentUser);
 
             return true;
 

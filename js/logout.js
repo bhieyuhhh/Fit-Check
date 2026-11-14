@@ -84,7 +84,7 @@
       btn.disabled = false;
       label.textContent = 'Log Out';
 
-      if (window.toast) toast('Could not log out. Try again.');
+      if (window.toast) window.toast('Could not log out. Try again.');
       return;
     }
 
@@ -96,7 +96,7 @@
       btn.disabled = false;
       label.textContent = 'Log Out';
 
-      if (window.toast) toast('Could not log out. Try again.');
+      if (window.toast) window.toast('Could not log out. Try again.');
       return;
     }
 
@@ -117,11 +117,11 @@
 
     try {
       const client = await window.getFitCheckSupabaseClient();
-      const { data, error } = await client.auth.getSession();
+      const { data, error } = await client.auth.getUser();
 
       if (error) throw error;
 
-      authUser = data.session?.user || null;
+      authUser = data.user || null;
 
     } catch (error) {
       console.error('Could not load the active session profile:', error);
@@ -143,30 +143,80 @@
 
     const email = o.email ?? cu.email ?? authUser?.email ?? '';
 
-    // Load the user's saved custom picture first
+    // ==========================================
+    // LOAD PROFILE PICTURE FROM SUPABASE
+    // ==========================================
+
     let avatar = '';
 
-    try {
-      if (authUser) {
+    // First: load the uploaded picture from private Supabase Storage.
+    if (authUser) {
+      const picturePath = metadata.profile_picture_path;
+
+      if (
+        typeof picturePath === 'string' &&
+        picturePath.startsWith(authUser.id + '/')
+      ) {
+        try {
+          const client = await window.getFitCheckSupabaseClient();
+
+          const { data: signedData, error: signedError } =
+            await client.storage
+              .from('profile-pictures')
+              .createSignedUrl(picturePath, 3600);
+
+          if (
+            !signedError &&
+            signedData &&
+            signedData.signedUrl
+          ) {
+            avatar = signedData.signedUrl;
+          } else if (signedError) {
+            console.warn(
+              'Could not load the Supabase profile picture:',
+              signedError.message
+            );
+          }
+
+        } catch (error) {
+          console.error(
+            'Error generating profile picture URL:',
+            error
+          );
+        }
+      }
+    }
+
+    // Second: use the older browser-local picture as a fallback.
+    if (!avatar && authUser) {
+      try {
         const savedPicture = localStorage.getItem(
           'fitcheck_profile_picture_' + authUser.id
         );
 
-        if (savedPicture && savedPicture.startsWith('data:image/')) {
+        if (
+          savedPicture &&
+          savedPicture.startsWith('data:image/')
+        ) {
           avatar = savedPicture;
         }
+
+      } catch (error) {
+        console.error(
+          'Could not load saved profile picture:',
+          error
+        );
       }
-    } catch (error) {
-      console.error('Could not load saved profile picture:', error);
     }
 
-    // Use the original provider picture only if no custom picture exists
+    // Third: use the original Google/provider picture.
     if (!avatar) {
       avatar = safeAvatarUrl(
         metadata.avatar_url ||
         metadata.picture ||
         metadata.photo_url ||
-        metadata.profile_image
+        metadata.profile_image ||
+        metadata.profile_picture
       );
     }
 
@@ -207,14 +257,18 @@
     root.querySelector('.lo-out').onclick = doLogout;
 
     root.querySelectorAll('.lo-avatar-img').forEach(image => {
+
       image.addEventListener('load', () => {
         image.previousElementSibling.hidden = true;
         image.hidden = false;
       }, { once: true });
 
-      image.addEventListener('error', () => image.remove(), { once: true });
+      image.addEventListener('error', () => {
+        image.remove();
+      }, { once: true });
 
       image.hidden = true;
+
     });
 
     root.hidden = false;
@@ -223,4 +277,5 @@
 
     root.querySelector('.lo-cancel').focus();
   };
+
 })();

@@ -1,3 +1,4 @@
+
 "use strict";
 
 // ==========================================
@@ -498,64 +499,100 @@ window.setUserAvatar = url => {
 // LOAD CURRENT USER AVATAR
 // ==========================================
 
+// Supabase Storage is the primary source of uploaded profile pictures.
+// localStorage is only a fallback for older pictures saved by this browser.
+
 window.loadFitCheckAvatar = async () => {
 
   try {
 
-    const client =
-      await window.getFitCheckSupabaseClient();
+    const client = await window.getFitCheckSupabaseClient();
 
-    const { data, error } =
-      await client.auth.getUser();
+    const { data, error } = await client.auth.getUser();
 
-    if (error || !data.user) {
-
-      window.setUserAvatar("");
-
-      return;
-
+    if (error) {
+      throw error;
     }
 
     const user = data.user;
 
-    const pictureKey =
-      "fitcheck_profile_picture_" + user.id;
-
-    let savedPicture = null;
-
-    try {
-
-      savedPicture = localStorage.getItem(pictureKey);
-
-    } catch (storageError) {
-
-      console.error(
-        "Unable to read saved profile picture:",
-        storageError
-      );
-
+    if (!user) {
+      window.setUserAvatar("");
+      return;
     }
 
     const metadata = user.user_metadata || {};
 
-    const googlePicture =
-      metadata.avatar_url ||
-      metadata.picture ||
-      metadata.photo_url ||
-      metadata.profile_image ||
-      metadata.profile_picture ||
-      "";
+    let profilePicture = "";
 
-    window.setUserAvatar(
-      savedPicture || googlePicture
-    );
+    // Load the uploaded picture from the private Supabase Storage bucket.
+    const picturePath = metadata.profile_picture_path;
+
+    if (
+      typeof picturePath === "string" &&
+      picturePath.startsWith(user.id + "/")
+    ) {
+
+      const { data: signedData, error: signedError } =
+        await client.storage
+          .from("profile-pictures")
+          .createSignedUrl(picturePath, 3600);
+
+      if (!signedError && signedData && signedData.signedUrl) {
+
+        profilePicture = signedData.signedUrl;
+
+      } else if (signedError) {
+
+        console.warn(
+          "Could not create a signed profile picture URL:",
+          signedError.message
+        );
+
+      }
+
+    }
+
+    // Older browser-local picture is only used if Storage has no picture.
+    if (!profilePicture) {
+
+      try {
+
+        profilePicture = localStorage.getItem(
+          "fitcheck_profile_picture_" + user.id
+        ) || "";
+
+      } catch (storageError) {
+
+        console.error(
+          "Unable to read the saved fallback profile picture:",
+          storageError
+        );
+
+      }
+
+    }
+
+    // Use the Google/provider picture if no uploaded picture is available.
+    if (!profilePicture) {
+
+      profilePicture =
+        metadata.avatar_url ||
+        metadata.picture ||
+        metadata.photo_url ||
+        metadata.profile_image ||
+        metadata.profile_picture ||
+        "";
+
+    }
+
+    window.setUserAvatar(profilePicture);
 
   } catch (error) {
 
-    console.error(
-      "Could not load user avatar:",
-      error
-    );
+    console.error("Could not load user avatar:", error);
+
+    window.setUserAvatar("");
 
   }
 
@@ -569,54 +606,16 @@ window.loadFitCheckAvatar = async () => {
 window.getFitCheckSupabaseClient()
   .then(client => {
 
-    // Use one authentication listener.
-    client.auth.onAuthStateChange(
-      (_event, session) => {
+    // Keep the auth callback lightweight.
+    client.auth.onAuthStateChange(() => {
 
-        if (!session || !session.user) {
+      window.setUserAvatar("");
 
-          window.setUserAvatar("");
+      setTimeout(() => {
+        window.loadFitCheckAvatar();
+      }, 0);
 
-          return;
-
-        }
-
-        const user = session.user;
-
-        const pictureKey =
-          "fitcheck_profile_picture_" + user.id;
-
-        let savedPicture = null;
-
-        try {
-
-          savedPicture = localStorage.getItem(pictureKey);
-
-        } catch (error) {
-
-          console.error(
-            "Unable to read saved profile picture:",
-            error
-          );
-
-        }
-
-        const metadata = user.user_metadata || {};
-
-        const googlePicture =
-          metadata.avatar_url ||
-          metadata.picture ||
-          metadata.photo_url ||
-          metadata.profile_image ||
-          metadata.profile_picture ||
-          "";
-
-        window.setUserAvatar(
-          savedPicture || googlePicture
-        );
-
-      }
-    );
+    });
 
     // Load the current picture when the page opens.
     window.loadFitCheckAvatar();
