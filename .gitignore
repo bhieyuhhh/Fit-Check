@@ -153,11 +153,14 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-fitcheck/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+training-output/
+training-data/
 
 # Spyder project settings
 .spyderproject
