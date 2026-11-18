@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Python environments
+venv/
+FITCHECK-AI/venv/
+FITCHECK-AI/tfjs-convert-py311/
+FITCHECK-AI/tfjs-convert-venv/
+
+# Datasets and temporary images
+FITCHECK-AI/dataset/
+FITCHECK-AI/test_images/
+
+# Duplicate TensorFlow exports
+FITCHECK-AI/models/fitcheck_browser_savedmodel/
+FITCHECK-AI/models/fitcheck_tfjs_export/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local environment files
+.env
+.env.*

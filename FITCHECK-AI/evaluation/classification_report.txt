@@ -1,0 +1,14 @@
+              precision    recall  f1-score   support
+
+       Dress       0.68      0.89      0.77        47
+      Jacket       0.56      0.89      0.68        28
+       Pants       0.98      0.96      0.97       189
+       Shirt       0.92      0.93      0.93       322
+      Shorts       0.85      0.88      0.86        58
+       Skirt       0.53      0.69      0.60        13
+     T-shirt       0.96      0.88      0.92       706
+         Top       0.68      0.74      0.71       176
+
+    accuracy                           0.89      1539
+   macro avg       0.77      0.86      0.81      1539
+weighted avg       0.90      0.89      0.89      1539
