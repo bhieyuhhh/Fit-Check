@@ -66,7 +66,7 @@
             .insert({
                 user_id: user.id,
                 name: result.type,
-                gender: result.gender || "Unclassified",
+                gender: result.gender,
                 category: result.type,
                 confidence: Math.round(result.confidence),
                 file_name: originalName,
@@ -97,6 +97,12 @@
         try {
             // 1. Run the browser-based TensorFlow.js model
             const result = await window.classifyImage(src);
+
+            if (!["Female", "Male", "Unisex"].includes(result.gender)) {
+                throw new Error(
+                    "The audience model did not return Female, Male, or Unisex."
+                );
+            }
 
             console.log("FULL AI RESULT:", result);
             console.log("CLOTHING TYPE:", result.type);

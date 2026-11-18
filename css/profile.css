@@ -254,15 +254,45 @@ body { background: var(--p-bg); }
   text-align: left;
   font: inherit;
 }
-.row > div { flex: 1; min-width: 0; }
-.row small { display: block; font-size: 9px; font-weight: 600; color: var(--p-text); }
-.row b { display: block; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
-.row b.light { font-size: 12px; font-weight: 400; }
-.row .end { display: flex; align-items: center; gap: var(--p-1); color: var(--p-text); }
-.row .end b { font-size: 11px; }
-.row .end.ok { color: var(--p-green); }
-.row.pref { cursor: pointer; }
-.row.pref:hover { background: var(--p-tint2); }
+.row > div { 
+  flex: 1; 
+  min-width: 0; 
+}
+.row small { 
+  display: block; 
+  font-size: 9px; 
+  font-weight: 600; 
+  color: var(--p-text); 
+}
+.row b { 
+  display: block; 
+  font-size: 15px; 
+  font-weight: 700; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+}
+.row b.light { 
+  font-size: 12px; 
+  font-weight: 400; 
+}
+.row .end { 
+  display: flex; 
+  align-items: center; 
+  gap: var(--p-1); 
+  color: var(--p-text); 
+}
+.row .end b { 
+  font-size: 11px; 
+}
+.row .end.ok { 
+  color: var(--p-green); 
+}
+.row.pref { 
+  cursor: pointer; 
+}
+.row.pref:hover { 
+  background: var(--p-tint2); 
+}
 .ico {
   flex: 0 0 32px;
   width: 32px;

@@ -144,12 +144,19 @@ const toast = msg => {
 let fitCheckModel = null;
 let fitCheckClasses = null;
 let fitCheckModelPromise = null;
+let fitCheckAudienceModel = null;
+let fitCheckAudiences = null;
 
 
 // Load model and clothing labels once
 async function loadFitCheckModel() {
 
-  if (fitCheckModel && fitCheckClasses) {
+  if (
+    fitCheckModel &&
+    fitCheckClasses &&
+    fitCheckAudienceModel &&
+    fitCheckAudiences
+  ) {
     return;
   }
 
@@ -167,13 +174,24 @@ async function loadFitCheckModel() {
 
       console.log("Loading FIT CHECK AI model...");
 
-      const [model, response] = await Promise.all([
+      const [
+        model,
+        response,
+        audienceModel,
+        audienceResponse
+      ] = await Promise.all([
 
         tf.loadGraphModel(
           "./models/fitcheck_tfjs/model.json"
         ),
 
-        fetch("./models/clothing_classes.json")
+        fetch("./models/clothing_classes.json"),
+
+        tf.loadLayersModel(
+          "./models/audience_tfjs/model.json"
+        ),
+
+        fetch("./models/audience_tfjs/audience_classes.json")
 
       ]);
 
@@ -181,7 +199,12 @@ async function loadFitCheckModel() {
         throw new Error("Unable to load clothing labels.");
       }
 
+      if (!audienceResponse.ok) {
+        throw new Error("Unable to load clothing audience labels.");
+      }
+
       const classes = await response.json();
+      const audiences = await audienceResponse.json();
 
       if (
         !Array.isArray(classes) ||
@@ -198,8 +221,24 @@ async function loadFitCheckModel() {
 
       }
 
+      if (
+        !Array.isArray(audiences) ||
+        audiences.length !== 3 ||
+        audiences.some(
+          label =>
+            !["female", "male", "unisex"].includes(label)
+        ) ||
+        new Set(audiences).size !== audiences.length
+      ) {
+
+        throw new Error("Invalid clothing audience labels.");
+
+      }
+
       fitCheckModel = model;
       fitCheckClasses = classes;
+      fitCheckAudienceModel = audienceModel;
+      fitCheckAudiences = audiences;
 
       console.log("FIT CHECK AI model loaded!");
 
@@ -233,6 +272,7 @@ window.classifyImage = async function (src) {
 
   let inputTensor = null;
   let outputTensor = null;
+  let audienceOutputTensor = null;
 
   try {
 
@@ -264,6 +304,7 @@ window.classifyImage = async function (src) {
     });
 
     outputTensor = fitCheckModel.predict(inputTensor);
+    audienceOutputTensor = fitCheckAudienceModel.predict(inputTensor);
 
     const scores = await outputTensor.data();
 
@@ -309,16 +350,62 @@ window.classifyImage = async function (src) {
 
     const bestPrediction = topPredictions[0];
 
+    const audienceScores = await audienceOutputTensor.data();
+
+    if (
+      audienceScores.length !== fitCheckAudiences.length ||
+      Array.from(audienceScores).some(
+        score =>
+          !Number.isFinite(score) ||
+          score < 0 ||
+          score > 1
+      )
+    ) {
+
+      throw new Error(
+        "The audience model returned invalid prediction scores."
+      );
+
+    }
+
+    const audienceScoreTotal = Array.from(audienceScores).reduce(
+      (total, score) => total + score,
+      0
+    );
+
+    if (Math.abs(audienceScoreTotal - 1) > 0.01) {
+
+      throw new Error(
+        "The audience model returned invalid prediction probabilities."
+      );
+
+    }
+
+    const audiencePredictions = Array.from(audienceScores)
+      .map((confidence, index) => ({
+        category: fitCheckAudiences[index],
+        confidence: confidence * 100
+      }))
+      .sort((a, b) => b.confidence - a.confidence);
+
+    const bestAudiencePrediction = audiencePredictions[0];
+
     console.log(
       "FIT CHECK Prediction:",
       topPredictions
+    );
+    console.log(
+      "FIT CHECK Audience Prediction:",
+      audiencePredictions
     );
 
     return {
 
       type: bestPrediction.category,
 
-      gender: "Unclassified",
+      gender:
+        bestAudiencePrediction.category[0].toUpperCase() +
+        bestAudiencePrediction.category.slice(1),
 
       confidence: bestPrediction.confidence,
 
@@ -343,6 +430,10 @@ window.classifyImage = async function (src) {
 
     if (outputTensor) {
       outputTensor.dispose();
+    }
+
+    if (audienceOutputTensor) {
+      audienceOutputTensor.dispose();
     }
 
   }
