@@ -258,15 +258,29 @@
                     </button>
                 </div>
 
-                <div class="modal-info">
+                <div class="modal-body">
 
-                    ${detailRow("Scan ID", "#" + pad(scan.id))}
-                    ${detailRow("Clothing name", scan.name)}
-                    ${detailRow("Gender", scan.gender)}
-                    ${detailRow("Category", scan.category)}
-                    ${detailRow("Confidence", scan.conf + "%")}
-                    ${detailRow("Filename", scan.fileName)}
-                    ${detailRow("Date scanned", fmt(scan.date))}
+                    <div class="modal-image">
+                        ${scan.img
+                            ? `<img src="${esc(scan.img)}"
+                                   alt="${esc(scan.name)}">`
+                            : `<div class="modal-image-placeholder">
+                                   Image unavailable
+                               </div>`
+                        }
+                    </div>
+
+                    <div class="modal-info">
+
+                        ${detailRow("Scan ID", "#" + pad(scan.id))}
+                        ${detailRow("Clothing name", scan.name)}
+                        ${detailRow("Gender", scan.gender)}
+                        ${detailRow("Category", scan.category)}
+                        ${detailRow("Confidence", scan.conf + "%")}
+                        ${detailRow("Filename", scan.fileName)}
+                        ${detailRow("Date scanned", fmt(scan.date))}
+
+                    </div>
 
                 </div>
 

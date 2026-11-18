@@ -77,7 +77,7 @@
             background: #ffffff;
             color: #14213d;
             width: 100%;
-            max-width: 470px;
+            max-width: 760px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 26px 25px;
@@ -142,9 +142,45 @@
             background: #dce6ff;
         }
 
+        /* Image and information layout */
+        .modal-body {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Scanned clothing image */
+        .modal-image {
+            width: 100%;
+            height: 280px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #edf0f5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-image-placeholder {
+            color: #94a3b8;
+            font-size: 13px;
+            text-align: center;
+            padding: 12px;
+        }
+
         /* Information rows */
         .modal-info {
             width: 100%;
+            min-width: 0;
         }
 
         .modal-detail-row {
@@ -225,6 +261,17 @@
         }
 
         /* Mobile layout */
+        @media (max-width: 600px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .modal-image {
+                height: 200px;
+            }
+        }
+
         @media (max-width: 480px) {
             .history-title-row {
                 gap: 8px;
@@ -235,6 +282,7 @@
             }
 
             .scan-modal-content {
+                max-width: 470px;
                 padding: 22px 18px;
                 max-height: 88vh;
             }
