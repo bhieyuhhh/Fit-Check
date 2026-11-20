@@ -16,6 +16,7 @@
 
   function toast(msg) {
     var t = $('toast');
+
     t.textContent = msg;
     t.classList.add('show');
 
@@ -77,7 +78,8 @@
         throw new Error('Supabase client helper is unavailable.');
       }
 
-      var supabaseClient = await window.getFitCheckSupabaseClient();
+      var supabaseClient =
+        await window.getFitCheckSupabaseClient();
 
       var result = await supabaseClient.auth.getUser();
 
@@ -94,7 +96,6 @@
       var picturePath = metadata.profile_picture_path;
       var avatarUrl = null;
 
-      // Load the profile picture from the private Supabase bucket.
       if (
         picturePath &&
         picturePath.indexOf(user.id + '/') === 0
@@ -108,20 +109,79 @@
         }
       }
 
-      // Fallback to a Google/provider avatar if available.
       if (!avatarUrl) {
-        avatarUrl = metadata.avatar_url || metadata.picture || null;
+        avatarUrl =
+          metadata.avatar_url ||
+          metadata.picture ||
+          null;
       }
 
       showAvatar(avatarUrl);
 
     } catch (error) {
-      console.error('Unable to load admin profile picture:', error);
+      console.error(
+        'Unable to load admin profile picture:',
+        error
+      );
+
       showAvatar(null);
     }
   }
 
   loadAdminAvatar();
+
+  /* ---------- Load gender scan counts ---------- */
+
+  async function loadGenderCounts() {
+    var femaleElement = $('femaleScanCount');
+    var maleElement = $('maleScanCount');
+    var unisexElement = $('unisexScanCount');
+
+    try {
+      var supabaseClient =
+        await window.getFitCheckSupabaseClient();
+
+      var result = await supabaseClient.functions.invoke(
+        'admin-users',
+        {
+          body: {
+            action: 'gender_counts'
+          }
+        }
+      );
+
+      if (result.error) {
+        throw result.error;
+      }
+
+      var counts = result.data && result.data.genderCounts;
+
+      if (!counts) {
+        throw new Error('Gender counts were not returned.');
+      }
+
+      femaleElement.textContent =
+        Number(counts.female) || 0;
+
+      maleElement.textContent =
+        Number(counts.male) || 0;
+
+      unisexElement.textContent =
+        Number(counts.unisex) || 0;
+
+    } catch (error) {
+      console.error(
+        'Unable to load gender scan counts:',
+        error
+      );
+
+      femaleElement.textContent = '—';
+      maleElement.textContent = '—';
+      unisexElement.textContent = '—';
+    }
+  }
+
+  loadGenderCounts();
 
   /* ---------- Classifier taxonomy ---------- */
 
@@ -141,7 +201,9 @@
 
       c.setAttribute('aria-pressed', on);
 
-      if (on) n++;
+      if (on) {
+        n++;
+      }
     });
 
     $('taxCount').textContent = n + ' ENABLED';
@@ -178,7 +240,9 @@
   var dlg = $('nameDlg');
 
   dlg.addEventListener('click', function (e) {
-    if (e.target === dlg) dlg.close();
+    if (e.target === dlg) {
+      dlg.close();
+    }
   });
 
   dlg.querySelectorAll('[data-close]').forEach(function (b) {
@@ -204,6 +268,7 @@
     if (v.length < 2) {
       $('nameErr').textContent =
         'Please enter a name (at least 2 characters).';
+
       return;
     }
 

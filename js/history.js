@@ -1,4 +1,3 @@
-
 "use strict";
 
 (function () {
@@ -192,8 +191,9 @@
             return `
                 <div class="history-entry">
 
-                    <a class="item"
-                       href="result.html?id=${encodeURIComponent(x.id)}">
+                    <!-- Changed from <a> to <div>.
+                         Clicking the card or image will no longer navigate. -->
+                    <div class="item">
 
                         <div class="thumb">
                             ${x.img
@@ -222,7 +222,7 @@
                             ${ARROW}
                         </span>
 
-                    </a>
+                    </div>
 
                 </div>
             `;

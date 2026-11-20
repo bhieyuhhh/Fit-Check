@@ -27,10 +27,28 @@
   #heroAvatar {
     overflow: hidden;
   }
+
+  /* Gender scan counts */
+  .tax-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    margin-left: 3px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
 </style>
 </head>
 
 <body class="admin-page">
+
 <header class="topbar">
   <a class="brand" href="admin_dashboard.html">
     <img id="logo" src="images/logo.png" alt="Fit Check logo" width="40" height="40">
@@ -150,17 +168,25 @@
     </div>
 
     <div class="tax-chips" id="taxChips">
+
       <button type="button" class="tchip" data-key="girl" aria-pressed="true">
-        <i></i>Female
+        <i></i>
+        Female
+        <span class="tax-count" id="femaleScanCount">0</span>
       </button>
 
       <button type="button" class="tchip" data-key="boy" aria-pressed="true">
-        <i></i>Male
+        <i></i>
+        Male
+        <span class="tax-count" id="maleScanCount">0</span>
       </button>
 
       <button type="button" class="tchip" data-key="unisex" aria-pressed="true">
-        <i></i>Unisex
+        <i></i>
+        Unisex
+        <span class="tax-count" id="unisexScanCount">0</span>
       </button>
+
     </div>
 
     <button type="button" class="btn btn-soft" id="editBtn">
@@ -180,6 +206,7 @@
       </svg>
       Log Out
     </button>
+
   </section>
 </main>
 
@@ -203,5 +230,6 @@
 <script src="js/common.js"></script>
 <script src="js/logout.js"></script>
 <script src="js/admin_profile.js"></script>
+
 </body>
 </html>
