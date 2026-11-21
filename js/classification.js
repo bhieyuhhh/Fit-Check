@@ -98,6 +98,22 @@
 
     async function processScan() {
         try {
+            const { data: sessionData, error: sessionError } =
+                await window.supabaseClient.auth.getSession();
+
+            if (sessionError) throw sessionError;
+
+            const user = sessionData.session
+                ? await window.getFitCheckUserForRole("user")
+                : null;
+
+            if (sessionData.session && !user) return;
+
+            if (!sessionData.session && !localPreview) {
+                window.location.replace("login.html");
+                return;
+            }
+
             // 1. Run the browser-based TensorFlow.js model
             const result = await window.classifyImage(src);
 
@@ -118,7 +134,7 @@
             fcSave("fitcheck.result", JSON.stringify(result));
 
             // 3. Save scans to Supabase outside local preview
-            if (!localPreview) {
+            if (user) {
                 await saveScan(result);
             }
 

@@ -79,6 +79,11 @@
 
     try {
       if (window.onLogout) await window.onLogout(role);
+
+      const client = await window.getFitCheckSupabaseClient();
+      const { error } = await client.auth.signOut();
+
+      if (error) throw error;
     } catch (error) {
       console.error('Logout failed:', error);
       btn.disabled = false;

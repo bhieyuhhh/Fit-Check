@@ -78,7 +78,7 @@
             if (userError) throw userError;
 
             if (!userData.user) {
-                window.location.href = "logIn.html";
+                window.location.href = "login.html";
                 return;
             }
 

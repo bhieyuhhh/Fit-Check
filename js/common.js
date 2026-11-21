@@ -468,17 +468,71 @@ if ($("logo")) {
 // ==========================================
 
 window.setUserName = name => {
+  const displayName = document.body.classList.contains("admin-page")
+    ? "Admin"
+    : name || "";
 
   if ($("userName")) {
-    $("userName").textContent = name || "";
+    $("userName").textContent = displayName;
   }
 
   document.querySelectorAll("[data-user]").forEach(e => {
 
-    e.textContent = name || "";
+    e.textContent = displayName;
 
   });
 
+};
+
+window.getFitCheckUserForRole = async expectedRole => {
+  try {
+    const client = await window.getFitCheckSupabaseClient();
+    const { data, error } = await client.auth.getUser();
+
+    if (error) {
+      if (
+        error.name === "AuthSessionMissingError" ||
+        error.message?.includes("Auth session missing")
+      ) {
+        window.location.replace("login.html");
+        return null;
+      }
+
+      throw error;
+    }
+
+    const user = data.user;
+
+    if (!user) {
+      window.location.replace("login.html");
+      return null;
+    }
+
+    const { data: profile, error: profileError } = await client
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError) throw profileError;
+
+    if (profile.role !== expectedRole) {
+      const destination = profile.role === "admin"
+        ? "admin_dashboard.html"
+        : profile.role === "user"
+          ? "user_dashboard.html"
+          : "login.html";
+
+      window.location.replace(destination);
+      return null;
+    }
+
+    return user;
+  } catch (error) {
+    console.error("Could not verify the signed-in user's role:", error);
+    toast("Unable to verify your account. Please try again.");
+    return null;
+  }
 };
 
 
@@ -697,36 +751,65 @@ window.loadFitCheckAvatar = async () => {
 // AUTHENTICATION CHANGES
 // ==========================================
 
-if (!["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+window.getFitCheckSupabaseClient()
+  .then(async client => {
 
-  window.getFitCheckSupabaseClient()
-    .then(client => {
+    const loadProfile = async () => {
+      const { data, error } = await client.auth.getUser();
 
-      // Keep the auth callback lightweight.
-      client.auth.onAuthStateChange(() => {
+      if (error) {
+        if (
+          error.name === "AuthSessionMissingError" ||
+          error.message?.includes("Auth session missing")
+        ) {
+          window.setUserName("");
+          window.setUserAvatar("");
+          return;
+        }
 
+        throw error;
+      }
+
+      const user = data.user;
+
+      if (!user) {
+        window.setUserName("");
         window.setUserAvatar("");
+        return;
+      }
 
-        setTimeout(() => {
-          window.loadFitCheckAvatar();
-        }, 0);
+      const metadata = user.user_metadata || {};
+      const displayName =
+        metadata.full_name?.trim() ||
+        metadata.name?.trim() ||
+        user.email?.split("@")[0] ||
+        "User";
 
-      });
+      window.setUserName(displayName);
+      await window.loadFitCheckAvatar();
+    };
 
-      // Load the current picture when the page opens.
-      window.loadFitCheckAvatar();
-
-    })
-    .catch(error => {
-
-      console.error(
-        "Could not load the signed-in user profile:",
-        error
-      );
-
+    client.auth.onAuthStateChange(() => {
+      setTimeout(() => {
+        loadProfile().catch(error => {
+          console.error(
+            "Could not refresh the signed-in user profile:",
+            error
+          );
+        });
+      }, 0);
     });
 
-}
+    await loadProfile();
+  })
+  .catch(error => {
+
+    console.error(
+      "Could not load the signed-in user profile:",
+      error
+    );
+
+  });
 
 
 // ==========================================

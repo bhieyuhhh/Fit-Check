@@ -28,15 +28,11 @@ const supabaseClient = window.supabaseClient;
     } // IMPORTANT: CLOSE THE ERROR CONDITION HERE
 
     // CHECK USER SESSION
-    const { data: { session }, error: sessionError } =
-        await supabaseClient.auth.getSession();
-
-    if (sessionError || !session) {
-        window.location.replace("/login.html");
+    const user = await window.getFitCheckUserForRole("user");
+    if (!user) {
+        document.body.style.display = "";
         return;
     }
-
-    const user = session.user;
     const displayName =
         user.user_metadata?.full_name?.trim() ||
         user.user_metadata?.name?.trim() ||
@@ -46,6 +42,7 @@ const supabaseClient = window.supabaseClient;
 
     // SHOW DASHBOARD
     document.body.style.display = ""; //END BEA
+    $('recentI').src = sample;
 
     window.renderDashboard = d => {
         $('latency').textContent = 'Inference Latency: —';
@@ -57,6 +54,7 @@ const supabaseClient = window.supabaseClient;
 
         const l = d.latest;
         $('recentI').src = l ? l.image || sample : sample;
+        $('latestTag').hidden = !l;
         $('scanTag').textContent = l ? 'LATEST' : 'NO SCANS';
         $('whenText').textContent = l
             ? new Date(l.created_at).toLocaleString()

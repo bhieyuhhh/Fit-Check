@@ -49,13 +49,12 @@
 
   async function loadUsers() {
     $('userList').innerHTML = '<p class="empty-users">Loading registered users…</p>';
-    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-    if (sessionError) throw sessionError;
-    if (!sessionData.session) {
-      window.location.replace('login.html');
+    const currentUser = await window.getFitCheckUserForRole('admin');
+    if (!currentUser) {
+      $('userList').innerHTML = '';
       return;
     }
-    currentUserId = sessionData.session.user.id;
+    currentUserId = currentUser.id;
 
     const { data, error } = await supabaseClient.functions.invoke('admin-users', {
       body: { action: 'list' }

@@ -42,7 +42,7 @@
             const user = userData.user;
 
             if (!user) {
-                window.location.href = "logIn.html";
+                window.location.href = "login.html";
                 return;
             }
 

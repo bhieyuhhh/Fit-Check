@@ -1,5 +1,9 @@
 // Step 1 – Upload Clothing
 (() => {
+  const localPreview = ["localhost", "127.0.0.1"].includes(
+    window.location.hostname
+  );
+
   // If the user comes back from Step 2 (Cancel / Back), show the photo they already picked
   const saved = fcLoad('fitcheck.image');
   let state = saved
@@ -18,9 +22,16 @@
   }
 
   function loadFile(file) {
-    if (!file || !file.type.startsWith('image/')) return toast('Please choose an image file');
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!file || !allowedTypes.includes(file.type)) {
+      return toast('Please choose a JPG, PNG, or WEBP image');
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      return toast('Image must be 10 MB or smaller');
+    }
     const r = new FileReader();
     r.onload = () => { state = { src: r.result, name: file.name, size: (file.size / 1048576).toFixed(1) + ' MB' }; render(); };
+    r.onerror = () => toast('Unable to read the selected image');
     r.readAsDataURL(file);
   }
 
@@ -67,6 +78,7 @@
   // Classify Clothing -> needs a photo first, then opens the Classification Process page (step 2)
   $('classifyBtn').onclick = async () => {
     if (!state.src) return toast('Upload a photo before you proceed');
+    if (!localPreview && !await window.getFitCheckUserForRole('user')) return;
     $('classifyBtn').disabled = true; $('ctaText').textContent = 'Preparing…';
     fcSave('fitcheck.image', await fcShrink(state.src));
     fcSave('fitcheck.name', state.name);
