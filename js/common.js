@@ -174,6 +174,9 @@ async function loadFitCheckModel() {
 
       console.log("Loading FIT CHECK AI model...");
 
+      const clothingModelUrl =
+        `${window.SUPABASE_URL}/storage/v1/object/public/fitcheck-models/clothing/model.json`;
+
       const [
         model,
         response,
@@ -182,7 +185,7 @@ async function loadFitCheckModel() {
       ] = await Promise.all([
 
         tf.loadGraphModel(
-          "./models/fitcheck_tfjs/model.json"
+          clothingModelUrl
         ),
 
         fetch("./models/clothing_classes.json"),
