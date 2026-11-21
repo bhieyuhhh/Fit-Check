@@ -20,6 +20,7 @@ CLOTHING_MAP = {
     "Shirts": "Shirt",
     "Tshirts": "T-shirt",
     "Tops": "Top",
+    "Longsleeve": "Longsleeve",
 
     "Jeans": "Pants",
     "Trousers": "Pants",

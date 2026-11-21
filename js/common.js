@@ -208,7 +208,7 @@ async function loadFitCheckModel() {
 
       if (
         !Array.isArray(classes) ||
-        classes.length !== 8 ||
+        classes.length !== 10 ||
         classes.some(
           label =>
             typeof label !== "string" ||
@@ -694,32 +694,36 @@ window.loadFitCheckAvatar = async () => {
 // AUTHENTICATION CHANGES
 // ==========================================
 
-window.getFitCheckSupabaseClient()
-  .then(client => {
+if (!["localhost", "127.0.0.1"].includes(window.location.hostname)) {
 
-    // Keep the auth callback lightweight.
-    client.auth.onAuthStateChange(() => {
+  window.getFitCheckSupabaseClient()
+    .then(client => {
 
-      window.setUserAvatar("");
+      // Keep the auth callback lightweight.
+      client.auth.onAuthStateChange(() => {
 
-      setTimeout(() => {
-        window.loadFitCheckAvatar();
-      }, 0);
+        window.setUserAvatar("");
+
+        setTimeout(() => {
+          window.loadFitCheckAvatar();
+        }, 0);
+
+      });
+
+      // Load the current picture when the page opens.
+      window.loadFitCheckAvatar();
+
+    })
+    .catch(error => {
+
+      console.error(
+        "Could not load the signed-in user profile:",
+        error
+      );
 
     });
 
-    // Load the current picture when the page opens.
-    window.loadFitCheckAvatar();
-
-  })
-  .catch(error => {
-
-    console.error(
-      "Could not load the signed-in user profile:",
-      error
-    );
-
-  });
+}
 
 
 // ==========================================

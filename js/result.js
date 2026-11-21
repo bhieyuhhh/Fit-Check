@@ -26,32 +26,39 @@
     let imageUrl = "";
 
     try {
-        const supabase = window.supabaseClient;
+        const scanId = new URLSearchParams(location.search).get("id");
+        const localPreview =
+            ["localhost", "127.0.0.1"].includes(location.hostname) &&
+            !scanId;
+        let userId = null;
 
-        // Check the logged-in user
-        const { data: userData, error: userError } =
-            await supabase.auth.getUser();
+        if (!localPreview) {
+            const supabase = window.supabaseClient;
+            const { data: userData, error: userError } =
+                await supabase.auth.getUser();
 
-        if (userError) throw userError;
+            if (userError) throw userError;
 
-        const user = userData.user;
+            const user = userData.user;
 
-        if (!user) {
-            window.location.href = "logIn.html";
-            return;
+            if (!user) {
+                window.location.href = "logIn.html";
+                return;
+            }
+
+            userId = user.id;
         }
 
         // Check whether this is an older History scan
-        const scanId = new URLSearchParams(location.search).get("id");
-
         if (scanId) {
+            const supabase = window.supabaseClient;
 
             // Retrieve the selected scan belonging to this user
             const { data, error } = await supabase
                 .from("scans")
                 .select("*")
                 .eq("id", scanId)
-                .eq("user_id", user.id)
+                .eq("user_id", userId)
                 .single();
 
             if (error) throw error;

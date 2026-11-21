@@ -4,6 +4,9 @@
 // Step 2 – Classification Process + Supabase Saving
 (() => {
     const src = fcLoad("fitcheck.image");
+    const localPreview = ["localhost", "127.0.0.1"].includes(
+        window.location.hostname
+    );
 
     if (!src) {
         window.location.href = "upload.html";
@@ -114,8 +117,10 @@
             // 2. Save the AI result locally
             fcSave("fitcheck.result", JSON.stringify(result));
 
-            // 3. Upload image and save scan record in Supabase
-            await saveScan(result);
+            // 3. Save scans to Supabase outside local preview
+            if (!localPreview) {
+                await saveScan(result);
+            }
 
             if (cancelled) return;
 
