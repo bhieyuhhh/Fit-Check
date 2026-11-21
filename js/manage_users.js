@@ -1,14 +1,21 @@
+
 // Manage Users (admin)
 (() => {
   const PAGE_SIZE = 4;
   const supabaseClient = window.supabaseClient;
+
   let users = [];
   let currentUserId = null;
   let query = '', status = 'all', page = 1;
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
   }[char]));
+
   const safeAvatarUrl = value => {
     try {
       const url = new URL(value);
@@ -17,26 +24,58 @@
       return '';
     }
   };
-  const svg = (path, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${path}</svg>`;
+
+  const svg = (path, extra = '') =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${path}</svg>`;
+
   const ICON = {
     person: svg('<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/>'),
     left: svg('<path d="m15 6-6 6 6 6"/>'),
     right: svg('<path d="m9 6 6 6-6 6"/>')
   };
+
   const matches = user =>
     (status === 'all' || user.status === status) &&
     (!query || `${user.name} ${user.email}`.toLowerCase().includes(query));
-  const count = value => users.filter(user => value === 'all' || user.status === value).length;
-  const sortByScanCount = list => {
+
+  const count = value =>
+    users.filter(user => value === 'all' || user.status === value).length;
+
+  // Sort users by total scans or selected gender scans.
+  const sortUsers = list => {
+    const genderSort = $('genderSort').value;
+
+    // Gender-specific sorting
+    if (genderSort !== 'none') {
+      const countField = {
+        female: 'femaleScanCount',
+        male: 'maleScanCount',
+        unisex: 'unisexScanCount'
+      }[genderSort];
+
+      return list.sort((a, b) => {
+        const aCount = Number(a[countField] ?? 0);
+        const bCount = Number(b[countField] ?? 0);
+
+        return bCount - aCount ||
+          String(a.name).localeCompare(String(b.name));
+      });
+    }
+
+    // Existing total scan sorting
     const direction = $('scanSort').value === 'asc' ? 1 : -1;
+
     return list.sort((a, b) => {
       const aCount = Number.isInteger(a.scanCount) ? a.scanCount : null;
       const bCount = Number.isInteger(b.scanCount) ? b.scanCount : null;
+
       if (aCount == null && bCount != null) return 1;
       if (aCount != null && bCount == null) return -1;
+
       if (aCount != null && bCount != null && aCount !== bCount) {
         return (aCount - bCount) * direction;
       }
+
       return String(a.name).localeCompare(String(b.name));
     });
   };
@@ -52,17 +91,22 @@
   }
 
   function render() {
-    const list = sortByScanCount(users.filter(matches));
+    const list = sortUsers(users.filter(matches));
+
     const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     page = Math.min(page, pages);
+
     const from = (page - 1) * PAGE_SIZE;
     const visible = list.slice(from, from + PAGE_SIZE);
 
     $('activeCount').textContent = count('active');
+
     const scanCounts = users.map(user => user.scanCount);
+
     $('scanTotal').textContent = scanCounts.every(Number.isFinite)
       ? scanCounts.reduce((sum, value) => sum + value, 0)
       : '—';
+
     $('statusLabel').textContent =
       ({ all: 'All Statuses', active: 'Active', inactive: 'Inactive' }[status]) +
       ' (' + count(status) + ')';
@@ -70,74 +114,135 @@
     $('rows').innerHTML = visible.length ? visible.map(user => `
       <div class="urow">
         <div class="who">
-          <span class="av"><span class="pic">${user.avatar
-            ? `<img src="${esc(user.avatar)}" alt="">`
-            : ICON.person}</span><i class="dot ${user.status === 'active' ? '' : 'off'}"></i></span>
-          <div style="min-width:0"><div class="nm"><span>${esc(user.name)}</span></div><div class="em">${esc(user.email)}</div><span class="account-status ${user.status === 'active' ? '' : 'inactive'}">${user.status === 'active' ? 'Active' : 'Inactive'}</span></div>
+          <span class="av">
+            <span class="pic">${user.avatar
+              ? `<img src="${esc(user.avatar)}" alt="">`
+              : ICON.person}
+            </span>
+            <i class="dot ${user.status === 'active' ? '' : 'off'}"></i>
+          </span>
+
+          <div style="min-width:0">
+            <div class="nm"><span>${esc(user.name)}</span></div>
+            <div class="em">${esc(user.email)}</div>
+            <span class="account-status ${user.status === 'active' ? '' : 'inactive'}">
+              ${user.status === 'active' ? 'Active' : 'Inactive'}
+            </span>
+          </div>
         </div>
-        <div class="sc"><span class="scans">${Number.isFinite(user.scanCount) ? `${user.scanCount} scans` : '—'}</span></div>
+
+        <div class="sc">
+          <span class="scans">
+            ${Number.isFinite(user.scanCount) ? `${user.scanCount} scans` : '—'}
+          </span>
+
+          <div class="gender-scan-counts">
+            <span>Female: ${user.femaleScanCount}</span>
+            <span>Male: ${user.maleScanCount}</span>
+            <span>Unisex: ${user.unisexScanCount}</span>
+          </div>
+        </div>
+
         <div class="acts">
-          <button class="ubtn details" type="button" data-user-details="${esc(user.id)}">Details</button>
-          <button class="ubtn del" type="button" data-delete-user="${esc(user.id)}">Delete</button>
+          <button class="ubtn details" type="button" data-user-details="${esc(user.id)}">
+            Details
+          </button>
+
+          <button class="ubtn del" type="button" data-delete-user="${esc(user.id)}">
+            Delete
+          </button>
         </div>
-      </div>`).join('') : '<div class="empty">No registered users match these filters.</div>';
+      </div>
+    `).join('') : '<div class="empty">No registered users match these filters.</div>';
 
     $('showing').textContent = list.length
       ? `Showing ${from + 1} – ${from + visible.length} of ${list.length} registered users`
       : 'Showing 0 of 0 registered users';
+
     let pager = `<button class="pg" data-p="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="Previous page">${ICON.left}</button>`;
+
     for (let i = 1; i <= pages; i++) {
       pager += `<button class="pg ${i === page ? 'on' : ''}" data-p="${i}" ${i === page ? 'aria-current="page"' : ''}>${i}</button>`;
     }
+
     pager += `<button class="pg" data-p="${page + 1}" ${page === pages ? 'disabled' : ''} aria-label="Next page">${ICON.right}</button>`;
+
     $('pager').innerHTML = pager;
+
     $('statusMenu').innerHTML = ['all', 'active', 'inactive'].map(value =>
       `<li role="option" data-s="${value}" aria-selected="${value === status}"><span>${{ all: 'All Statuses', active: 'Active', inactive: 'Inactive' }[value]}</span><span>${count(value)}</span></li>`
     ).join('');
   }
 
+  // Search users
   $('search').addEventListener('input', event => {
     query = event.target.value.trim().toLowerCase();
     page = 1;
     render();
   });
+
+  // Sort by total scans
   $('scanSort').addEventListener('change', () => {
     page = 1;
     render();
   });
+
+  // NEW: Sort by gender scans
+  $('genderSort').addEventListener('change', () => {
+    page = 1;
+    render();
+  });
+
+  // Status filter
   $('statusBtn').addEventListener('click', event => {
     event.stopPropagation();
+
     const menu = $('statusMenu');
     menu.hidden = !menu.hidden;
+
     $('statusBtn').setAttribute('aria-expanded', String(!menu.hidden));
   });
+
   $('statusMenu').addEventListener('click', event => {
     const option = event.target.closest('li[data-s]');
     if (!option) return;
+
     status = option.dataset.s;
     page = 1;
+
     $('statusMenu').hidden = true;
     $('statusBtn').setAttribute('aria-expanded', 'false');
+
     render();
   });
+
+  // Pagination
   $('pager').addEventListener('click', event => {
     const button = event.target.closest('.pg');
+
     if (!button || button.disabled) return;
+
     page = Number(button.dataset.p);
     render();
   });
+
+  // User details and delete actions
   $('rows').addEventListener('click', async event => {
     const detailsButton = event.target.closest('[data-user-details]');
+
     if (detailsButton) {
       const user = users.find(item => item.id === detailsButton.dataset.userDetails);
       if (!user) return;
+
       $('detailsName').textContent = user.name;
       $('detailsEmail').textContent = user.email || 'Not provided';
       $('detailsStatus').textContent = user.status === 'active' ? 'Active' : 'Inactive';
       $('detailsLastSignIn').textContent = formatLastSignIn(user.lastSignIn);
+
       $('detailsScanCount').textContent = Number.isFinite(user.scanCount)
         ? String(user.scanCount)
         : 'Unavailable';
+
       $('userDetails').showModal();
       return;
     }
@@ -146,33 +251,46 @@
     if (!button) return;
 
     const user = users.find(item => item.id === button.dataset.deleteUser);
+
     if (!user || user.id === currentUserId) return;
+
     if (!window.confirm(`Delete the account for ${user.name} (${user.email})? This cannot be undone.`)) return;
 
     button.disabled = true;
+
     try {
       const { data, error } = await supabaseClient.functions.invoke('admin-users', {
         body: { action: 'delete', userId: user.id }
       });
+
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
+
       if (data?.deleted !== true) {
         throw new Error('The admin-users function did not confirm deletion. Add and deploy its delete action before trying again.');
       }
 
       users = users.filter(item => item.id !== user.id);
       render();
+
     } catch (error) {
       console.error('Could not delete user account:', error);
       window.alert(error.message || 'Could not delete this account. Please try again.');
       button.disabled = false;
     }
   });
+
+  // Close user details modal
   $('detailsClose').addEventListener('click', () => $('userDetails').close());
   $('detailsDone').addEventListener('click', () => $('userDetails').close());
+
   $('userDetails').addEventListener('click', event => {
-    if (event.target === $('userDetails')) $('userDetails').close();
+    if (event.target === $('userDetails')) {
+      $('userDetails').close();
+    }
   });
+
+  // Close status menu when clicking outside
   document.addEventListener('click', event => {
     if (!event.target.closest('.filter')) {
       $('statusMenu').hidden = true;
@@ -180,56 +298,91 @@
     }
   });
 
+  // Load registered users from Supabase
   async function loadUsers() {
     $('rows').innerHTML = '<div class="empty">Loading registered accounts…</div>';
-    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
     if (sessionError) throw sessionError;
+
     if (!sessionData.session) {
       window.location.replace('login.html');
       return;
     }
+
     currentUserId = sessionData.session.user.id;
 
     const { data, error } = await supabaseClient.functions.invoke('admin-users', {
       body: { action: 'list' }
     });
+
     if (error) throw error;
+
     if (!data || !Array.isArray(data.users)) {
       throw new Error('The admin service returned an invalid user list.');
     }
+
     users = data.users
       .filter(user => user.id !== currentUserId)
       .map(user => {
-      const metadata = user.user_metadata || user.metadata || {};
-      return {
-        id: user.id,
-        name: user.name || metadata.full_name || metadata.name || user.email || 'User',
-        email: user.email || '',
-        avatar: safeAvatarUrl(
-          user.avatar ||
-          user.avatar_url ||
-          user.picture ||
-          metadata.avatar_url ||
-          metadata.picture ||
-          metadata.photo_url ||
-          metadata.profile_image
-        ),
-        lastSignIn: user.lastSignIn || user.last_sign_in_at || null,
-        scanCount: Number.isInteger(user.scanCount)
-          ? user.scanCount
-          : Number.isInteger(user.scan_count) ? user.scan_count : null,
-        status: user.status === 'active' ? 'active' : 'inactive'
-      };
-    });
+        const metadata = user.user_metadata || user.metadata || {};
+
+        return {
+          id: user.id,
+
+          name: user.name || metadata.full_name || metadata.name || user.email || 'User',
+
+          email: user.email || '',
+
+          avatar: safeAvatarUrl(
+            user.avatar ||
+            user.avatar_url ||
+            user.picture ||
+            metadata.avatar_url ||
+            metadata.picture ||
+            metadata.photo_url ||
+            metadata.profile_image
+          ),
+
+          lastSignIn: user.lastSignIn || user.last_sign_in_at || null,
+
+          scanCount: Number.isInteger(user.scanCount)
+            ? user.scanCount
+            : Number.isInteger(user.scan_count) ? user.scan_count : null,
+
+          // NEW: Gender-specific scan counts
+          femaleScanCount: Number.isInteger(user.femaleScanCount)
+            ? user.femaleScanCount
+            : 0,
+
+          maleScanCount: Number.isInteger(user.maleScanCount)
+            ? user.maleScanCount
+            : 0,
+
+          unisexScanCount: Number.isInteger(user.unisexScanCount)
+            ? user.unisexScanCount
+            : 0,
+
+          status: user.status === 'active' ? 'active' : 'inactive'
+        };
+      });
+
     render();
   }
 
   function formatLastSignIn(value) {
     if (!value) return 'Never';
+
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleString();
+
+    return Number.isNaN(date.getTime())
+      ? 'Unknown'
+      : date.toLocaleString();
   }
 
+  // Handle broken profile pictures
   $('rows').addEventListener('error', event => {
     if (event.target instanceof HTMLImageElement && event.target.closest('.pic')) {
       event.target.closest('.pic').innerHTML = ICON.person;
@@ -238,6 +391,9 @@
 
   loadUsers().catch(error => {
     console.error('Could not load registered users:', error);
-    showMessage('Could not load registered users. Make sure the admin-users Supabase Function is deployed and your account is authorized.');
+
+    showMessage(
+      'Could not load registered users. Make sure the admin-users Supabase Function is deployed and your account is authorized.'
+    );
   });
 })();
