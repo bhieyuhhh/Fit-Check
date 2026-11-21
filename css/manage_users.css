@@ -526,6 +526,28 @@
     display:flex;
     justify-content:flex-end
 }
+
+/* Gender-specific scan counts */
+.gender-scan-counts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.gender-scan-counts span {
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .gender-scan-counts {
+        justify-content: flex-start;
+    }
+}
+
 @media(max-width:900px){
     .utable{
         --cols:minmax(0,1fr) 140px 220px
