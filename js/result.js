@@ -109,10 +109,42 @@
     // Display image
     const img = $("resImg");
 
-    if (imageUrl) {
-        img.src = imageUrl;
+    const photo = img.closest(".photo");
+    const photoFrame = img.closest(".photo-img");
+
+    function fitResultImage() {
+        if (!img.naturalWidth || !photo || !photoFrame) return;
+
+        const page = document.querySelector(".page");
+        const pageStyles = window.getComputedStyle(page);
+        const pageContentWidth =
+            page.clientWidth -
+            parseFloat(pageStyles.paddingLeft) -
+            parseFloat(pageStyles.paddingRight);
+        const maxWidth = Math.max(
+            120,
+            Math.min(344, pageContentWidth - 16)
+        );
+        const maxHeight = Math.max(
+            180,
+            Math.min(540, window.innerHeight * 0.65)
+        );
+        const scale = Math.min(
+            maxWidth / img.naturalWidth,
+            maxHeight / img.naturalHeight
+        );
+        const width = Math.round(img.naturalWidth * scale);
+        const height = Math.round(img.naturalHeight * scale);
+
+        photoFrame.style.width = width + "px";
+        photoFrame.style.height = height + "px";
+        photo.style.width = width + 16 + "px";
     }
 
+    img.onload = fitResultImage;
+    if (imageUrl) img.src = imageUrl;
+    if (img.complete) fitResultImage();
+    window.addEventListener("resize", fitResultImage);
     img.alt = (scan.type || "Clothing") + " clothing image";
 
     img.addEventListener("error", function () {
@@ -128,11 +160,20 @@
 
     document.title = "Fit Check – " + (scan.type || "Result");
 
-    // Display confidence if the page has a confidence element
     const confidenceEl = $("resConfidence");
 
-    if (confidenceEl && scan.confidence != null) {
-        confidenceEl.textContent = scan.confidence + "%";
+    const confidence = Number(scan.confidence);
+
+    if (
+        confidenceEl &&
+        scan.confidence != null &&
+        scan.confidence !== "" &&
+        Number.isFinite(confidence) &&
+        confidence >= 0 &&
+        confidence <= 100
+    ) {
+        confidenceEl.textContent = confidence.toFixed(1) + "%";
+        $("confidenceRow").hidden = false;
     }
 
     // Full image viewer

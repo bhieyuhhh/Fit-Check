@@ -90,6 +90,7 @@
     position:relative;
     width:240px;
     height:300px;
+    max-width:100%;
     margin:0 auto;
     border-radius:16px;
     overflow:hidden;
@@ -99,7 +100,7 @@
 .proc-img img{
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:contain;
     display:block
 }
 .proc-img .c{

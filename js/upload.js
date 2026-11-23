@@ -15,10 +15,44 @@
     $('previewState').classList.toggle('is-empty', !has);
     $('classifyBtn').classList.toggle('blocked', !has);
     $('badgeText').textContent = has ? 'Ready to scan' : 'No photo yet';
-    if (!has) { $('previewImg').removeAttribute('src'); return; }
+    if (!has) {
+      $('previewImg').removeAttribute('src');
+      frame.style.width = '';
+      frame.style.height = '';
+      return;
+    }
+
+    $('previewImg').onload = fitPreview;
     $('previewImg').src = state.src;
+    if ($('previewImg').complete) fitPreview();
     $('fileName').textContent = state.name;
     $('fileSize').textContent = state.size ? '(' + state.size + ')' : '';
+  }
+
+  const frame = $('frame');
+  function fitPreview() {
+    const image = $('previewImg');
+    if (!image.naturalWidth || frame.classList.contains('zoom')) return;
+
+    const horizontalSpace = 24;
+    const verticalSpace = 74;
+    const maxWidth = Math.max(
+      160,
+      Math.min(720, frame.parentElement.clientWidth)
+    );
+    const maxHeight = Math.max(
+      180,
+      Math.min(480, window.innerHeight * 0.58)
+    );
+    const scale = Math.min(
+      (maxWidth - horizontalSpace) / image.naturalWidth,
+      (maxHeight - verticalSpace) / image.naturalHeight
+    );
+
+    frame.style.width =
+      Math.round(image.naturalWidth * scale + horizontalSpace) + 'px';
+    frame.style.height =
+      Math.round(image.naturalHeight * scale + verticalSpace) + 'px';
   }
 
   function loadFile(file) {
@@ -30,7 +64,14 @@
       return toast('Image must be 10 MB or smaller');
     }
     const r = new FileReader();
-    r.onload = () => { state = { src: r.result, name: file.name, size: (file.size / 1048576).toFixed(1) + ' MB' }; render(); };
+    r.onload = () => {
+      state = {
+        src: r.result,
+        name: file.name,
+        size: (file.size / 1048576).toFixed(1) + ' MB'
+      };
+      render();
+    };
     r.onerror = () => toast('Unable to read the selected image');
     r.readAsDataURL(file);
   }
@@ -39,15 +80,21 @@
   $('changeBtn').onclick = () => $('fileInput').click();
   $('fileInput').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
   $('removeBtn').onclick = () => { state = { src: '', name: '', size: '' }; fcSave('fitcheck.image', ''); render(); toast('Photo removed'); };
-  const frame = $('frame');
   const expandBtn = $('expandBtn');
   function setZoom(expanded) {
     frame.classList.toggle('zoom', expanded);
+    if (expanded) {
+      frame.style.width = '';
+      frame.style.height = '';
+    } else {
+      fitPreview();
+    }
     expandBtn.setAttribute('aria-expanded', expanded);
     expandBtn.setAttribute('aria-label', expanded ? 'Collapse preview' : 'Expand preview');
     if (!expanded) expandBtn.focus();
   }
   expandBtn.setAttribute('aria-expanded', 'false');
+  window.addEventListener('resize', fitPreview);
   expandBtn.onclick = () => setZoom(!frame.classList.contains('zoom'));
   $('zoomBackBtn').onclick = () => setZoom(false);
   document.onkeydown = e => { if (e.key === 'Escape' && frame.classList.contains('zoom')) setZoom(false); };

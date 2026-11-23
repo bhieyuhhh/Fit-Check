@@ -68,6 +68,7 @@
 .photo-img {
   position: relative;
   aspect-ratio: 4 / 5;
+  max-width: 100%;
   border-radius: var(--r-r-md);
   overflow: hidden;
   background: #e5e7eb;
@@ -76,7 +77,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #e5e7eb;
 }
 .photo-img .c {
   position: absolute;
@@ -160,6 +162,22 @@
   text-transform: uppercase;
   letter-spacing: .03em;
 }
+.res-audience {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--r-2);
+}
+.confidence {
+  margin: 0;
+  color: var(--r-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+.confidence strong {
+  color: var(--r-ink);
+}
 
 /* ---------- Actions ---------- */
 .actions {
@@ -190,6 +208,11 @@
 
 /* ---------- Full image viewer ---------- */
 #viewer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
   width: min(92vw, 720px);
   max-height: 92vh;
   padding: 0;

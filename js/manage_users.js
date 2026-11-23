@@ -41,30 +41,88 @@
   const count = value =>
     users.filter(user => value === 'all' || user.status === value).length;
 
+  const normalizeScanCount = (...values) => {
+    for (const value of values) {
+      if (
+        value === null ||
+        value === undefined ||
+        typeof value === 'boolean' ||
+        (typeof value === 'string' && value.trim() === '')
+      ) continue;
+
+      const count = Number(value);
+      if (Number.isSafeInteger(count) && count >= 0) return count;
+    }
+
+    return null;
+  };
+
+  const genderCountFields = {
+    female: 'femaleScanCount',
+    male: 'maleScanCount',
+    unisex: 'unisexScanCount'
+  };
+
+  function updateGenderSortAvailability() {
+    const select = $('genderSort');
+    let available = 0;
+    let missing = false;
+
+    Object.entries(genderCountFields).forEach(([gender, field]) => {
+      const hasCounts = users.some(user =>
+        Number.isSafeInteger(user[field])
+      );
+      const option = select.querySelector(`option[value="${gender}"]`);
+
+      option.disabled = !hasCounts;
+      if (hasCounts) available++;
+      if (users.some(user => !Number.isSafeInteger(user[field]))) {
+        missing = true;
+      }
+    });
+
+    if (select.options[select.selectedIndex].disabled) {
+      select.value = 'none';
+    }
+
+    const message = $('genderSortMessage');
+
+    if (!available) {
+      message.textContent =
+        'Per-user gender scan counts were not returned by the admin service.';
+      message.hidden = false;
+    } else if (missing) {
+      message.textContent =
+        'Some counts are unavailable; users without counts sort last.';
+      message.hidden = false;
+    } else {
+      message.textContent = '';
+      message.hidden = true;
+    }
+  }
+
   // Sort users by total scans or selected gender scans.
   const sortUsers = list => {
     const genderSort = $('genderSort').value;
+    const direction = $('scanSort').value === 'asc' ? 1 : -1;
 
-    // Gender-specific sorting
-    if (genderSort !== 'none') {
-      const countField = {
-        female: 'femaleScanCount',
-        male: 'maleScanCount',
-        unisex: 'unisexScanCount'
-      }[genderSort];
+    if (genderSort !== 'none' && genderCountFields[genderSort]) {
+      const countField = genderCountFields[genderSort];
 
       return list.sort((a, b) => {
-        const aCount = Number(a[countField] ?? 0);
-        const bCount = Number(b[countField] ?? 0);
+        const aCount = a[countField];
+        const bCount = b[countField];
 
-        return bCount - aCount ||
-          String(a.name).localeCompare(String(b.name));
+        if (aCount == null && bCount != null) return 1;
+        if (aCount != null && bCount == null) return -1;
+        if (aCount != null && bCount != null && aCount !== bCount) {
+          return (aCount - bCount) * direction;
+        }
+        return String(a.name).localeCompare(String(b.name));
       });
     }
 
     // Existing total scan sorting
-    const direction = $('scanSort').value === 'asc' ? 1 : -1;
-
     return list.sort((a, b) => {
       const aCount = Number.isInteger(a.scanCount) ? a.scanCount : null;
       const bCount = Number.isInteger(b.scanCount) ? b.scanCount : null;
@@ -137,9 +195,9 @@
           </span>
 
           <div class="gender-scan-counts">
-            <span>Female: ${user.femaleScanCount}</span>
-            <span>Male: ${user.maleScanCount}</span>
-            <span>Unisex: ${user.unisexScanCount}</span>
+            <span>Female: ${user.femaleScanCount ?? '—'}</span>
+            <span>Male: ${user.maleScanCount ?? '—'}</span>
+            <span>Unisex: ${user.unisexScanCount ?? '—'}</span>
           </div>
         </div>
 
@@ -187,7 +245,6 @@
     render();
   });
 
-  // NEW: Sort by gender scans
   $('genderSort').addEventListener('change', () => {
     page = 1;
     render();
@@ -343,27 +400,31 @@
 
           lastSignIn: user.lastSignIn || user.last_sign_in_at || null,
 
-          scanCount: Number.isInteger(user.scanCount)
-            ? user.scanCount
-            : Number.isInteger(user.scan_count) ? user.scan_count : null,
+          scanCount: normalizeScanCount(
+            user.scanCount,
+            user.scan_count
+          ),
 
-          // NEW: Gender-specific scan counts
-          femaleScanCount: Number.isInteger(user.femaleScanCount)
-            ? user.femaleScanCount
-            : 0,
+          femaleScanCount: normalizeScanCount(
+            user.femaleScanCount,
+            user.female_scan_count
+          ),
 
-          maleScanCount: Number.isInteger(user.maleScanCount)
-            ? user.maleScanCount
-            : 0,
+          maleScanCount: normalizeScanCount(
+            user.maleScanCount,
+            user.male_scan_count
+          ),
 
-          unisexScanCount: Number.isInteger(user.unisexScanCount)
-            ? user.unisexScanCount
-            : 0,
+          unisexScanCount: normalizeScanCount(
+            user.unisexScanCount,
+            user.unisex_scan_count
+          ),
 
           status: user.status === 'active' ? 'active' : 'inactive'
         };
       });
 
+    updateGenderSortAvailability();
     render();
   }
 
@@ -386,6 +447,9 @@
 
   loadUsers().catch(error => {
     console.error('Could not load registered users:', error);
+    $('genderSortMessage').textContent =
+      'Gender scan counts are unavailable because users could not be loaded.';
+    $('genderSortMessage').hidden = false;
 
     showMessage(
       'Could not load registered users. Make sure the admin-users Supabase Function is deployed and your account is authorized.'

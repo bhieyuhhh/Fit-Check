@@ -197,11 +197,15 @@
     border-radius:10px;
     padding:36px 11px;
     height:296px;
+    width:min(100%,720px);
+    max-width:100%;
+    margin:0 auto;
     overflow:hidden
 }
 .photo{
     position:relative;
     height:100%;
+    width:100%;
     background:#e8e9ec;
     border-radius:2px;
     overflow:hidden
@@ -379,7 +383,8 @@
     width:38px;
     height:38px;
     border-radius:6px;
-    object-fit:cover
+    object-fit:contain;
+    background:#e8e9ec
 }
 .hist .empty{
     color:var(--mut)
@@ -421,9 +426,6 @@
         }
     .grid{
         grid-template-columns:1fr
-    }
-    .frame{
-        height:240px
     }
 }
 .ph{

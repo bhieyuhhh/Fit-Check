@@ -13,7 +13,38 @@
         return;
     }
 
-    $("procImg").src = src;
+    const procImage = $("procImg");
+    const procContainer = procImage.parentElement;
+
+    function fitProcessImage() {
+        if (!procImage.naturalWidth) return;
+
+        const styles = window.getComputedStyle(procContainer.parentElement);
+        const horizontalPadding =
+            parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+        const maxWidth = Math.min(
+            300,
+            Math.max(120, procContainer.parentElement.clientWidth - horizontalPadding)
+        );
+        const maxHeight = Math.max(
+            180,
+            Math.min(420, window.innerHeight * 0.52)
+        );
+        const scale = Math.min(
+            maxWidth / procImage.naturalWidth,
+            maxHeight / procImage.naturalHeight
+        );
+
+        procContainer.style.width =
+            Math.round(procImage.naturalWidth * scale) + "px";
+        procContainer.style.height =
+            Math.round(procImage.naturalHeight * scale) + "px";
+    }
+
+    procImage.onload = fitProcessImage;
+    procImage.src = src;
+    if (procImage.complete) fitProcessImage();
+    window.addEventListener("resize", fitProcessImage);
 
     const t0 = Date.now();
     let pct = 0;

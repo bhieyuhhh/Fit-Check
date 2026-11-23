@@ -33,19 +33,13 @@
       <span>Admin Page</span>
     </span>
 
-    <a id="userName" class="user-name" href="admin_profile.html">Admin</a>
 
-    <button type="button" class="avatar" id="avatarBtn" aria-label="Account menu" aria-expanded="false">
+    <a class="avatar" id="avatarBtn" href="admin_profile.html" aria-label="Open admin profile">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
         <circle cx="12" cy="8" r="3.2"/>
         <path d="M5.5 19c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/>
       </svg>
-    </button>
-    <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    <div class="menu" id="menu" hidden>
-      <button type="button" onclick="window.location.href='admin_profile.html'">Profile</button>
-      <button type="button">Log out</button>
-    </div>
+    </a>
   </div>
 </header>
 
@@ -80,24 +74,26 @@
       >
     </label>
 
-    <!-- Existing total scan sorting -->
+    <!-- Sort direction for the selected scan count -->
     <label class="sort-control" for="scanSort">
-      <span>Sort by scans</span>
+      <span>Sort order</span>
       <select id="scanSort">
         <option value="desc">Highest first</option>
         <option value="asc">Lowest first</option>
       </select>
     </label>
 
-    <!-- NEW: Gender-specific scan sorting -->
-    <label class="sort-control" for="genderSort">
+    <label class="sort-control gender-sort-control" for="genderSort">
       <span>Sort by gender scans</span>
       <select id="genderSort">
         <option value="none">All genders</option>
-        <option value="female">Female scans</option>
-        <option value="male">Male scans</option>
-        <option value="unisex">Unisex scans</option>
+        <option value="female" disabled>Female scans</option>
+        <option value="male" disabled>Male scans</option>
+        <option value="unisex" disabled>Unisex scans</option>
       </select>
+      <small id="genderSortMessage" class="sort-message" role="status">
+        Checking per-user gender scan counts…
+      </small>
     </label>
 
     <div class="filter">
