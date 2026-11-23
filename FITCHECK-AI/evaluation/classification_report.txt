@@ -1,18 +1,16 @@
-Accuracy: 929/1089 = 85.3076%
-
               precision    recall  f1-score   support
 
-       Dress       0.75      0.86      0.80       100
-      Hoodie       0.87      0.87      0.87       100
-      Jacket       0.77      0.85      0.81       100
-  Longsleeve       0.83      0.71      0.77        99
-       Pants       0.99      0.94      0.97       200
-       Shirt       0.77      0.86      0.82       100
-      Shorts       0.94      0.84      0.89        99
-       Skirt       0.84      0.89      0.86       100
-     T-shirt       0.88      0.80      0.84       100
-         Top       0.80      0.81      0.81        91
+       Dress       0.81      0.85      0.83       100
+      Hoodie       0.92      0.77      0.84       100
+      Jacket       0.75      0.86      0.80       100
+  Longsleeve       0.77      0.80      0.78        99
+       Pants       0.98      0.95      0.96       200
+       Shirt       0.77      0.84      0.80       100
+      Shorts       0.95      0.81      0.87        99
+       Skirt       0.83      0.91      0.87       100
+     T-shirt       0.85      0.82      0.84       100
+         Top       0.81      0.81      0.81        91
 
     accuracy                           0.85      1089
-   macro avg       0.84      0.84      0.84      1089
+   macro avg       0.85      0.84      0.84      1089
 weighted avg       0.86      0.85      0.85      1089
