@@ -1,11 +1,12 @@
+
 :root {
   /* color */
   --h-ink: #0f172a;
   --h-text: #475569;
   --h-muted: #94a3b8;
   --h-surface: #ffffff;
-  --h-tint: #eef2ff;          /* soft blue-grey fill */
-  --h-tint-strong: #dbe7ff;   /* chip / hover fill */
+  --h-tint: #eef2ff;
+  --h-tint-strong: #dbe7ff;
   --h-accent: #1e4fb0;
   --h-success-bg: #e6f7f3;
   --h-success: #0f8a74;
@@ -53,12 +54,14 @@
   padding: var(--h-4);
   margin-bottom: var(--h-4);
 }
+
 .hist-head h1 {
   margin: 0 0 var(--h-4);
   font-size: var(--h-fs-xl);
   font-weight: 700;
   color: var(--h-ink);
 }
+
 .filter-row {
   display: flex;
   align-items: center;
@@ -72,6 +75,7 @@
   flex-wrap: wrap;
   gap: var(--h-2);
 }
+
 .chip {
   border: 0;
   cursor: pointer;
@@ -84,13 +88,17 @@
   font-weight: 700;
   line-height: 1.4;
 }
+
 .chip.active {
   background: var(--h-black);
   color: #fff;
 }
 
 /* ---------- Date filter ---------- */
-.date-wrap { position: relative; }
+.date-wrap {
+  position: relative;
+}
+
 .date-btn {
   width: 32px;
   height: 32px;
@@ -102,6 +110,7 @@
   place-items: center;
   cursor: pointer;
 }
+
 .date-pop {
   position: absolute;
   right: 0;
@@ -117,12 +126,14 @@
   font-size: var(--h-fs-sm);
   color: var(--h-text);
 }
+
 .date-pop input {
   padding: var(--h-2);
   border: 1px solid #cbd5e1;
   border-radius: var(--h-r-sm);
   font: inherit;
 }
+
 .date-pop .clear {
   border: 0;
   background: none;
@@ -141,6 +152,7 @@
   gap: var(--h-3);
   margin-bottom: var(--h-4);
 }
+
 .item {
   display: flex;
   align-items: center;
@@ -152,7 +164,10 @@
   color: inherit;
   text-decoration: none;
 }
-.item:hover .go { background: var(--h-tint-strong); }
+
+.item:hover .go {
+  background: var(--h-tint-strong);
+}
 
 .thumb {
   position: relative;
@@ -163,12 +178,14 @@
   overflow: hidden;
   background: #e5e7eb;
 }
+
 .thumb img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 .thumb .no {
   position: absolute;
   top: var(--h-2);
@@ -190,6 +207,7 @@
   align-items: flex-start;
   gap: var(--h-1);
 }
+
 .tag {
   padding: var(--h-1) var(--h-2);
   border-radius: var(--h-r-pill);
@@ -197,21 +215,33 @@
   font-weight: 700;
   line-height: 1.4;
 }
-.tag.gender { background: var(--h-tint-strong); color: var(--h-accent); }
-.tag.cat    { background: var(--h-tint);        color: var(--h-text); }
-.tag.conf   {
+
+.tag.gender {
+  background: var(--h-tint-strong);
+  color: var(--h-accent);
+}
+
+.tag.cat {
+  background: var(--h-tint);
+  color: var(--h-text);
+}
+
+.tag.conf {
   background: var(--h-success-bg);
   color: var(--h-success);
   display: inline-flex;
   align-items: center;
   gap: var(--h-1);
 }
+
 .info h3 {
   margin: var(--h-2) 0 var(--h-1);
   font-size: var(--h-fs-lg);
   font-weight: 700;
   color: var(--h-ink);
+  overflow-wrap: anywhere;
 }
+
 .when {
   display: flex;
   align-items: center;
@@ -219,15 +249,30 @@
   font-size: var(--h-fs-sm);
   color: var(--h-text);
 }
+
+/* ---------- Details arrow ---------- */
 .go {
   flex: 0 0 40px;
   width: 40px;
   height: 40px;
+  border: none;
   border-radius: 50%;
   background: var(--h-tint);
   color: var(--h-ink);
   display: grid;
   place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.go:hover,
+.go:active {
+  background: var(--h-tint-strong);
+}
+
+.go:focus-visible {
+  outline: 2px solid var(--h-accent);
+  outline-offset: 3px;
 }
 
 /* ---------- Empty state ---------- */
@@ -239,7 +284,11 @@
   font-size: var(--h-fs-md);
   color: var(--h-text);
 }
-.empty a { color: var(--h-accent); font-weight: 700; }
+
+.empty a {
+  color: var(--h-accent);
+  font-weight: 700;
+}
 
 /* ---------- Pagination ---------- */
 .pager {
@@ -250,11 +299,17 @@
   gap: var(--h-3);
   padding: var(--h-3);
 }
+
 .count {
   font-size: var(--h-fs-sm);
   color: var(--h-text);
 }
-.pages { display: flex; gap: var(--h-2); }
+
+.pages {
+  display: flex;
+  gap: var(--h-2);
+}
+
 .pg {
   min-width: 32px;
   height: 32px;
@@ -268,14 +323,19 @@
   font-size: var(--h-fs-sm);
   font-weight: 700;
 }
-.pg.active { background: var(--h-black); color: #fff; }
+
+.pg.active {
+  background: var(--h-black);
+  color: #fff;
+}
+
 .pg[disabled] {
   background: #f1f5f9;
   color: var(--h-muted);
   cursor: not-allowed;
 }
 
-/* ---------- Keyboard focus (same ring everywhere) ---------- */
+/* ---------- Keyboard focus ---------- */
 .chip:focus-visible,
 .date-btn:focus-visible,
 .date-pop .clear:focus-visible,
@@ -287,9 +347,46 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-  .item { gap: var(--h-3); padding: var(--h-3); }
-  .thumb { flex-basis: 84px; width: 84px; height: 84px; }
-  .info h3 { font-size: 17px; }
-  .go { display: none; }
-  .chip { padding: var(--h-2) var(--h-3); }
+  .item {
+    gap: var(--h-3);
+    padding: var(--h-3);
+  }
+
+  .thumb {
+    flex: 0 0 84px;
+    width: 84px;
+    height: 84px;
+  }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .info h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep the details arrow visible on mobile */
+  .go {
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    background: var(--h-tint);
+    color: var(--h-ink);
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .go:active {
+    background: var(--h-tint-strong);
+  }
+
+  .chip {
+    padding: var(--h-2) var(--h-3);
+  }
 }
