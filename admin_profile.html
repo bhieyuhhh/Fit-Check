@@ -1,14 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="images/logo.png">
+
 <title>Fit Check – Admin Profile</title>
+
+<!-- Main Stylesheets -->
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/profile.css">
 <link rel="stylesheet" href="css/logout.css">
+<link rel="stylesheet" href="css/responsive-overrides.css">
 
 <style>
   /* Admin profile pictures */
@@ -47,8 +50,6 @@
 </style>
 </head>
 
-<link rel="stylesheet" href="css/responsive-overrides.css">
-
 <body class="admin-page">
 
 <header class="topbar">
@@ -73,9 +74,9 @@
       Admin Page
     </a>
 
-
     <a class="avatar" id="avatarBtn" href="admin_profile.html" aria-label="Admin profile">
       <img id="headerAdminAvatar" class="admin-avatar-photo" alt="Admin profile picture" hidden>
+
       <svg id="headerAvatarFallback" viewBox="0 0 24 24" width="16" height="16"
         fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"
         aria-hidden="true">
@@ -144,6 +145,7 @@
         <small>Full Name</small>
         <b id="adminName">Administrator</b>
       </div>
+
       <span class="end">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -159,6 +161,7 @@
         <h4>Active Classifier Taxonomy</h4>
         <p>Selected demographic and structural training sets routed to the pipeline.</p>
       </div>
+
       <span class="tag mint" id="taxCount">3 ENABLED</span>
     </div>
 
@@ -208,8 +211,10 @@
 <dialog class="dlg" id="nameDlg" aria-labelledby="nameTitle">
   <form id="nameForm" novalidate>
     <h2 id="nameTitle">Edit Profile</h2>
+
     <label for="nameInput">Full Name</label>
     <input type="text" id="nameInput" maxlength="60">
+
     <p class="err" id="nameErr" role="alert"></p>
 
     <div class="dlg-actions">
@@ -221,6 +226,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<!-- JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/common.js"></script>

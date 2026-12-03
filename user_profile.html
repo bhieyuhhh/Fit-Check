@@ -7,9 +7,11 @@
 
   <title>Fit Check – User Profile</title>
 
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/profile.css">
   <link rel="stylesheet" href="css/logout.css">
+  <link rel="stylesheet" href="css/responsive-overrides.css">
 </head>
 
 <body class="user-page">
@@ -52,12 +54,10 @@
       </svg>
 
     </a>
+
   </div>
 
 </header>
-
-<link rel="stylesheet" href="css/responsive-overrides.css">
-
 
 <main class="page pf">
 
@@ -126,7 +126,6 @@
 
   </section>
 
-
   <div class="grid">
 
     <div class="col">
@@ -159,7 +158,6 @@
           </button>
 
         </div>
-
 
         <div class="row">
 
@@ -208,7 +206,6 @@
           </span>
 
         </div>
-
 
         <div class="row">
 
@@ -261,7 +258,6 @@
 
     </div>
 
-
     <!-- Fit Check Activity -->
     <section class="card act" aria-label="Fit Check activity">
 
@@ -291,7 +287,6 @@
           </svg>
         </div>
 
-
         <div class="stat">
           <small>Female Fits</small>
           <b id="sFemale">0</b>
@@ -311,7 +306,6 @@
           </svg>
         </div>
 
-
         <div class="stat">
           <small>Male Fits</small>
           <b id="sMale">0</b>
@@ -330,7 +324,6 @@
 
           </svg>
         </div>
-
 
         <div class="stat">
           <small>Unisex Fits</small>
@@ -356,7 +349,6 @@
 
   </div>
 
-
   <!-- Account Actions -->
   <div class="btns">
 
@@ -379,7 +371,6 @@
       Log Out
 
     </button>
-
 
     <a class="btn btn-soft" id="pwBtn" href="change_password.html">
 
@@ -404,7 +395,6 @@
   </div>
 
 </main>
-
 
 <!-- Edit Name Dialog -->
 <dialog class="dlg" id="nameDlg" aria-labelledby="nameTitle">
@@ -442,9 +432,7 @@
 
 </dialog>
 
-
 <div class="toast" id="toast" role="status"></div>
-
 
 <!-- Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
