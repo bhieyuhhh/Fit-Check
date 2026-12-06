@@ -601,3 +601,25 @@ body.admin-page .sys .btn svg { width: 18px; height: 18px; }
     outline: 2px solid var(--p-accent);
     outline-offset: 3px;
 }
+
+/* ---------- Center Edit Profile Dialog ---------- */
+
+.dlg {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: 400px;
+    width: 92vw;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.dlg::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+/* Edit Info hover effect */
+#editInfoBtn:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
