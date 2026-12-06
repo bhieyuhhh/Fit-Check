@@ -65,12 +65,23 @@
     }
     const r = new FileReader();
     r.onload = () => {
-      state = {
-        src: r.result,
-        name: file.name,
-        size: (file.size / 1048576).toFixed(1) + ' MB'
+      const image = new Image();
+
+      image.onload = () => {
+        if (image.naturalWidth < 100 || image.naturalHeight < 100) {
+          return toast('Image must be at least 100 x 100 pixels');
+        }
+
+        state = {
+          src: r.result,
+          name: file.name,
+          size: (file.size / 1048576).toFixed(1) + ' MB'
+        };
+        render();
       };
-      render();
+
+      image.onerror = () => toast('Invalid or unreadable image');
+      image.src = r.result;
     };
     r.onerror = () => toast('Unable to read the selected image');
     r.readAsDataURL(file);

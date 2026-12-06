@@ -175,7 +175,7 @@ async function loadFitCheckModel() {
       console.log("Loading FIT CHECK AI model...");
 
       const clothingModelUrl =
-        `${window.SUPABASE_URL}/storage/v1/object/public/fitcheck-models/clothing/model.json`;
+        "./models/clothing_experiment2_tfjs/model.json";
 
       const [
         model,
@@ -300,13 +300,13 @@ window.classifyImage = async function (src) {
 
       return tf.browser
         .fromPixels(image)
-        .resizeBilinear([224, 224])
+        .resizeBilinear([224, 224], false, true)
         .toFloat()
         .expandDims(0);
 
     });
 
-    outputTensor = fitCheckModel.predict(inputTensor);
+    outputTensor = fitCheckModel.execute(inputTensor, "Identity:0");
     audienceOutputTensor = fitCheckAudienceModel.predict(inputTensor);
 
     const scores = await outputTensor.data();
@@ -393,22 +393,11 @@ window.classifyImage = async function (src) {
 
     const bestAudiencePrediction = audiencePredictions[0];
 
-    console.log(
-      "FIT CHECK Prediction:",
-      topPredictions
-    );
-    console.log(
-      "FIT CHECK Audience Prediction:",
-      audiencePredictions
-    );
-
     return {
 
       type: bestPrediction.category,
 
-      gender:
-        bestAudiencePrediction.category[0].toUpperCase() +
-        bestAudiencePrediction.category.slice(1),
+      gender: bestAudiencePrediction.category[0].toUpperCase() + bestAudiencePrediction.category.slice(1),
 
       confidence: bestPrediction.confidence,
 
